@@ -2,15 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>ᗰᑌᔕTᗩᑫEEᗰ HYD - mustaqeem hyd.site</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1312769120188830" crossorigin="anonymous"></script>
+    <!-- Google AdSense Script -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1874063367142441" crossorigin="anonymous"></script>
 
     <style>
+        /* --- FIX FOR MOBILE RESPONSIVENESS --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
         :root { 
             --accent: #ff0033; 
             --link-color: #2563eb; 
@@ -24,9 +30,35 @@
             font-family: 'Inter', sans-serif; 
             background: var(--bg); 
             margin: 0; 
+            padding: 0;
             color: var(--text); 
             line-height: 1.7; 
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden; /* Prevents horizontal scroll */
+        }
+
+        /* --- PROFESSIONAL ADSENSE STYLING --- */
+        .ad-box {
+            width: calc(100% - 30px);
+            max-width: 800px;
+            margin: 25px auto;
+            padding: 10px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .ad-box::before {
+            content: "ADVERTISEMENT";
+            display: block;
+            font-size: 10px;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
         }
 
         /* --- PROFESSIONAL RED SCROLL LINE --- */
@@ -43,7 +75,7 @@
         }
         
         .nav { 
-            padding: 18px 25px; 
+            padding: 18px 20px; 
             background: rgba(255, 255, 255, 0.85); 
             backdrop-filter: blur(20px); 
             -webkit-backdrop-filter: blur(20px);
@@ -55,18 +87,25 @@
             justify-content: space-between; 
             align-items: center;
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            width: 100%;
         }
 
         .back-link { text-decoration: none; color: var(--dark); font-weight: 700; font-size: 12px; letter-spacing: 1.5px; display: flex; align-items: center; gap: 8px; }
-        .logo-text { font-family: 'Outfit'; font-weight: 900; color: var(--accent); font-size: 22px; letter-spacing: -0.5px; }
+        .logo-text { font-family: 'Outfit'; font-weight: 900; color: var(--accent); font-size: 20px; letter-spacing: -0.5px; }
 
-        .container { max-width: 800px; margin: 40px auto; padding: 0 24px; text-align: center; }
+        .container { 
+            max-width: 800px; 
+            margin: 20px auto; 
+            padding: 0 20px; 
+            text-align: center; 
+            width: 100%;
+        }
         
         .hero-img { 
             width: 100%; 
-            border-radius: 24px; 
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); 
-            margin-bottom: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px -10px rgba(0,0,0,0.1); 
+            margin-bottom: 30px; 
             aspect-ratio: 16/9; 
             object-fit: cover; 
             border: 1px solid rgba(255,255,255,0.2);
@@ -74,28 +113,28 @@
 
         h1 { 
             font-family: 'Outfit'; 
-            font-size: clamp(28px, 5vw, 42px); 
+            font-size: clamp(24px, 5vw, 38px); 
             font-weight: 800; 
             color: var(--dark); 
-            line-height: 1.2; 
+            line-height: 1.25; 
             margin-bottom: 25px; 
-            letter-spacing: -1px; 
+            letter-spacing: -0.5px; 
         }
 
         .meta-strip { 
             display: flex; 
             justify-content: center; 
             flex-wrap: wrap; 
-            gap: 12px; 
-            font-size: 12px; 
+            gap: 10px; 
+            font-size: 11px; 
             font-weight: 600; 
             color: #64748b; 
-            margin-bottom: 40px; 
+            margin-bottom: 35px; 
         }
 
         .meta-strip span { 
             background: #fff; 
-            padding: 8px 16px; 
+            padding: 8px 14px; 
             border-radius: 50px; 
             border: 1px solid #e2e8f0; 
             box-shadow: 0 2px 8px rgba(0,0,0,0.02);
@@ -105,12 +144,12 @@
         }
 
         .article-content { 
-            font-size: 19px; 
+            font-size: 17px; 
             color: var(--text); 
             white-space: pre-wrap; 
-            margin: 30px 0; 
+            margin: 20px 0; 
             word-wrap: break-word;
-            text-align: center;
+            text-align: left; /* Changed to left for better reading on mobile */
         }
 
         /* --- DYNAMIC BUTTON STYLING --- */
@@ -119,10 +158,11 @@
             align-items: center;
             gap: 10px;
             background: #ffffff;
-            padding: 12px 24px;
-            border-radius: 14px;
+            padding: 12px 20px;
+            border-radius: 12px;
             text-decoration: none !important;
             font-weight: 700;
+            font-size: 14px;
             color: var(--dark) !important;
             margin: 10px 5px;
             border: 1px solid #e2e8f0;
@@ -137,7 +177,7 @@
 
         /* --- SKELETON LOADER --- */
         .skeleton-loader { display: block; }
-        .sk-img { width: 100%; aspect-ratio: 16/9; background: #e2e8f0; border-radius: 24px; margin-bottom: 30px; }
+        .sk-img { width: 100%; aspect-ratio: 16/9; background: #e2e8f0; border-radius: 20px; margin-bottom: 30px; }
         .sk-title { width: 80%; height: 40px; background: #e2e8f0; border-radius: 8px; margin: 0 auto 20px; }
         .sk-strip { width: 60%; height: 30px; background: #e2e8f0; border-radius: 50px; margin: 0 auto 40px; }
         
@@ -153,115 +193,56 @@
             justify-content: center;
             margin-top: 40px;
             padding-bottom: 20px;
+            width: 100%;
         }
         
         .wa-premium-btn { 
             background: #25D366; 
             color: #fff; 
-            padding: 18px 35px; 
-            width: fit-content;
-            min-width: 280px;
+            padding: 16px 30px; 
+            width: 100%;
+            max-width: 320px;
             border-radius: 50px; 
             text-decoration: none; 
             font-weight: 800; 
-            font-size: 15px;
+            font-size: 14px;
             display: flex; 
             justify-content: center;
             align-items: center; 
-            gap: 12px; 
+            gap: 10px; 
             box-shadow: 0 10px 25px rgba(37,211,102,0.3); 
             transition: 0.4s; 
-        }
-
-        /* --- RECOMMENDED POSTS SECTION --- */
-        .rec-section {
-            max-width: 800px;
-            margin: 30px auto 0;
-            padding: 0 24px;
-            text-align: left;
-        }
-        .rec-heading {
-            font-family: 'Outfit', sans-serif;
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--dark);
-            margin-bottom: 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-left: 4px solid var(--accent);
-            padding-left: 12px;
-        }
-        .rec-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 16px;
-        }
-        .rec-card {
-            background: #ffffff;
-            border-radius: 16px;
-            overflow: hidden;
-            text-decoration: none;
-            color: inherit;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        .rec-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-            border-color: rgba(255, 0, 51, 0.3);
-        }
-        .rec-thumb {
-            width: 100%;
-            height: 135px;
-            object-fit: cover;
-            display: block;
-            background: #e2e8f0;
-        }
-        .rec-body {
-            padding: 12px 14px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            flex-grow: 1;
-        }
-        .rec-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--dark);
-            margin: 0 0 8px;
-            line-height: 1.4;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .rec-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            color: #64748b;
-            font-weight: 500;
         }
 
         footer { 
             background: var(--dark); 
             color: #94a3b8; 
-            padding: 60px 24px; 
+            padding: 50px 20px; 
             text-align: center; 
-            margin-top: 60px;
+            margin-top: 40px;
+            width: 100%;
         }
     </style>
 </head>
 <body>
     <div id="scrollBar"></div>
     <div class="nav">
-        <a href="index.html" class="back-link"><i class="fa-solid fa-chevron-left"></i> BACK</a>
-        <div class="logo-text">ᗰᑌᔕTᗩᑫEEᗰ HYD</div>
+        <a href="https://mustaqeem-hyd-news.netlify.app/mustaqeemhyd" class="back-link"><i class="fa-solid fa-chevron-left"></i> BACK</a>
+        <a href="https://mustaqeem-hyd-news.netlify.app/mustaqeemhyd" style="text-decoration: none;"><div class="logo-text">ᗰᑌᔕTᗩᑫEEᗰ HYD</div></a>
         <div style="width:50px;"></div>
+    </div>
+
+    <!-- TOP AD UNIT (Display ms 1) -->
+    <div class="ad-box">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-1874063367142441"
+             data-ad-slot="3862927574"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
     </div>
 
     <div class="container" id="postContainer">
@@ -272,15 +253,9 @@
         </div>
     </div>
 
-    <!-- RECOMMENDED POSTS CONTAINER -->
-    <div class="rec-section" id="recommendedWrapper" style="display:none;">
-        <div class="rec-heading">🔥 Recommended For You</div>
-        <div class="rec-grid" id="recommendedList"></div>
-    </div>
-
     <footer>
-        <p style="color:var(--accent); font-weight:900; font-size:24px;">ᗰᑌᔕTᗩᑫEEᗰ</p>
-        <div style="margin-top:25px; opacity:0.4; font-size:10px; letter-spacing:2px;">© 2026 PREMIUM NEWS NETWORK • HYDERABAD</div>
+        <p style="color:var(--accent); font-weight:900; font-size:22px; margin: 0 0 15px 0;">ᗰᑌᔕTᗩᑫEEᗰ</p>
+        <div style="opacity:0.4; font-size:10px; letter-spacing:2px;">© 2026 PREMIUM NEWS NETWORK • HYDERABAD</div>
     </footer>
 
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
@@ -311,19 +286,15 @@
             return n >= 1000 ? (n/1000).toFixed(1).replace(/\.0$/, '') + 'k' : n;
         }
 
-        // --- UPDATED SMART FORMAT DETECTION SYSTEM ---
         function processText(text, format) {
             if(!text) return "";
             
-            // Check if user selected HTML format, OR if it's an auto-detected HTML string (for backward compatibility on old pages)
             const isHTML = format === 'html' || (format === undefined && /<\/?[\w\s="/.':;#-\/\?]+>/gi.test(text));
 
             if (isHTML) {
-                // Return untouched HTML inside a container that prevents pre-wrap formatting issues
                 return `<div style="white-space: normal; text-align: left; margin-top: 15px;">${text}</div>`;
             }
 
-            // Normal Text Logic (Smart Buttons)
             const urlRegex = /(https?:\/\/[^\s]+|mailto:[^\s]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
             
             return text.replace(urlRegex, url => {
@@ -345,7 +316,6 @@
                     label = "Email Us";
                     finalUrl = url.startsWith("mailto:") ? url : `mailto:${url}`;
                 } else {
-                    // Regular Website Link
                     icon = '<i class="fa-solid fa-globe" style="color:#2563eb;"></i>';
                     label = "Visit Website";
                 }
@@ -362,11 +332,9 @@
 
                 let contentHtml = "";
                 if(pageType) {
-                    // Site settings pages pass undefined for format, triggering auto-detect
                     contentHtml = `<h1>${pageType.toUpperCase()}</h1><div class="article-content">${processText(data)}</div>`;
                 } else {
                     const readTime = Math.ceil((data.content || "").split(' ').length / 200);
-                    // Standard articles pass data.format directly
                     contentHtml = `
                         <img src="${data.img}" class="hero-img" loading="lazy">
                         <h1>${data.title}</h1>
@@ -376,6 +344,17 @@
                             <span><i class="fa-solid fa-clock"></i> ${readTime} MIN</span>
                         </div>
                         <div class="article-content">${processText(data.content, data.format)}</div>
+                        
+                        <!-- Article ads inside content -->
+                        <div style="margin: 30px auto; width: 100%;">
+                            <ins class="adsbygoogle"
+                                 style="display:block; text-align:center;"
+                                 data-ad-layout="in-article"
+                                 data-ad-format="fluid"
+                                 data-ad-client="ca-pub-1874063367142441"
+                                 data-ad-slot="4503115461"></ins>
+                        </div>
+
                         <div class="wa-container">
                             <a href="https://wa.me/?text=${encodeURIComponent(data.title + " - " + window.location.href)}" class="wa-premium-btn">
                                 <i class="fa-brands fa-whatsapp"></i> SHARE WITH FRIENDS
@@ -385,63 +364,13 @@
                 }
                 document.getElementById('postContainer').innerHTML = contentHtml;
                 localStorage.setItem(cacheKey, contentHtml);
+                
+                // Refresh AdSense Ads after dynamic content load
+                try {
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                } catch (e) {}
             });
         }
-
-        // --- RECOMMENDED POSTS LOGIC (12 POSTS) ---
-        function renderRecommended(allArticles) {
-            if (!allArticles) return;
-            let list = [];
-            for (let id in allArticles) {
-                if (id !== artId && allArticles[id] && allArticles[id].title) {
-                    list.push({ id, ...allArticles[id] });
-                }
-            }
-            if (list.length === 0) return;
-
-            // Latest posts ko priority dete hue shuffle karein taaki har baar fresh 12 posts dikhein
-            list.reverse();
-            let pool = list.slice(0, 25); // Top 25 latest articles mein se select karega
-            for (let i = pool.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [pool[i], pool[j]] = [pool[j], pool[i]];
-            }
-
-            const selected = pool.slice(0, 12); // 12 recommended posts (10-15 range)
-            let recHtml = "";
-            selected.forEach(item => {
-                recHtml += `
-                    <a href="article.html?id=${item.id}" class="rec-card">
-                        <img src="${item.img}" alt="${item.title}" class="rec-thumb" loading="lazy">
-                        <div class="rec-body">
-                            <h4 class="rec-title">${item.title}</h4>
-                            <div class="rec-meta">
-                                <span><i class="fa-solid fa-eye"></i> ${formatViews(item.views)}</span>
-                                <span>${item.date || ''}</span>
-                            </div>
-                        </div>
-                    </a>
-                `;
-            });
-
-            document.getElementById('recommendedList').innerHTML = recHtml;
-            document.getElementById('recommendedWrapper').style.display = 'block';
-        }
-
-        // Instant load recommended from cache
-        const cachedArticles = localStorage.getItem('news_cache');
-        if (cachedArticles) {
-            renderRecommended(JSON.parse(cachedArticles));
-        }
-
-        // Fresh fetch for recommended posts
-        db.ref('articles').once('value', snap => {
-            const allData = snap.val();
-            if (allData) {
-                localStorage.setItem('news_cache', JSON.stringify(allData));
-                renderRecommended(allData);
-            }
-        });
     </script>
 </body>
 </html>
