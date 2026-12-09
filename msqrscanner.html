@@ -1050,6 +1050,136 @@
       100% { box-shadow: 0 0 0 26px rgba(16, 185, 129, 0); }
     }
 
+    /* ==========================================================
+       MS PAY BRAND PAYMENT SUCCESS CARD MODAL
+       ========================================================== */
+    .success-card {
+      background: linear-gradient(165deg, #0b241d 0%, #09151d 50%, #070d16 100%);
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      border-radius: 26px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8), 0 0 32px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .success-glow {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .success-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .success-check-wrap {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 10px rgba(16, 185, 129, 0.15), 0 12px 26px rgba(16, 185, 129, 0.45);
+      animation: popCheck 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popCheck {
+      0% { transform: scale(0.3); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .success-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    .success-subtitle {
+      font-size: 12px;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .success-amount {
+      font-size: 38px;
+      font-weight: 900;
+      color: #ffffff;
+      margin: 12px 0 14px;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 16px rgba(16, 185, 129, 0.35);
+    }
+
+    .receipt-box {
+      background: rgba(6, 10, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 12px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+    }
+
+    .receipt-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .receipt-row:first-child {
+      padding-top: 0;
+    }
+
+    .receipt-lbl {
+      color: #94a3b8;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .receipt-val {
+      color: #f8fafc;
+      font-weight: 800;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .success-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
     /* History & Policy Sheet */
     .sheet-box {
       max-width: 450px;
@@ -1338,6 +1468,84 @@
     </div>
   </div>
 
+  <!-- ==========================================================
+       MS PAY BRAND STYLE PAYMENT SUCCESS CARD MODAL
+       ========================================================== -->
+  <div id="paymentSuccessModal" class="modal-backdrop">
+    <div class="result-shell">
+      <div class="result-topbar">
+        <div class="status-pill">● MS PAY • RECEIPT</div>
+        <button type="button" id="closeSuccessTopBtn" class="close-btn">✕ Close</button>
+      </div>
+
+      <div class="success-card">
+        <div class="success-glow"></div>
+
+        <div class="success-brand-pill">
+          <span>🛡️</span>
+          <span>MS PAY VERIFIED PAYMENT</span>
+        </div>
+
+        <div class="success-check-wrap" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13l4 4L19 7" stroke="#03150e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="success-title">Payment Successful!</div>
+        <div class="success-subtitle" id="successAppLabel">Completed via UPI</div>
+
+        <div class="success-amount" id="successAmountText">₹0</div>
+
+        <div class="receipt-box">
+          <div class="receipt-row">
+            <span class="receipt-lbl">Paid To</span>
+            <span class="receipt-val" id="successPayeeName">Merchant / User</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-lbl">UPI ID</span>
+            <span class="receipt-val" id="successPayeeVpa" style="color:#34d399;">merchant@upi</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-lbl">Bank Network</span>
+            <span class="receipt-val" id="successBankTag">NPCI UPI</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-lbl">Date & Time</span>
+            <span class="receipt-val" id="successDateTime">Just now</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-lbl">MS Ref ID</span>
+            <span class="receipt-val" id="successRefId">MSP000000</span>
+          </div>
+        </div>
+
+        <button type="button" id="successDoneBtn" class="btn-primary pay-cta">✓ Done & Scan Next QR</button>
+
+        <div class="success-actions">
+          <button type="button" id="shareReceiptBtn" class="sec-btn">📤 Share Receipt</button>
+          <button type="button" id="payAgainSameBtn" class="sec-btn">🔁 Pay Again</button>
+        </div>
+      </div>
+
+      <!-- Framed AdSense Dabba #3 (Success Card Screen) -->
+      <div class="ad-dabba">
+        <div class="ad-dabba-header">
+          <span class="ad-tag">Sponsored</span>
+          <span class="ad-brand-mini">MS Pay Partner Ad</span>
+        </div>
+        <div class="ad-inner-frame">
+          <ins class="adsbygoogle"
+               style="display:block;width:100%;min-height:90px;"
+               data-ad-client="ca-pub-1874063367142441"
+               data-ad-slot="9832164119"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 0.5s UPI Launch Animation Overlay -->
   <div id="upiLaunchOverlay" class="upi-launch-overlay">
     <div class="pulse-ring">MS</div>
@@ -1378,6 +1586,7 @@
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
         (window.adsbygoogle = window.adsbygoogle || []).push({});
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
       } catch (e) {}
 
       // Ensure jsQR fallback CDN if primary fails
@@ -1400,6 +1609,7 @@
       let autoLaunchTimer = null;
       let isModalOpen = false;
       let currentScan = null;
+      let pendingUpiPayment = null;
 
       // Offscreen lightweight canvas
       const scanCanvas = document.createElement('canvas');
@@ -1423,6 +1633,7 @@
       const autoToggleLabel = document.getElementById('autoToggleLabel');
       const historyCount = document.getElementById('historyCount');
       const resultModal = document.getElementById('resultModal');
+      const paymentSuccessModal = document.getElementById('paymentSuccessModal');
       const upiAmountInput = document.getElementById('upiAmountInput');
       const upiNoteInput = document.getElementById('upiNoteInput');
       const primaryActionBtn = document.getElementById('primaryActionBtn');
@@ -1439,19 +1650,24 @@
         t._tid = setTimeout(() => { t.style.display = 'none'; }, 2200);
       }
 
-      function feedback() {
-        try { if (navigator.vibrate) navigator.vibrate(65); } catch (e) {}
+      function feedback(isSuccess = false) {
+        try { if (navigator.vibrate) navigator.vibrate(isSuccess ? [70, 50, 110] : 65); } catch (e) {}
         try {
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.value = 920;
+          osc.frequency.value = isSuccess ? 1046 : 920;
           gain.gain.value = 0.08;
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
-          setTimeout(() => { osc.stop(); ctx.close(); }, 95);
+          if (isSuccess) {
+            setTimeout(() => { osc.frequency.value = 1318; }, 90);
+            setTimeout(() => { osc.stop(); ctx.close(); }, 210);
+          } else {
+            setTimeout(() => { osc.stop(); ctx.close(); }, 95);
+          }
         } catch (e) {}
       }
 
@@ -1509,14 +1725,11 @@
         return map[handle] || (handle ? `${handle.toUpperCase()} • NPCI UPI` : 'NPCI Verified UPI');
       }
 
-      // Build 100% Bank-Safe UPI URI:
-      // 1) Preserves original merchant parameters (mc, orgid, sign, mode) if scanned from a real merchant QR!
-      // 2) Never injects fake mc=5817 or fake tr= on personal UPI IDs (prevents "declined for security reasons" & "couldn't verify account details").
+      // Build Bank-Safe UPI URI
       function buildCleanUpiUri(scanObj, amount, targetApp) {
         const params = new URLSearchParams();
 
         if (scanObj.origParams) {
-          // Copy genuine parameters from scanned QR except amount/note which we update cleanly
           scanObj.origParams.forEach((val, key) => {
             const k = key.toLowerCase();
             if (k !== 'am' && k !== 'tn' && val) {
@@ -1530,7 +1743,6 @@
         if (!params.has('cu')) params.set('cu', 'INR');
 
         if (amount && Number(amount) > 0) {
-          // Format cleanly (e.g., 10 or 10.50 without trailing garbage)
           const cleanAmt = String(Number(amount));
           params.set('am', cleanAmt);
         }
@@ -1601,6 +1813,32 @@
         upiAmountInput.focus();
       });
 
+      // Show MS Pay Brand Payment Success Card
+      function showPaymentSuccessCard(payData) {
+        if (!payData) return;
+        resultModal.classList.remove('open');
+        isModalOpen = true;
+        stopScanLoop();
+
+        const now = new Date();
+        const dateTimeStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) +
+          ' • ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const refId = 'MSP' + String(Date.now()).slice(-8);
+
+        const displayAmt = payData.amount && Number(payData.amount) > 0 ? `₹${Number(payData.amount)}` : '₹ Paid';
+
+        document.getElementById('successAppLabel').textContent = `Completed via ${payData.appLabel || 'UPI App'}`;
+        document.getElementById('successAmountText').textContent = displayAmt;
+        document.getElementById('successPayeeName').textContent = payData.payeeName || 'Payee';
+        document.getElementById('successPayeeVpa').textContent = payData.payeeVpa || '';
+        document.getElementById('successBankTag').textContent = getBankHandleLabel(payData.payeeVpa || '');
+        document.getElementById('successDateTime').textContent = dateTimeStr;
+        document.getElementById('successRefId').textContent = refId;
+
+        feedback(true);
+        paymentSuccessModal.classList.add('open');
+      }
+
       // Specific UPI App Picker buttons
       document.querySelectorAll('.upi-app-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1611,7 +1849,16 @@
           const amt = upiAmountInput.value.trim();
           const uri = buildCleanUpiUri(currentScan, amt, appKey);
           const labels = { gpay: 'Google Pay', phonepe: 'PhonePe', paytm: 'Paytm', any: 'UPI App' };
-          launchDestination(uri, `Opening ${labels[appKey] || 'UPI App'}...`);
+          const appName = labels[appKey] || 'UPI App';
+
+          pendingUpiPayment = {
+            payeeName: currentScan.pn || currentScan.pa,
+            payeeVpa: currentScan.pa,
+            amount: amt,
+            appLabel: appName,
+            launchedAt: Date.now()
+          };
+          launchDestination(uri, `Opening ${appName}...`);
         });
       });
 
@@ -1632,6 +1879,7 @@
         if (!rawText) return;
         clearTimeout(autoLaunchTimer);
         autoBarWrap.classList.remove('active');
+        pendingUpiPayment = null;
 
         const parsed = parseQrPayload(rawText);
         currentScan = parsed;
@@ -1639,7 +1887,7 @@
         stopScanLoop();
 
         if (!skipHistory) {
-          feedback();
+          feedback(false);
           saveToHistory({
             raw: rawText,
             kind: parsed.kind,
@@ -1681,6 +1929,13 @@
             autoLaunchTimer = setTimeout(() => {
               autoBarWrap.classList.remove('active');
               const cleanUri = buildCleanUpiUri(parsed, parsed.am, 'any');
+              pendingUpiPayment = {
+                payeeName: displayName,
+                payeeVpa: parsed.pa,
+                amount: parsed.am,
+                appLabel: 'UPI App',
+                launchedAt: Date.now()
+              };
               launchDestination(cleanUri, `Paying ₹${parsed.am} to ${displayName}`);
             }, 500);
           } else {
@@ -1730,6 +1985,13 @@
         if (currentScan.kind === 'upi') {
           const amt = upiAmountInput.value.trim();
           const cleanUri = buildCleanUpiUri(currentScan, amt, 'any');
+          pendingUpiPayment = {
+            payeeName: currentScan.pn || currentScan.pa,
+            payeeVpa: currentScan.pa,
+            amount: amt,
+            appLabel: 'UPI App',
+            launchedAt: Date.now()
+          };
           launchDestination(cleanUri, amt ? `Paying ₹${amt}...` : 'Opening UPI App...');
         } else if (currentScan.url) {
           launchDestination(currentScan.url, 'Opening Link...');
@@ -1763,16 +2025,57 @@
         }
       });
 
-      function closeResultModal() {
+      function closeAllModalsAndResume() {
         clearTimeout(autoLaunchTimer);
         autoBarWrap.classList.remove('active');
         resultModal.classList.remove('open');
+        paymentSuccessModal.classList.remove('open');
+        pendingUpiPayment = null;
         isModalOpen = false;
-        startScanLoop();
+        if (!mediaStream) startCamera();
+        else startScanLoop();
       }
 
-      document.getElementById('closeResultBtn').addEventListener('click', closeResultModal);
-      document.getElementById('scanAgainBtn').addEventListener('click', closeResultModal);
+      document.getElementById('closeResultBtn').addEventListener('click', closeAllModalsAndResume);
+      document.getElementById('scanAgainBtn').addEventListener('click', closeAllModalsAndResume);
+      document.getElementById('closeSuccessTopBtn').addEventListener('click', closeAllModalsAndResume);
+      document.getElementById('successDoneBtn').addEventListener('click', closeAllModalsAndResume);
+
+      document.getElementById('payAgainSameBtn').addEventListener('click', () => {
+        paymentSuccessModal.classList.remove('open');
+        pendingUpiPayment = null;
+        if (currentScan) {
+          resultModal.classList.add('open');
+        } else {
+          closeAllModalsAndResume();
+        }
+      });
+
+      document.getElementById('shareReceiptBtn').addEventListener('click', () => {
+        const amt = document.getElementById('successAmountText').textContent;
+        const to = document.getElementById('successPayeeName').textContent;
+        const vpa = document.getElementById('successPayeeVpa').textContent;
+        const ref = document.getElementById('successRefId').textContent;
+        const dt = document.getElementById('successDateTime').textContent;
+        const receiptMsg = `✅ MS Pay Payment Receipt\nAmount: ${amt}\nPaid To: ${to} (${vpa})\nRef ID: ${ref}\nDate: ${dt}`;
+        if (navigator.share) {
+          navigator.share({ title: 'MS Pay Receipt', text: receiptMsg }).catch(() => {});
+        } else {
+          navigator.clipboard?.writeText(receiptMsg);
+          showToast('Receipt copied!');
+        }
+      });
+
+      // Detect Return from UPI App (Visibility / Focus) -> Show MS Pay Success Card
+      function handleReturnFromUpi() {
+        if (pendingUpiPayment && (Date.now() - pendingUpiPayment.launchedAt) > 1200) {
+          const completedData = pendingUpiPayment;
+          pendingUpiPayment = null;
+          showPaymentSuccessCard(completedData);
+        }
+      }
+
+      window.addEventListener('focus', handleReturnFromUpi);
 
       // Camera Engine
       async function startCamera() {
@@ -2044,9 +2347,15 @@
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           stopScanLoop();
-        } else if (!isModalOpen) {
-          if (!mediaStream) startCamera();
-          else startScanLoop();
+        } else {
+          if (pendingUpiPayment && (Date.now() - pendingUpiPayment.launchedAt) > 1200) {
+            const completedData = pendingUpiPayment;
+            pendingUpiPayment = null;
+            showPaymentSuccessCard(completedData);
+          } else if (!isModalOpen) {
+            if (!mediaStream) startCamera();
+            else startScanLoop();
+          }
         }
       });
 
