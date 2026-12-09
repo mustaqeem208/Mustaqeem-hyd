@@ -202,7 +202,7 @@
 <body class="min-h-screen flex flex-col bg-dark-950 text-zinc-100 select-none overflow-x-hidden">
 
     <!-- 1. CLEAN SLEEK HEADER WITH BRANDING & AUTO-OPEN TOGGLE (ZERO TOP ADS) -->
-    <header class="sticky top-0 z-30 w-full bg-dark-950/90 backdrop-blur-md border-b border-zinc-800/70">
+    <header class="sticky top-0 z-30 w-full bg-dark-950 border-b border-zinc-800/80">
         <div class="w-full max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-2">
             <!-- Brand Title -->
             <div class="flex items-center gap-2.5 min-w-0">
@@ -256,7 +256,7 @@
                 <video id="cameraVideo" playsinline muted autoplay class="w-full h-full object-cover"></video>
 
                 <!-- Camera Permission / Fallback Overlay -->
-                <div id="cameraFallbackOverlay" class="hidden absolute inset-0 bg-dark-900/95 backdrop-blur-sm p-5 flex flex-col items-center justify-center text-center z-20">
+                <div id="cameraFallbackOverlay" class="hidden absolute inset-0 bg-dark-900/95 p-5 flex flex-col items-center justify-center text-center z-20">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 flex items-center justify-center mb-3">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
@@ -315,25 +315,7 @@
             </div>
         </section>
 
-        <!-- 3. NATIVE ELEVATED ADVERTISEMENT CARD BELOW SCANNER (MATCHING SCREENSHOT STYLE & ADSENSE POLICY) -->
-        <section aria-label="Advertisement" class="mt-1">
-            <div class="w-full rounded-2xl bg-white border border-zinc-200/90 shadow-lg overflow-hidden px-3 pt-2.5 pb-3">
-                <div class="text-center mb-2">
-                    <span class="text-[10px] font-semibold tracking-[0.22em] text-zinc-400 uppercase">ADVERTISEMENT</span>
-                </div>
-                <!-- Responsive Safe Container for 728x90 AdSense Unit (Zero Overflow) -->
-                <div class="ad-scale-container w-full flex items-center justify-center overflow-hidden">
-                    <div class="ad-scale-inner origin-center flex items-center justify-center" style="width: 728px; height: 90px;">
-                        <ins class="adsbygoogle"
-                             style="display:inline-block;width:728px;height:90px"
-                             data-ad-client="ca-pub-1874063367142441"
-                             data-ad-slot="9832164119"></ins>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. HELPFUL CONTENT & SUPPORTED QR FORMATS (GOOGLE ADSENSE PUBLISHER CONTENT BALANCE) -->
+        <!-- 3. HELPFUL CONTENT & SUPPORTED QR FORMATS (GOOGLE ADSENSE PUBLISHER CONTENT BALANCE) -->
         <section class="rounded-2xl bg-dark-900 border border-zinc-800/80 p-4 space-y-3">
             <div class="flex items-center justify-between">
                 <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-300">Fast & Secure QR Scanner</h2>
@@ -376,12 +358,22 @@
             </p>
         </footer>
 
+        <!-- 5. RESPONSIVE GOOGLE ADSENSE UNIT AT VERY BOTTOM OF PAGE (ZERO WHITE CARD, NO OVERFLOW) -->
+        <section aria-label="Sponsored" class="mt-2 pt-3 border-t border-zinc-800/70 w-full max-w-full overflow-hidden">
+            <ins class="adsbygoogle"
+                 style="display:block; width:100%; max-width:100%; overflow:hidden;"
+                 data-ad-client="ca-pub-1874063367142441"
+                 data-ad-slot="9832164119"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+        </section>
+
     </main>
 
     <!-- ===================================================================== -->
     <!-- DEDICATED FULL-SCREEN PROFESSIONAL SCAN RESULT MODAL + AD BELOW RESULT -->
     <!-- ===================================================================== -->
-    <div id="resultModalOverlay" class="fixed inset-0 z-50 hidden overflow-y-auto bg-dark-950/95 backdrop-blur-xl">
+    <div id="resultModalOverlay" class="fixed inset-0 z-50 hidden overflow-y-auto bg-dark-950">
         <div class="min-h-screen w-full max-w-md mx-auto px-4 py-5 flex flex-col justify-between gap-4">
             
             <!-- Top Bar inside Result Screen -->
@@ -471,21 +463,14 @@
                 </div>
             </div>
 
-            <!-- ADVERTISEMENT CARD BELOW RESULT CARD (Safe Spacing Per AdSense Accidental-Click Policy) -->
-            <div class="stagger-4 mt-2">
-                <div class="w-full rounded-2xl bg-white border border-zinc-200/90 shadow-lg overflow-hidden px-3 pt-2 pb-2.5">
-                    <div class="text-center mb-1.5">
-                        <span class="text-[10px] font-semibold tracking-[0.22em] text-zinc-400 uppercase">ADVERTISEMENT</span>
-                    </div>
-                    <div class="ad-scale-container w-full flex items-center justify-center overflow-hidden">
-                        <div class="ad-scale-inner origin-center flex items-center justify-center" style="width: 728px; height: 90px;">
-                            <ins class="adsbygoogle"
-                                 style="display:inline-block;width:728px;height:90px"
-                                 data-ad-client="ca-pub-1874063367142441"
-                                 data-ad-slot="9832164119"></ins>
-                        </div>
-                    </div>
-                </div>
+            <!-- RESPONSIVE GOOGLE ADSENSE UNIT AT BOTTOM OF RESULT OVERLAY (SAFE 16PX+ SPACING, NO WHITE CARD) -->
+            <div class="stagger-4 mt-4 pt-3 border-t border-zinc-800/70 w-full max-w-full overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block; width:100%; max-width:100%; overflow:hidden;"
+                     data-ad-client="ca-pub-1874063367142441"
+                     data-ad-slot="9832164119"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
             </div>
 
         </div>
@@ -494,7 +479,7 @@
     <!-- ===================================================================== -->
     <!-- ANIMATED UPI / INSTA / APP LAUNCH OVERLAY                             -->
     <!-- ===================================================================== -->
-    <div id="launchOverlay" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-dark-950/95 backdrop-blur-md transition-opacity duration-250 opacity-0">
+    <div id="launchOverlay" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-dark-950/95 transition-opacity duration-200 opacity-0">
         <div class="w-full max-w-sm rounded-3xl bg-dark-900 border border-emerald-500/35 p-6 shadow-2xl text-center relative overflow-hidden">
             <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -542,7 +527,7 @@
     </div>
 
     <!-- BACKDROP FOR HISTORY & POLICY SHEETS -->
-    <div id="sheetBackdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-200"></div>
+    <div id="sheetBackdrop" class="fixed inset-0 bg-black/80 z-40 hidden opacity-0 transition-opacity duration-200"></div>
 
     <!-- SCAN HISTORY BOTTOM SHEET -->
     <section id="historySheet" class="bottom-sheet sheet-closed fixed inset-x-0 bottom-0 z-50 w-full max-w-md mx-auto bg-dark-900 border-t border-x border-zinc-800 rounded-t-3xl p-5 shadow-2xl max-h-[82vh] flex flex-col">
@@ -596,7 +581,7 @@
         const AUTO_OPEN_KEY = "ms_hyd_auto_open";
 
         let mediaStream = null;
-        let scanAnimFrame = null;
+        let scanTimeoutId = null;
         let isScanning = false;
         let isTorchOn = false;
         let currentFacingMode = "environment";
@@ -604,7 +589,7 @@
         let currentParsedAction = null;
         let autoOpenTimer = null;
 
-        // Offscreen canvas for fast frame decoding
+        // Reusable offscreen canvas for fast, zero-lag frame & gallery decoding
         const scanCanvas = document.createElement("canvas");
         const scanCtx = scanCanvas.getContext("2d", { willReadFrequently: true });
 
@@ -685,35 +670,16 @@
         const toastText = document.getElementById("toastText");
 
         /**
-         * 1. Responsive Auto-Scaling for 728x90 AdSense Units
-         * Ensures the 728x90 ins unit fits inside mobile card containers with zero overflow.
+         * 1. Initialize Responsive Google AdSense Slots (Zero Horizontal Clipping)
          */
         function initResponsiveAds() {
-            const containers = document.querySelectorAll(".ad-scale-container");
-            const updateScale = () => {
-                containers.forEach(container => {
-                    const inner = container.querySelector(".ad-scale-inner");
-                    if (!inner) return;
-                    const availableWidth = container.clientWidth || (Math.min(window.innerWidth, 448) - 56);
-                    const scale = Math.min(1, availableWidth / 728);
-                    inner.style.transform = `scale(${scale})`;
-                    container.style.height = `${Math.max(46, Math.round(90 * scale))}px`;
-                });
-            };
-
-            updateScale();
-            if ("ResizeObserver" in window) {
-                const ro = new ResizeObserver(updateScale);
-                containers.forEach(c => ro.observe(c));
-            } else {
-                window.addEventListener("resize", updateScale);
-            }
-
-            document.querySelectorAll("ins.adsbygoogle").forEach(() => {
-                try {
-                    (window.adsbygoogle = window.adsbygoogle || []).push({});
-                } catch (e) {
-                    console.warn("AdSense push:", e);
+            document.querySelectorAll("ins.adsbygoogle").forEach((insEl) => {
+                if (!insEl.dataset.adsbygoogleStatus) {
+                    try {
+                        (window.adsbygoogle = window.adsbygoogle || []).push({});
+                    } catch (e) {
+                        console.warn("AdSense init:", e);
+                    }
                 }
             });
         }
@@ -890,21 +856,21 @@
                     subText: ""
                 };
             }
-
-            // 4. Domain without protocol (www.example.com)
-            if (/^www\.[a-zA-Z0-9-]+\.[a-zA-Z]{2,}/i.test(text)) {
+            // 4. Domain without protocol (www.example.com or bare domain like instagram.com/user)
+            if (/^(www\.)?[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+(\/[^\s]*)?$/i.test(text) && !text.includes("@")) {
                 const fullUrl = "https://" + text;
+                const isInsta = /^(www\.)?(instagram\.com|instagr\.am)\//i.test(text);
                 return {
-                    category: "WEBSITE URL",
-                    badgeClass: "bg-blue-500/15 border-blue-500/35 text-blue-400",
-                    btnClass: "bg-blue-600 hover:bg-blue-500 shadow-blue-600/25",
+                    category: isInsta ? "INSTAGRAM" : "WEBSITE URL",
+                    badgeClass: isInsta ? "bg-pink-500/15 border-pink-500/35 text-pink-400" : "bg-blue-500/15 border-blue-500/35 text-blue-400",
+                    btnClass: isInsta ? "bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 shadow-pink-600/25" : "bg-blue-600 hover:bg-blue-500 shadow-blue-600/25",
                     hasOpenBtn: true,
-                    openLabel: "Open Website",
+                    openLabel: isInsta ? "Open Instagram" : "Open Website",
                     copyLabel: "Copy Link",
                     copyValue: fullUrl,
-                    mode: "web",
+                    mode: isInsta ? "insta" : "web",
                     targetUrl: fullUrl,
-                    domainLabel: `Domain: ${text.split("/")[0]}`,
+                    domainLabel: isInsta ? "Instagram App / Profile" : `Domain: ${text.split("/")[0]}`,
                     subText: ""
                 };
             }
@@ -1146,17 +1112,17 @@
                 primaryOpenBtn.className = `w-full py-3.5 px-4 rounded-2xl active:scale-[0.98] text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition ${action.btnClass}`;
                 primaryOpenBtn.classList.remove("hidden");
             } else {
-                primaryOpenBtn.classList.add("hidden");
-            }
-
-            // Show Full-Screen Result Modal (Solid/Frosted dark backdrop hides distracting camera)
+            // Show Full-Screen Result Modal (Solid dark backdrop hides camera & prevents GPU lag)
             resultModalOverlay.classList.remove("hidden");
             resultModalOverlay.scrollTop = 0;
 
-            // Refresh AdSense unit inside Result Modal safely
-            try {
-                (window.adsbygoogle = window.adsbygoogle || []).push({});
-            } catch (_) {}
+            // Safely push AdSense inside Result Modal once if not yet initialized
+            const modalAd = resultModalOverlay.querySelector("ins.adsbygoogle");
+            if (modalAd && !modalAd.dataset.adsbygoogleStatus) {
+                try {
+                    (window.adsbygoogle = window.adsbygoogle || []).push({});
+                } catch (_) {}
+            }
 
             // Handle Auto-Open ON vs OFF
             clearTimeout(autoOpenTimer);
@@ -1170,7 +1136,7 @@
                 autoOpenTimer = setTimeout(() => {
                     autoOpenBanner.classList.add("hidden");
                     triggerAnimatedLaunch(action);
-                }, 1150);
+                }, 1500);
             } else {
                 autoOpenBanner.classList.add("hidden");
             }
@@ -1251,9 +1217,9 @@
         function stopScanLoop() {
             isScanning = false;
             laserLine.classList.add("hidden");
-            if (scanAnimFrame) {
-                cancelAnimationFrame(scanAnimFrame);
-                scanAnimFrame = null;
+            if (scanTimeoutId) {
+                clearTimeout(scanTimeoutId);
+                scanTimeoutId = null;
             }
         }
 
@@ -1276,19 +1242,16 @@
                 } catch (_) {}
             }
 
-            let lastDecodeTime = 0;
-
-            const tick = async (now) => {
+            const tick = async () => {
                 if (!isScanning) return;
 
-                if (now - lastDecodeTime >= 110 && cameraVideo.readyState === cameraVideo.HAVE_ENOUGH_DATA) {
-                    lastDecodeTime = now;
+                if (cameraVideo.readyState === cameraVideo.HAVE_ENOUGH_DATA) {
                     const vw = cameraVideo.videoWidth;
                     const vh = cameraVideo.videoHeight;
 
                     if (vw > 0 && vh > 0) {
-                        // Scale frame down to max 640px for ultra-fast 60fps mobile performance
-                        const scale = Math.min(1, 640 / Math.max(vw, vh));
+                        // Scale frame down to max 560px for ultra-smooth, zero-hang mobile performance
+                        const scale = Math.min(1, 560 / Math.max(vw, vh));
                         const cw = Math.floor(vw * scale);
                         const ch = Math.floor(vh * scale);
                         scanCanvas.width = cw;
@@ -1318,10 +1281,13 @@
                     }
                 }
 
-                scanAnimFrame = requestAnimationFrame(tick);
+                // Throttled 220ms scan cycle prevents mobile browser CPU/GPU hang
+                if (isScanning) {
+                    scanTimeoutId = setTimeout(tick, 220);
+                }
             };
 
-            scanAnimFrame = requestAnimationFrame(tick);
+            scanTimeoutId = setTimeout(tick, 220);
         }
 
         function checkTorchCapability() {
@@ -1355,69 +1321,116 @@
         }
 
         /**
-         * 8. Gallery Image QR Decoder (Multi-scale Canvas + jsQR + BarcodeDetector)
+         * 8. Robust 4-Pass Gallery Image QR & URL Decoder
+         * Handles native BarcodeDetector, full-res jsQR, white quiet-zone padded screenshots, and high-contrast threshold pass
          */
         async function decodeGalleryImage(file) {
             return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = async (ev) => {
-                    const img = new Image();
-                    img.onload = async () => {
-                        try {
-                            if ("BarcodeDetector" in window) {
-                                try {
-                                    const detector = new BarcodeDetector({ formats: ["qr_code"] });
-                                    const codes = await detector.detect(img);
-                                    if (codes && codes.length > 0 && codes[0].rawValue) {
-                                        return resolve(codes[0].rawValue);
-                                    }
-                                } catch (_) {}
-                            }
+                const objectUrl = URL.createObjectURL(file);
+                const img = new Image();
 
-                            const scales = [1, 0.65, 1.4];
-                            const canvas = document.createElement("canvas");
-                            const ctx = canvas.getContext("2d", { willReadFrequently: true });
-
-                            for (const scale of scales) {
-                                const w = Math.min(1800, Math.max(120, Math.round(img.width * scale)));
-                                const h = Math.min(1800, Math.max(120, Math.round(img.height * scale)));
-                                canvas.width = w;
-                                canvas.height = h;
-                                ctx.clearRect(0, 0, w, h);
-                                ctx.drawImage(img, 0, 0, w, h);
-
-                                const imageData = ctx.getImageData(0, 0, w, h);
-                                if (typeof jsQR === "function") {
-                                    const code = jsQR(imageData.data, w, h, { inversionAttempts: "attemptBoth" });
-                                    if (code && code.data) {
-                                        return resolve(code.data);
-                                    }
+                img.onload = async () => {
+                    try {
+                        // Pass 1: Native Hardware BarcodeDetector (if available)
+                        if ("BarcodeDetector" in window) {
+                            try {
+                                const detector = new BarcodeDetector({ formats: ["qr_code"] });
+                                const codes = await detector.detect(img);
+                                if (codes && codes.length > 0 && codes[0].rawValue) {
+                                    URL.revokeObjectURL(objectUrl);
+                                    return resolve(codes[0].rawValue);
                                 }
-                            }
-                            reject(new Error("No QR found"));
-                        } catch (err) {
-                            reject(err);
+                            } catch (_) {}
                         }
-                    };
-                    img.onerror = () => reject(new Error("Invalid image"));
-                    img.src = ev.target.result;
+
+                        if (typeof jsQR !== "function") {
+                            URL.revokeObjectURL(objectUrl);
+                            return reject(new Error("Decoder unavailable"));
+                        }
+
+                        const origW = img.naturalWidth || img.width;
+                        const origH = img.naturalHeight || img.height;
+
+                        // Pass 2: jsQR at Original Resolution (capped at 1400px max dimension)
+                        const capScale = Math.min(1, 1400 / Math.max(origW, origH));
+                        const w2 = Math.max(120, Math.round(origW * capScale));
+                        const h2 = Math.max(120, Math.round(origH * capScale));
+                        scanCanvas.width = w2;
+                        scanCanvas.height = h2;
+                        scanCtx.fillStyle = "#ffffff";
+                        scanCtx.fillRect(0, 0, w2, h2);
+                        scanCtx.drawImage(img, 0, 0, w2, h2);
+
+                        let imgData = scanCtx.getImageData(0, 0, w2, h2);
+                        let code = jsQR(imgData.data, w2, h2, { inversionAttempts: "attemptBoth" });
+                        if (code && code.data) {
+                            URL.revokeObjectURL(objectUrl);
+                            return resolve(code.data);
+                        }
+
+                        // Pass 3: Scaled to 700px with generous white quiet-zone border (fixes edge-to-edge WhatsApp/GPay/Insta QR screenshots)
+                        const targetScale = 700 / Math.max(origW, origH);
+                        const innerW = Math.max(120, Math.round(origW * targetScale));
+                        const innerH = Math.max(120, Math.round(origH * targetScale));
+                        const pad = 48;
+                        const w3 = innerW + pad * 2;
+                        const h3 = innerH + pad * 2;
+
+                        scanCanvas.width = w3;
+                        scanCanvas.height = h3;
+                        scanCtx.fillStyle = "#ffffff";
+                        scanCtx.fillRect(0, 0, w3, h3);
+                        scanCtx.drawImage(img, pad, pad, innerW, innerH);
+
+                        imgData = scanCtx.getImageData(0, 0, w3, h3);
+                        code = jsQR(imgData.data, w3, h3, { inversionAttempts: "attemptBoth" });
+                        if (code && code.data) {
+                            URL.revokeObjectURL(objectUrl);
+                            return resolve(code.data);
+                        }
+
+                        // Pass 4: High-Contrast Grayscale / Binarized Threshold Pass (fixes low-contrast or dark-mode QR screenshots)
+                        const data = imgData.data;
+                        for (let i = 0; i < data.length; i += 4) {
+                            const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                            const bin = lum > 135 ? 255 : 0;
+                            data[i] = data[i + 1] = data[i + 2] = bin;
+                        }
+                        code = jsQR(data, w3, h3, { inversionAttempts: "attemptBoth" });
+                        if (code && code.data) {
+                            URL.revokeObjectURL(objectUrl);
+                            return resolve(code.data);
+                        }
+
+                        URL.revokeObjectURL(objectUrl);
+                        reject(new Error("No QR found"));
+                    } catch (err) {
+                        URL.revokeObjectURL(objectUrl);
+                        reject(err);
+                    }
                 };
-                reader.onerror = () => reject(new Error("File error"));
-                reader.readAsDataURL(file);
+
+                img.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    reject(new Error("Invalid image"));
+                };
+
+                img.src = objectUrl;
             });
         }
 
         galleryFileInput.addEventListener("change", async (e) => {
             const file = e.target.files && e.target.files[0];
+            // Reset input immediately so same or new image can be re-selected anytime
+            galleryFileInput.value = "";
             if (!file) return;
+
             showToast("Scanning gallery image...");
             try {
                 const decoded = await decodeGalleryImage(file);
                 onQrDetected(decoded);
             } catch (_) {
                 showToast("No valid QR code found in image");
-            } finally {
-                galleryFileInput.value = "";
             }
         });
 
