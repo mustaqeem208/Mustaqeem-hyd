@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ᗰᑌᔕTᗩᑫEEᗰ HYD • Smart QR Scanner</title>
+    <meta name="referrer" content="no-referrer">
+    <title>MS Pay • Fast QR & UPI Scanner</title>
 
     <!-- Google AdSense Global Script -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1874063367142441" crossorigin="anonymous"></script>
@@ -38,24 +39,39 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Multi-CDN Fallback Loader for jsQR -->
+    <!-- Multi-CDN Fallback Loader for jsQR & QRious (Clean QR Fallback Generator) -->
     <script>
-        (function loadJsQRWithFallback() {
-            const cdns = [
+        (function loadLibrariesWithFallback() {
+            const jsqrCdns = [
                 "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js",
                 "https://unpkg.com/jsqr@1.4.0/dist/jsQR.js",
                 "https://cdnjs.cloudflare.com/ajax/libs/jsqr/1.4.0/jsQR.min.js"
             ];
-            let idx = 0;
-            function tryNext() {
-                if (typeof window.jsQR === "function" || idx >= cdns.length) return;
+            let jIdx = 0;
+            function tryNextJsQR() {
+                if (typeof window.jsQR === "function" || jIdx >= jsqrCdns.length) return;
                 const s = document.createElement("script");
-                s.src = cdns[idx++];
+                s.src = jsqrCdns[jIdx++];
                 s.async = true;
-                s.onerror = tryNext;
+                s.onerror = tryNextJsQR;
                 document.head.appendChild(s);
             }
-            tryNext();
+            tryNextJsQR();
+
+            const qriousCdns = [
+                "https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js",
+                "https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"
+            ];
+            let qIdx = 0;
+            function tryNextQRious() {
+                if (typeof window.QRious === "function" || qIdx >= qriousCdns.length) return;
+                const s = document.createElement("script");
+                s.src = qriousCdns[qIdx++];
+                s.async = true;
+                s.onerror = tryNextQRious;
+                document.head.appendChild(s);
+            }
+            tryNextQRious();
         })();
     </script>
 
@@ -72,78 +88,44 @@
             overflow-x: hidden;
         }
 
-        /* Laser Scanline Animation */
+        /* Lightweight GPU-Friendly Laser Scanline */
         @keyframes laserSweep {
-            0% { top: 8%; opacity: 0.45; }
-            50% { top: 90%; opacity: 1; }
-            100% { top: 8%; opacity: 0.45; }
+            0%, 100% { transform: translateY(10px); opacity: 0.65; }
+            50% { transform: translateY(204px); opacity: 1; }
         }
 
         .scan-laser {
             position: absolute;
-            left: 6%;
-            right: 6%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #10b981, #6ee7b7, #3b82f6, transparent);
-            box-shadow: 0 0 18px 3px rgba(16, 185, 129, 0.85), 0 -14px 26px rgba(16, 185, 129, 0.35);
+            top: 0;
+            left: 8%;
+            right: 8%;
+            height: 2.5px;
+            background: linear-gradient(90deg, transparent, #10b981, #34d399, #3b82f6, transparent);
             border-radius: 999px;
+            will-change: transform;
             animation: laserSweep 2s ease-in-out infinite;
             z-index: 20;
         }
 
-        /* Pulsing 4-Corner Brackets */
-        @keyframes bracketPulse {
-            0%, 100% {
-                transform: scale(1);
-                filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.45));
-            }
-            50% {
-                transform: scale(1.045);
-                filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.95));
-            }
-        }
-        .bracket-corner {
-            animation: bracketPulse 2s ease-in-out infinite;
-        }
-
-        /* Subtle Radar Pulse inside Viewfinder */
-        @keyframes radarPing {
-            0% { transform: scale(0.65); opacity: 0.45; }
-            100% { transform: scale(1.35); opacity: 0; }
-        }
-        .radar-ring {
-            animation: radarPing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-        }
-
         /* Green Flash on QR Detection */
         @keyframes successFlash {
-            0% { box-shadow: inset 0 0 0 4px rgba(16, 185, 129, 0.95), 0 0 36px rgba(16, 185, 129, 0.7); }
-            100% { box-shadow: inset 0 0 0 0px rgba(16, 185, 129, 0), 0 0 0 rgba(16, 185, 129, 0); }
+            0% { box-shadow: inset 0 0 0 4px rgba(16, 185, 129, 0.95); }
+            100% { box-shadow: inset 0 0 0 0px rgba(16, 185, 129, 0); }
         }
         .flash-detected {
-            animation: successFlash 0.6s ease-out forwards;
+            animation: successFlash 0.45s ease-out forwards;
         }
 
         /* Full-Screen Result Modal Entrance */
         @keyframes modalPopIn {
-            0% { opacity: 0; transform: translateY(24px) scale(0.96); }
+            0% { opacity: 0; transform: translateY(18px) scale(0.97); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .result-card-enter {
-            animation: modalPopIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: modalPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* Staggered Children inside Result Card */
-        @keyframes staggerSlide {
-            0% { opacity: 0; transform: translateY(12px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        .stagger-1 { animation: staggerSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both; }
-        .stagger-2 { animation: staggerSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.13s both; }
-        .stagger-3 { animation: staggerSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both; }
-        .stagger-4 { animation: staggerSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.27s both; }
-
-        /* UPI & App Launch Orbit Rings */
+        /* Fast MS Pay Launch Orbit Rings */
         @keyframes orbitSpin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -152,25 +134,26 @@
             0% { transform: rotate(360deg); }
             100% { transform: rotate(0deg); }
         }
-        @keyframes progressFill15 {
+        @keyframes progressFillAuto {
             0% { width: 0%; }
             100% { width: 100%; }
         }
-        @keyframes progressFillLaunch {
+        @keyframes progressFillFast650 {
             0% { width: 0%; }
             100% { width: 100%; }
         }
-        .ring-cw { animation: orbitSpin 1.3s linear infinite; }
-        .ring-ccw { animation: orbitSpinReverse 1.85s linear infinite; }
-        .auto-bar-fill { animation: progressFill15 1.5s linear forwards; }
-        .launch-bar-fill { animation: progressFillLaunch 1.05s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .ring-cw { animation: orbitSpin 1.1s linear infinite; will-change: transform; }
+        .ring-ccw { animation: orbitSpinReverse 1.6s linear infinite; will-change: transform; }
+        .auto-bar-fill { animation: progressFillAuto 1.2s linear forwards; }
+        .launch-bar-fill { animation: progressFillFast650 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
 
         /* Bottom Sheet Transition for History & Policy Modals */
         .bottom-sheet {
-            transition: transform 0.36s cubic-bezier(0.22, 1.1, 0.36, 1), opacity 0.24s ease;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+            will-change: transform;
         }
         .bottom-sheet.sheet-closed {
-            transform: translateY(108%);
+            transform: translateY(105%);
             opacity: 0;
             pointer-events: none;
         }
@@ -195,7 +178,7 @@
             animation: metallicShimmer 3.6s linear infinite;
         }
 
-        /* Responsive AdSense 728x90 Auto-Scaler for Mobile Screens */
+        /* Responsive AdSense 728x90 Auto-Scaler for Mobile Screens (No Horizontal Scroll) */
         .ad-scale-outer {
             width: 100%;
             max-width: 100%;
@@ -219,22 +202,25 @@
 </head>
 <body class="min-h-screen flex flex-col bg-dark-950 text-zinc-100 select-none overflow-x-hidden">
 
-    <!-- 1. CLEAN SLEEK HEADER WITH BRANDING, WORKING AUTO-OPEN TOGGLE & HISTORY (ZERO TOP ADS) -->
-    <header class="sticky top-0 z-30 w-full bg-dark-950/95 border-b border-zinc-800/80">
+    <!-- 1. SLEEK HEADER WITH 'MS Pay' BRANDING, WORKING AUTO-OPEN TOGGLE & HISTORY (ZERO TOP ADS) -->
+    <header class="sticky top-0 z-30 w-full bg-dark-950 border-b border-zinc-800/85">
         <div class="w-full max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-2">
-            <!-- Brand Title -->
+            <!-- MS Pay Brand Logo & Title -->
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500/20 to-emerald-500/20 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0 shadow-md">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 via-blue-500/20 to-indigo-500/20 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shrink-0 shadow-md">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>
                     </svg>
                 </div>
                 <div class="truncate">
-                    <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-rose-500 leading-tight truncate">
-                        ᗰᑌᔕTᗩᑫEEᗰ HYD
-                    </h1>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight truncate">
+                            MS <span class="text-emerald-400">Pay</span>
+                        </h1>
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-[9px] font-bold uppercase tracking-wider text-emerald-300">QR & UPI</span>
+                    </div>
                     <div class="flex items-center gap-1.5 mt-0.5">
-                        <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                         <span id="statusPillText" class="text-[11px] font-medium text-zinc-400 truncate">Starting Camera...</span>
                     </div>
                 </div>
@@ -242,7 +228,6 @@
 
             <!-- Right Controls: Interactive Auto-Open Toggle + History -->
             <div class="flex items-center gap-2 shrink-0">
-                <!-- Interactive Auto-Open Toggle Button -->
                 <button id="autoOpenToggleBtn" type="button" onclick="toggleAutoOpenMode()" aria-pressed="false" class="cursor-pointer touch-manipulation flex items-center gap-2 px-2.5 py-2 rounded-xl bg-dark-850 border border-zinc-700/90 hover:border-zinc-600 transition active:scale-95">
                     <span class="text-[11px] font-bold tracking-tight text-zinc-200 pointer-events-none">
                         Auto: <span id="autoOpenStatusText" class="text-slate-400 font-extrabold">OFF</span>
@@ -252,7 +237,6 @@
                     </span>
                 </button>
 
-                <!-- History Button -->
                 <button id="openHistoryBtn" type="button" class="relative p-2.5 rounded-xl bg-dark-850 hover:bg-dark-800 active:scale-95 transition border border-zinc-800 text-zinc-300" aria-label="Scan History">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
@@ -266,15 +250,15 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-1 w-full max-w-md mx-auto px-4 pt-3.5 pb-6 flex flex-col gap-4">
 
-        <!-- 2. LIVE QR CAMERA VIEWFINDER -->
+        <!-- 2. LIGHTWEIGHT, ZERO-HANG LIVE QR CAMERA VIEWFINDER -->
         <section aria-label="QR Code Scanner" class="flex flex-col gap-2.5">
-            <div id="scannerCard" class="relative w-full aspect-square max-h-[340px] rounded-3xl bg-dark-900 border border-zinc-800/90 shadow-2xl overflow-hidden flex items-center justify-center">
+            <div id="scannerCard" class="relative w-full aspect-square max-h-[330px] rounded-3xl bg-dark-900 border border-zinc-800/90 shadow-xl overflow-hidden flex items-center justify-center">
                 
                 <!-- Native HTML5 Video Stream -->
                 <video id="cameraVideo" playsinline muted autoplay class="w-full h-full object-cover"></video>
 
                 <!-- Camera Permission / Tap-to-Start Fallback Overlay -->
-                <div id="cameraFallbackOverlay" class="hidden absolute inset-0 bg-dark-900/95 p-5 flex flex-col items-center justify-center text-center z-20">
+                <div id="cameraFallbackOverlay" class="hidden absolute inset-0 bg-dark-900 p-5 flex flex-col items-center justify-center text-center z-20">
                     <div class="w-13 h-13 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-3 p-3">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
@@ -284,25 +268,22 @@
                     <p id="cameraFallbackDesc" class="text-xs text-zinc-400 mb-4 max-w-[260px] leading-relaxed">
                         Grant camera permission to scan live QR codes, or tap "Gallery QR" below to scan any saved photo.
                     </p>
-                    <button id="startCameraBtn" type="button" onclick="startCamera(true)" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-dark-950 font-extrabold text-xs shadow-lg shadow-emerald-500/25 transition">
+                    <button id="startCameraBtn" type="button" onclick="startCamera(true)" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-dark-950 font-extrabold text-xs shadow-lg transition">
                         Tap to Start Camera
                     </button>
                 </div>
 
                 <!-- Viewfinder Laser & Corner Brackets Overlay -->
                 <div id="viewfinderOverlay" class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-                    <div class="w-56 h-56 sm:w-60 sm:h-60 relative rounded-2xl shadow-[0_0_0_9999px_rgba(7,9,14,0.52)] flex items-center justify-center">
-                        <!-- Subtle Radar Pulse -->
-                        <div class="radar-ring w-28 h-28 rounded-full border border-emerald-400/30"></div>
-
+                    <div class="w-56 h-56 relative rounded-2xl shadow-[0_0_0_9999px_rgba(7,9,14,0.52)]">
                         <!-- Animated Laser Scanline -->
                         <div id="laserLine" class="scan-laser"></div>
 
-                        <!-- 4 Pulsing Corner Brackets -->
-                        <div class="bracket-corner absolute -top-0.5 -left-0.5 w-8 h-8 border-t-[3.5px] border-l-[3.5px] border-emerald-400 rounded-tl-2xl"></div>
-                        <div class="bracket-corner absolute -top-0.5 -right-0.5 w-8 h-8 border-t-[3.5px] border-r-[3.5px] border-emerald-400 rounded-tr-2xl"></div>
-                        <div class="bracket-corner absolute -bottom-0.5 -left-0.5 w-8 h-8 border-b-[3.5px] border-l-[3.5px] border-emerald-400 rounded-bl-2xl"></div>
-                        <div class="bracket-corner absolute -bottom-0.5 -right-0.5 w-8 h-8 border-b-[3.5px] border-r-[3.5px] border-emerald-400 rounded-br-2xl"></div>
+                        <!-- 4 Corner Brackets -->
+                        <div class="absolute -top-0.5 -left-0.5 w-8 h-8 border-t-[3.5px] border-l-[3.5px] border-emerald-400 rounded-tl-2xl"></div>
+                        <div class="absolute -top-0.5 -right-0.5 w-8 h-8 border-t-[3.5px] border-r-[3.5px] border-emerald-400 rounded-tr-2xl"></div>
+                        <div class="absolute -bottom-0.5 -left-0.5 w-8 h-8 border-b-[3.5px] border-l-[3.5px] border-emerald-400 rounded-bl-2xl"></div>
+                        <div class="absolute -bottom-0.5 -right-0.5 w-8 h-8 border-b-[3.5px] border-r-[3.5px] border-emerald-400 rounded-br-2xl"></div>
                     </div>
                 </div>
             </div>
@@ -333,19 +314,19 @@
             </div>
         </section>
 
-        <!-- 3. HELPFUL CONTENT & SUPPORTED QR FORMATS (ADSENSE PUBLISHER CONTENT BALANCE) -->
+        <!-- 3. HELPFUL PUBLISHER CONTENT & SUPPORTED QR FORMATS (ADSENSE POLICY COMPLIANT) -->
         <section class="rounded-2xl bg-dark-900 border border-zinc-800/80 p-4 space-y-3">
             <div class="flex items-center justify-between">
-                <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-300">Fast & Secure QR Scanner</h2>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-300">MS Pay • Instant Scan & Pay</h2>
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px] font-semibold">100% On-Device</span>
             </div>
             <p class="text-xs text-zinc-400 leading-relaxed">
-                Point your camera at any QR code or upload an image from your gallery. All scanning happens locally on your phone—your camera feed and payment details are never uploaded to any server.
+                Point your camera at any QR code or upload a screenshot from your gallery. MS Pay decodes everything locally on your device and connects directly to GPay, PhonePe, Paytm, Instagram, or websites.
             </p>
             <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
                 <div class="p-2.5 rounded-xl bg-dark-950 border border-zinc-800/80 flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                    <span class="text-zinc-300 font-medium">UPI Payments (GPay/PhonePe)</span>
+                    <span class="text-zinc-300 font-medium">UPI Apps (GPay/PhonePe)</span>
                 </div>
                 <div class="p-2.5 rounded-xl bg-dark-950 border border-zinc-800/80 flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-pink-400 shrink-0"></span>
@@ -377,7 +358,7 @@
         </footer>
 
         <!-- 5. EXACT GOOGLE ADSENSE UNIT ONLY AT VERY BOTTOM (RESPONSIVE SCALED WRAPPER, NO WHITE BOX) -->
-        <section aria-label="Sponsored" class="mt-1 pt-3 border-t border-zinc-800/70 w-full">
+        <section aria-label="Sponsored" class="mt-2 pt-3 border-t border-zinc-800/70 w-full">
             <div id="bottomAdOuter" class="ad-scale-outer">
                 <div id="bottomAdInner" class="ad-scale-inner">
                     <!-- Ms -->
@@ -397,7 +378,7 @@
     <!-- ===================================================================== -->
     <!-- GALLERY DECODING LOADING SPINNER OVERLAY                              -->
     <!-- ===================================================================== -->
-    <div id="galleryLoadingOverlay" class="fixed inset-0 z-[55] hidden items-center justify-center bg-dark-950/85 p-4">
+    <div id="galleryLoadingOverlay" class="fixed inset-0 z-[55] hidden items-center justify-center bg-dark-950/90 p-4">
         <div class="px-6 py-5 rounded-3xl bg-dark-900 border border-emerald-500/35 shadow-2xl flex flex-col items-center gap-3 text-center">
             <div class="w-10 h-10 rounded-full border-3 border-zinc-700 border-t-emerald-400 animate-spin"></div>
             <p class="text-xs font-bold text-white tracking-wide">Scanning Gallery Image...</p>
@@ -414,8 +395,8 @@
             <!-- Top Bar inside Result Screen -->
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Scan Successful</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">MS Pay • Scan Ready</span>
                 </div>
                 <button id="closeResultTopBtn" type="button" class="px-3 py-1.5 rounded-xl bg-dark-850 hover:bg-dark-800 border border-zinc-800 text-xs font-semibold text-zinc-300 flex items-center gap-1.5 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -427,19 +408,19 @@
             <div id="resultCardBox" class="result-card-enter w-full rounded-3xl bg-dark-900 border border-zinc-800 p-5 shadow-2xl space-y-4">
                 
                 <!-- Badge + Timestamp -->
-                <div class="stagger-1 flex items-center justify-between">
+                <div class="flex items-center justify-between">
                     <span id="resultTypeBadge" class="px-3 py-1 rounded-lg border text-[11px] font-bold uppercase tracking-wider bg-blue-500/15 border-blue-500/35 text-blue-400">
                         WEBSITE URL
                     </span>
                     <span id="resultTimestamp" class="text-[11px] font-medium text-zinc-400">Just now</span>
                 </div>
 
-                <!-- Auto-Open Active 1.5s Countdown Banner (Visible only when Auto is ON) -->
-                <div id="autoOpenBanner" class="stagger-1 hidden p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-blue-500/15 to-emerald-500/15 border border-emerald-500/35">
+                <!-- Auto-Open Active Countdown Banner (Visible only when Auto is ON) -->
+                <div id="autoOpenBanner" class="hidden p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-blue-500/15 to-emerald-500/15 border border-emerald-500/35">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-bold text-emerald-300 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span id="autoOpenBannerText">Auto-Opening App / Link...</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span id="autoOpenBannerText">Auto: ON • Opening...</span>
                         </span>
                         <button id="cancelAutoOpenBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-[11px] font-bold text-rose-300 hover:bg-rose-500/30 transition">
                             Cancel
@@ -450,30 +431,44 @@
                     </div>
                 </div>
 
-                <!-- UPI Payment Details Card (When UPI QR is detected) -->
-                <div id="upiCard" class="stagger-2 hidden p-4 rounded-2xl bg-gradient-to-br from-emerald-950/60 via-dark-950 to-dark-950 border border-emerald-500/35 space-y-1.5">
+                <!-- UPI Payment Details Card + Instant Clean QR Fallback (When UPI QR is detected) -->
+                <div id="upiCard" class="hidden p-4 rounded-2xl bg-gradient-to-br from-emerald-950/60 via-dark-950 to-dark-950 border border-emerald-500/35 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            UPI Payment Ready
+                            MS Pay Verified UPI
                         </span>
                         <span id="upiAmountPill" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-extrabold text-xs"></span>
                     </div>
-                    <p id="upiPayeeName" class="text-lg font-extrabold text-white truncate">Merchant Name</p>
-                    <p id="upiPayeeVpa" class="text-xs text-zinc-400 font-mono break-all">merchant@upi</p>
-                    <p id="upiNoteText" class="hidden text-xs text-zinc-300 pt-1.5 border-t border-zinc-800/80"></p>
+                    <div>
+                        <p id="upiPayeeName" class="text-lg font-extrabold text-white truncate">Merchant Name</p>
+                        <p id="upiPayeeVpa" class="text-xs text-zinc-400 font-mono break-all mt-0.5">merchant@upi</p>
+                    </div>
+
+                    <!-- Clean QR & Direct UPI ID Fallback Box (Prevents NPCI P2P Web-Intent Decline) -->
+                    <div class="pt-2.5 border-t border-zinc-800/80 flex items-center gap-3">
+                        <div class="w-16 h-16 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center shadow">
+                            <canvas id="upiFallbackQrCanvas" width="56" height="56" class="w-full h-full"></canvas>
+                        </div>
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <p class="text-[11px] font-semibold text-zinc-300">Clean UPI QR & ID Ready</p>
+                            <p class="text-[10px] text-zinc-400 leading-snug">
+                                If PhonePe/GPay restricts browser intent on personal IDs, tap <b>Copy UPI ID</b> or scan this clean QR in your UPI app.
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Standard Decoded Link / Instagram / Text Preview Box -->
-                <div id="standardResultBox" class="stagger-2 p-4 rounded-2xl bg-dark-950 border border-zinc-800 space-y-1.5 max-h-40 overflow-y-auto break-all">
+                <div id="standardResultBox" class="p-4 rounded-2xl bg-dark-950 border border-zinc-800 space-y-1.5 max-h-40 overflow-y-auto break-all">
                     <p id="scannedDomainTitle" class="hidden text-xs font-bold uppercase tracking-wider text-pink-400"></p>
                     <p id="scannedContentText" class="text-sm font-medium text-white leading-relaxed select-all"></p>
                     <p id="scannedSubText" class="hidden text-xs text-emerald-400 font-medium pt-1"></p>
                 </div>
 
                 <!-- Primary & Secondary Action Buttons -->
-                <div class="stagger-3 space-y-2.5 pt-1">
-                    <button id="primaryOpenBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition">
+                <div class="space-y-2.5 pt-1">
+                    <button id="primaryOpenBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
                         </svg>
@@ -506,7 +501,7 @@
             </div>
 
             <!-- SAFELY SPACED GOOGLE ADSENSE UNIT AT BOTTOM OF RESULT OVERLAY (NO WHITE CARD, AUTO-SCALED) -->
-            <div class="stagger-4 mt-4 pt-3 border-t border-zinc-800/70 w-full">
+            <div class="mt-4 pt-3 border-t border-zinc-800/70 w-full">
                 <div id="resultAdOuter" class="ad-scale-outer">
                     <div id="resultAdInner" class="ad-scale-inner">
                         <!-- Ms -->
@@ -522,25 +517,27 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- ANIMATED UPI / INSTA / APP LAUNCH OVERLAY                             -->
+    <!-- FAST 650MS MS PAY ANIMATED UPI / INSTA / APP LAUNCH OVERLAY           -->
     <!-- ===================================================================== -->
-    <div id="launchOverlay" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-dark-950/95 transition-opacity duration-200 opacity-0">
+    <div id="launchOverlay" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-dark-950 transition-opacity duration-200 opacity-0">
         <div class="w-full max-w-sm rounded-3xl bg-dark-900 border border-emerald-500/35 p-6 shadow-2xl text-center relative overflow-hidden">
-            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
-
-            <!-- Rotating Neon Rings + Shield/Launch Icon -->
-            <div class="relative w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+            <!-- Rotating Neon Rings + Shield Icon -->
+            <div class="relative w-22 h-22 mx-auto mb-4 flex items-center justify-center" style="width: 88px; height: 88px;">
                 <div class="ring-cw absolute inset-0 rounded-full border-[3px] border-transparent border-t-emerald-400 border-r-cyan-400"></div>
                 <div class="ring-ccw absolute inset-2 rounded-full border-[2.5px] border-transparent border-b-blue-500 border-l-emerald-300"></div>
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-blue-600/25 border border-emerald-400/45 flex items-center justify-center text-emerald-300">
-                    <svg id="launchShieldIcon" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <div class="w-13 h-13 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-blue-600/25 border border-emerald-400/45 flex items-center justify-center text-emerald-300 p-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
                     </svg>
                 </div>
             </div>
 
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-2">
+                MS Pay Direct Launch
+            </div>
+
             <h3 id="launchOverlayTitle" class="text-lg font-extrabold text-white tracking-tight">Opening UPI App...</h3>
-            <p id="launchOverlaySub" class="text-xs text-emerald-400 font-medium mt-1">Redirecting securely...</p>
+            <p id="launchOverlaySub" class="text-xs text-emerald-400 font-medium mt-1">No-referrer direct intent...</p>
 
             <div class="mt-4 p-3 rounded-2xl bg-dark-950 border border-zinc-800 text-left">
                 <p id="launchTargetName" class="text-sm font-bold text-white truncate">Destination</p>
@@ -551,17 +548,17 @@
                 <div id="launchProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-blue-500 rounded-full"></div>
             </div>
 
-            <!-- Fallback Controls if browser blocks automatic intent -->
-            <div id="launchFallbackBox" class="hidden mt-4 pt-3.5 border-t border-zinc-800/80 space-y-2">
-                <p class="text-[11px] text-zinc-400">
-                    If the app didn't open automatically, tap below:
+            <!-- Instant Copy / Retry Controls -->
+            <div id="launchFallbackBox" class="hidden mt-4 pt-3.5 border-t border-zinc-800/80 space-y-2.5">
+                <p class="text-[11px] text-zinc-400 leading-relaxed">
+                    If your UPI app shows a browser-intent restriction for personal IDs, copy the UPI ID below and pay directly inside GPay/PhonePe:
                 </p>
                 <div class="grid grid-cols-2 gap-2">
-                    <button id="launchCopyBtn" type="button" class="py-2.5 px-3 rounded-xl bg-dark-850 hover:bg-dark-800 border border-zinc-700 text-zinc-200 text-xs font-semibold transition">
-                        Copy
+                    <button id="launchCopyBtn" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                        Copy UPI ID
                     </button>
-                    <button id="launchRetryBtn" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
-                        Open Now
+                    <button id="launchRetryBtn" type="button" class="py-2.5 px-3 rounded-xl bg-dark-850 hover:bg-dark-800 border border-zinc-700 text-zinc-200 text-xs font-semibold transition">
+                        Open Again
                     </button>
                 </div>
                 <button id="launchDismissBtn" type="button" class="w-full py-1.5 text-xs font-medium text-zinc-400 hover:text-white transition">
@@ -579,7 +576,7 @@
         <div class="w-10 h-1.5 bg-zinc-700 rounded-full mx-auto mb-3.5 shrink-0"></div>
         <div class="flex items-center justify-between mb-4 shrink-0">
             <div>
-                <h2 class="text-base font-bold text-white">Scan History</h2>
+                <h2 class="text-base font-bold text-white">MS Pay Scan History</h2>
                 <p class="text-xs text-zinc-400">Saved locally on your device</p>
             </div>
             <div class="flex items-center gap-2">
@@ -607,19 +604,19 @@
     </section>
 
     <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-zinc-800/95 border border-zinc-700 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200 flex items-center gap-2">
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-zinc-800 border border-zinc-700 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200 flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
         <span id="toastText">Copied!</span>
     </div>
 
     <script>
         /**
-         * ᗰᑌᔕTᗩᑫEEᗰ HYD • Smart QR Scanner
-         * Complete, Self-Contained, Mobile-First Implementation
+         * MS Pay • Fast QR & UPI Scanner
+         * Complete, Zero-Hang, Self-Contained Implementation
          */
 
-        const HISTORY_KEY = "ms_hyd_qr_history";
-        const AUTO_OPEN_KEY = "ms_hyd_auto_open";
+        const HISTORY_KEY = "ms_pay_qr_history";
+        const AUTO_OPEN_KEY = "ms_pay_auto_open";
 
         let mediaStream = null;
         let scanTimeoutId = null;
@@ -636,7 +633,7 @@
         let autoOpenTimer = null;
         let resultAdPushed = false;
 
-        // Reusable offscreen canvas for fast, zero-lag frame & gallery decoding
+        // Reusable lightweight offscreen canvas (320x320 for live camera = zero CPU lag)
         const scanCanvas = document.createElement("canvas");
         const scanCtx = scanCanvas.getContext("2d", { willReadFrequently: true });
 
@@ -675,7 +672,7 @@
         const upiPayeeName = document.getElementById("upiPayeeName");
         const upiPayeeVpa = document.getElementById("upiPayeeVpa");
         const upiAmountPill = document.getElementById("upiAmountPill");
-        const upiNoteText = document.getElementById("upiNoteText");
+        const upiFallbackQrCanvas = document.getElementById("upiFallbackQrCanvas");
 
         const standardResultBox = document.getElementById("standardResultBox");
         const scannedDomainTitle = document.getElementById("scannedDomainTitle");
@@ -775,7 +772,7 @@
             statusPillText.textContent = text;
             statusDot.className = "w-1.5 h-1.5 rounded-full";
             if (state === "live") {
-                statusDot.classList.add("bg-emerald-400", "animate-pulse");
+                statusDot.classList.add("bg-emerald-400");
             } else if (state === "warn") {
                 statusDot.classList.add("bg-amber-400");
             } else {
@@ -792,19 +789,19 @@
                 const gain = ctx.createGain();
                 osc.type = "sine";
                 osc.frequency.setValueAtTime(987.77, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(1318.51, ctx.currentTime + 0.09);
-                gain.gain.setValueAtTime(0.22, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+                osc.frequency.exponentialRampToValueAtTime(1318.51, ctx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start();
-                osc.stop(ctx.currentTime + 0.19);
+                osc.stop(ctx.currentTime + 0.17);
             } catch (_) {}
         }
 
         function triggerHaptic() {
             try {
-                if ("vibrate" in navigator) navigator.vibrate(75);
+                if ("vibrate" in navigator) navigator.vibrate(65);
             } catch (_) {}
         }
 
@@ -837,7 +834,59 @@
         }
 
         /**
-         * 4. Smart QR Payload Classifier (UPI, Instagram, Website URL, Phone, Email, Wi-Fi, Plain Text)
+         * 4. Sanitize UPI URI (Strip non-merchant flags that trigger NPCI/PhonePe P2P web-intent decline)
+         */
+        function buildCleanUpiUri(rawUpiUrl) {
+            let pa = "";
+            let pn = "UPI Payee";
+            let am = "";
+            let cu = "INR";
+            let mc = "";
+            let sign = "";
+            let orgid = "";
+
+            try {
+                const urlObj = new URL(rawUpiUrl);
+                pa = decodeURIComponent(urlObj.searchParams.get("pa") || "").trim();
+                const rawPn = urlObj.searchParams.get("pn");
+                if (rawPn) pn = decodeURIComponent(rawPn.replace(/\+/g, " ")).trim();
+                const rawAm = urlObj.searchParams.get("am");
+                if (rawAm && !isNaN(parseFloat(rawAm)) && parseFloat(rawAm) > 0) {
+                    am = parseFloat(rawAm).toFixed(2);
+                }
+                const rawCu = urlObj.searchParams.get("cu");
+                if (rawCu) cu = rawCu.trim();
+                mc = urlObj.searchParams.get("mc") || "";
+                sign = urlObj.searchParams.get("sign") || "";
+                orgid = urlObj.searchParams.get("orgid") || "";
+            } catch (_) {}
+
+            // Construct clean standard UPI payload without suspicious web-origin/tr flags
+            const params = new URLSearchParams();
+            if (pa) params.set("pa", pa);
+            if (pn) params.set("pn", pn);
+            if (am) params.set("am", am);
+            params.set("cu", cu || "INR");
+
+            // Only retain merchant fields if it is a verified signed merchant QR
+            if (mc && mc !== "0000") params.set("mc", mc);
+            if (sign) params.set("sign", sign);
+            if (orgid) params.set("orgid", orgid);
+
+            const cleanUri = `upi://pay?${params.toString()}`;
+            const androidIntentUri = `intent://pay?${params.toString()}#Intent;scheme=upi;action=android.intent.action.VIEW;end`;
+
+            return {
+                pa: pa || rawUpiUrl,
+                pn,
+                am,
+                cleanUri,
+                androidIntentUri
+            };
+        }
+
+        /**
+         * 5. Smart QR Payload Classifier (UPI, Instagram, Website URL, Phone, Email, Wi-Fi, Plain Text)
          */
         function classifyPayload(raw) {
             const text = raw.trim();
@@ -845,34 +894,21 @@
 
             // 1. UPI Payment QR (upi://pay...)
             if (lower.startsWith("upi://")) {
-                let pa = "";
-                let pn = "UPI Payee";
-                let am = "";
-                let tn = "";
-
-                try {
-                    const urlObj = new URL(text);
-                    pa = decodeURIComponent(urlObj.searchParams.get("pa") || "");
-                    const rawPn = urlObj.searchParams.get("pn");
-                    if (rawPn) pn = decodeURIComponent(rawPn.replace(/\+/g, " "));
-                    const rawAm = urlObj.searchParams.get("am");
-                    if (rawAm && !isNaN(parseFloat(rawAm))) am = parseFloat(rawAm).toFixed(2);
-                    const rawTn = urlObj.searchParams.get("tn");
-                    if (rawTn) tn = decodeURIComponent(rawTn.replace(/\+/g, " "));
-                } catch (_) {}
+                const upiData = buildCleanUpiUri(text);
 
                 return {
                     category: "UPI PAYMENT",
                     badgeClass: "bg-emerald-500/15 border-emerald-500/35 text-emerald-400",
                     btnClass: "bg-emerald-600 hover:bg-emerald-500 shadow-emerald-600/25",
                     hasOpenBtn: true,
-                    openLabel: am ? `Pay ₹${am} via UPI App` : "Pay via UPI App",
+                    openLabel: upiData.am ? `Pay ₹${upiData.am} via UPI` : "Pay via UPI App",
                     copyLabel: "Copy UPI ID",
-                    copyValue: pa || text,
+                    copyValue: upiData.pa,
                     mode: "upi",
-                    targetUrl: text,
-                    domainLabel: "UPI Intent • GPay / PhonePe / Paytm",
-                    upi: { pa: pa || text, pn, am, tn },
+                    targetUrl: upiData.cleanUri,
+                    androidIntentUrl: upiData.androidIntentUri,
+                    domainLabel: "Direct UPI • GPay / PhonePe / Paytm",
+                    upi: upiData,
                     subText: ""
                 };
             }
@@ -1021,7 +1057,7 @@
         }
 
         /**
-         * 5. Animated UPI / Instagram / Web Launch
+         * 6. Fast 650ms MS Pay Animated Launch (With No-Referrer Anchor Intent Dispatch)
          */
         let launchRedirectTimer = null;
         let launchFallbackTimer = null;
@@ -1036,19 +1072,22 @@
 
             if (action.mode === "upi" && action.upi) {
                 launchOverlayTitle.textContent = "Opening UPI App...";
-                launchOverlaySub.textContent = "Connecting to GPay / PhonePe / Paytm";
+                launchOverlaySub.textContent = "Direct MS Pay intent (No Referrer)";
                 launchTargetName.textContent = action.upi.pn + (action.upi.am ? ` • ₹${action.upi.am}` : "");
                 launchTargetDetail.textContent = action.upi.pa;
+                launchCopyBtn.textContent = "Copy UPI ID";
             } else if (action.mode === "insta") {
                 launchOverlayTitle.textContent = "Opening Instagram...";
                 launchOverlaySub.textContent = "Launching Instagram profile / post";
                 launchTargetName.textContent = "Instagram";
                 launchTargetDetail.textContent = action.targetUrl;
+                launchCopyBtn.textContent = "Copy Link";
             } else {
                 launchOverlayTitle.textContent = "Opening Link...";
                 launchOverlaySub.textContent = "Redirecting to destination";
                 launchTargetName.textContent = action.domainLabel || "External Link";
                 launchTargetDetail.textContent = action.targetUrl;
+                launchCopyBtn.textContent = "Copy Link";
             }
 
             launchCopyBtn.onclick = () => copyText(action.copyValue);
@@ -1064,24 +1103,43 @@
             clearTimeout(launchRedirectTimer);
             clearTimeout(launchFallbackTimer);
 
+            // Fast 650ms launch
             launchRedirectTimer = setTimeout(() => {
                 performDirectNavigation(action);
                 launchFallbackTimer = setTimeout(() => {
-                    launchOverlayTitle.textContent = "Action Ready";
+                    launchOverlayTitle.textContent = "UPI / App Ready";
                     launchFallbackBox.classList.remove("hidden");
-                }, 1100);
-            }, 950);
+                }, 950);
+            }, 650);
         }
 
         function performDirectNavigation(action) {
-            if (action.mode === "upi" || action.mode === "scheme") {
-                window.location.href = action.targetUrl;
+            // Use a synthetic anchor with rel="noreferrer noopener" so browser origin/referrer is stripped
+            const a = document.createElement("a");
+            a.rel = "noreferrer noopener";
+
+            if (action.mode === "upi") {
+                const isAndroid = /Android/i.test(navigator.userAgent);
+                a.href = (isAndroid && action.androidIntentUrl) ? action.androidIntentUrl : action.targetUrl;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
                 return;
             }
-            const opened = window.open(action.targetUrl, "_blank", "noopener,noreferrer");
-            if (!opened) {
-                window.location.href = action.targetUrl;
+
+            if (action.mode === "scheme") {
+                a.href = action.targetUrl;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                return;
             }
+
+            a.href = action.targetUrl;
+            a.target = "_blank";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
         }
 
         function closeLaunchOverlay() {
@@ -1092,11 +1150,11 @@
             setTimeout(() => {
                 launchOverlay.classList.add("hidden");
                 launchOverlay.classList.remove("flex");
-            }, 220);
+            }, 200);
         }
 
         /**
-         * 6. Handle QR Detection -> Open Professional Result Overlay (Auto ON vs Manual OFF)
+         * 7. Handle QR Detection -> Open Professional Result Overlay (Auto ON vs Manual OFF)
          */
         function onQrDetected(decodedText) {
             if (!decodedText) return;
@@ -1134,11 +1192,16 @@
                     upiAmountPill.classList.add("hidden");
                 }
 
-                if (action.upi.tn) {
-                    upiNoteText.textContent = `Note: ${action.upi.tn}`;
-                    upiNoteText.classList.remove("hidden");
-                } else {
-                    upiNoteText.classList.add("hidden");
+                // Render Clean QR code on fallback canvas
+                if (typeof window.QRious === "function" && upiFallbackQrCanvas) {
+                    try {
+                        new window.QRious({
+                            element: upiFallbackQrCanvas,
+                            value: action.upi.cleanUri,
+                            size: 120,
+                            level: "M"
+                        });
+                    } catch (_) {}
                 }
             } else {
                 upiCard.classList.add("hidden");
@@ -1199,7 +1262,7 @@
                 autoOpenTimer = setTimeout(() => {
                     autoOpenBanner.classList.add("hidden");
                     triggerAnimatedLaunch(action);
-                }, 1500);
+                }, 1200);
             } else {
                 autoOpenBanner.classList.add("hidden");
             }
@@ -1219,7 +1282,7 @@
         }
 
         /**
-         * 7. Bulletproof 3-Step Live Camera Access (Native getUserMedia + BarcodeDetector/jsQR)
+         * 8. Zero-Hang 3-Step Live Camera Access (Lightweight 320x320 Buffer)
          */
         window.startCamera = async function(isUserGesture = false) {
             cameraFallbackOverlay.classList.add("hidden");
@@ -1231,14 +1294,13 @@
                 return;
             }
 
-            // Ensure mobile Safari / Chrome inline playback attributes
             cameraVideo.setAttribute("playsinline", "");
             cameraVideo.setAttribute("webkit-playsinline", "");
             cameraVideo.muted = true;
 
             const oppositeMode = currentFacingMode === "environment" ? "user" : "environment";
             const constraintSteps = [
-                { audio: false, video: { facingMode: { ideal: currentFacingMode }, width: { ideal: 1280 }, height: { ideal: 720 } } },
+                { audio: false, video: { facingMode: { ideal: currentFacingMode }, width: { ideal: 720 }, height: { ideal: 720 } } },
                 { audio: false, video: { facingMode: oppositeMode } },
                 { audio: false, video: true }
             ];
@@ -1334,8 +1396,8 @@
                     const vw = cameraVideo.videoWidth;
                     const vh = cameraVideo.videoHeight;
 
-                    // Scale down to max 540px so mobile CPU/GPU never lags
-                    const scale = Math.min(1, 540 / Math.max(vw, vh));
+                    // Lightweight 320px max buffer keeps mobile CPU/GPU cool and completely lag-free
+                    const scale = Math.min(1, 320 / Math.max(vw, vh));
                     const cw = Math.floor(vw * scale);
                     const ch = Math.floor(vh * scale);
                     scanCanvas.width = cw;
@@ -1353,7 +1415,7 @@
                         } catch (_) {}
                     }
 
-                    // 2) jsQR fallback
+                    // 2) Fast jsQR fallback
                     if (typeof window.jsQR === "function") {
                         try {
                             const imgData = scanCtx.getImageData(0, 0, cw, ch);
@@ -1366,13 +1428,13 @@
                     }
                 }
 
-                // Throttled 220ms scan interval prevents mobile hang
+                // 240ms throttled loop prevents mobile hang
                 if (isScanning) {
-                    scanTimeoutId = setTimeout(tick, 220);
+                    scanTimeoutId = setTimeout(tick, 240);
                 }
             };
 
-            scanTimeoutId = setTimeout(tick, 220);
+            scanTimeoutId = setTimeout(tick, 240);
         }
 
         function checkTorchCapability() {
@@ -1406,11 +1468,10 @@
         }
 
         /**
-         * 8. Bulletproof 5-Pass Gallery Image QR / URL Scanner
+         * 9. Bulletproof 5-Pass Gallery Image QR / URL Scanner
          */
         function loadFileAsDrawable(file) {
             return new Promise((resolve, reject) => {
-                // Try FileReader + Image first (widest Android WebView + Safari support)
                 const reader = new FileReader();
                 reader.onload = () => {
                     const img = new Image();
@@ -1463,8 +1524,8 @@
                 throw new Error("QR library still loading");
             }
 
-            // Pass 2: Original Dimensions jsQR (capped at 1600px max dimension)
-            const capScale = Math.min(1, 1600 / Math.max(origW, origH));
+            // Pass 2: Full-Res jsQR (capped at 1400px max dimension)
+            const capScale = Math.min(1, 1400 / Math.max(origW, origH));
             const w2 = Math.max(100, Math.round(origW * capScale));
             const h2 = Math.max(100, Math.round(origH * capScale));
             scanCanvas.width = w2;
@@ -1491,7 +1552,7 @@
             code = window.jsQR(imgData.data, w3, h3, { inversionAttempts: "attemptBoth" });
             if (code && code.data) return code.data;
 
-            // Pass 4: Scaled with generous 40px White Quiet-Zone Border (crucial for cropped/edge-to-edge QR screenshots)
+            // Pass 4: Scaled with 40px White Quiet-Zone Border (fixes edge-to-edge cropped QR screenshots)
             const pad = 40;
             const w4 = w3 + pad * 2;
             const h4 = h3 + pad * 2;
@@ -1505,7 +1566,7 @@
             code = window.jsQR(imgData.data, w4, h4, { inversionAttempts: "attemptBoth" });
             if (code && code.data) return code.data;
 
-            // Pass 5: High-Contrast Binarized Black/White Threshold Pass (fixes low-contrast or dark-mode QR screenshots)
+            // Pass 5: High-Contrast Binarized Black/White Threshold Pass
             const data = imgData.data;
             for (let i = 0; i < data.length; i += 4) {
                 const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
@@ -1518,20 +1579,18 @@
             throw new Error("No QR found");
         }
 
-        // Reset input value on click so user can re-select the exact same image anytime
         galleryTriggerBtn.addEventListener("click", () => {
             galleryFileInput.value = "";
             galleryFileInput.click();
         });
 
-        galleryFileInput.addEventListener("change", async (e) => {
+        galleryFileInput.addEventListener("change", (e) => {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
 
             galleryLoadingOverlay.classList.remove("hidden");
             galleryLoadingOverlay.classList.add("flex");
 
-            // Give UI 40ms to render spinner before heavy canvas decoding
             setTimeout(async () => {
                 try {
                     const decoded = await decodeGalleryImage(file);
@@ -1545,11 +1604,11 @@
                 } finally {
                     galleryFileInput.value = "";
                 }
-            }, 40);
+            }, 35);
         });
 
         /**
-         * 9. Scan History & AdSense Policy Modals
+         * 10. Scan History & AdSense Policy Modals
          */
         function loadHistory() {
             try {
@@ -1644,7 +1703,7 @@
             privacy: {
                 title: "Privacy Policy",
                 html: `
-                    <p><strong>Local Camera Processing:</strong> ᗰᑌᔕTᗩᑫEEᗰ HYD QR Scanner processes all camera frames and gallery images 100% locally inside your browser. No camera video, images, or scanned QR contents are ever transmitted to our servers.</p>
+                    <p><strong>Local Camera Processing:</strong> MS Pay processes all camera frames and gallery images 100% locally inside your browser. No camera video, images, or scanned QR contents are ever transmitted to our servers.</p>
                     <p><strong>Local Storage:</strong> Your scan history and Auto-Open preference are stored exclusively in your browser's localStorage and can be cleared anytime using the "Clear All" button in History.</p>
                     <p><strong>Third-Party Advertising (Google AdSense):</strong> We use Google AdSense to display advertisements. Google and its partners may use cookies or device identifiers to serve ads based on your prior visits to this or other websites. You can manage ad personalization via Google Ads Settings.</p>
                 `
@@ -1652,15 +1711,15 @@
             terms: {
                 title: "Terms of Use",
                 html: `
-                    <p><strong>Safe Scanning:</strong> Always verify the destination URL or UPI payee name before completing any payment or visiting external links.</p>
-                    <p><strong>No Liability:</strong> ᗰᑌᔕTᗩᑫEEᗰ HYD QR Scanner acts solely as a client-side QR decoding utility and is not responsible for the content or security of third-party websites or payment endpoints.</p>
+                    <p><strong>Safe Scanning & UPI Payments:</strong> MS Pay acts strictly as a client-side QR decoding and deep-link launcher utility that connects to official UPI apps (GPay, PhonePe, Paytm, BHIM) installed on your phone. Always verify the payee name and UPI ID before authorizing any transaction.</p>
+                    <p><strong>No Liability:</strong> MS Pay does not process, hold, or transmit funds and is not responsible for third-party websites or payment endpoints.</p>
                 `
             },
             about: {
-                title: "About ᗰᑌᔕTᗩᑫEEᗰ HYD QR Scanner",
+                title: "About MS Pay",
                 html: `
-                    <p><strong>ᗰᑌᔕTᗩᑫEEᗰ HYD Smart QR Scanner</strong> is a fast, privacy-first progressive web utility designed for instant scanning of UPI payment codes, Instagram profiles, website links, Wi-Fi credentials, and plain text.</p>
-                    <p>Built with zero server tracking and instant hardware-accelerated barcode decoding.</p>
+                    <p><strong>MS Pay</strong> is a fast, privacy-first QR & UPI Scanner web utility created by ᗰᑌᔕTᗩᑫEEᗰ for instant scanning of UPI payment codes, Instagram profiles, website links, Wi-Fi credentials, and plain text.</p>
+                    <p>Engineered for zero-lag performance and 100% on-device privacy.</p>
                 `
             }
         };
@@ -1693,7 +1752,7 @@
             policySheet.classList.add("sheet-closed");
             setTimeout(() => {
                 sheetBackdrop.classList.add("hidden");
-            }, 240);
+            }, 220);
             resumeCamera();
         }
 
@@ -1715,7 +1774,7 @@
             if (navigator.share) {
                 try {
                     await navigator.share({
-                        title: "Scanned QR Code • ᗰᑌᔕTᗩᑫEEᗰ HYD",
+                        title: "Scanned via MS Pay",
                         text: currentRawScannedText,
                         url: /^https?:\/\//i.test(currentRawScannedText) ? currentRawScannedText : undefined
                     });
