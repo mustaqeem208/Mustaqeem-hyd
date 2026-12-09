@@ -233,7 +233,7 @@
     .upi-logos-pill {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       font-size: 10px;
       font-weight: 800;
       color: #cbd5e1;
@@ -244,12 +244,6 @@
       padding: 2px 6px;
       border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .upi-logos-pill span.navi-priority {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
     }
 
     /* Scanner Viewport */
@@ -405,7 +399,7 @@
       color: #6ee7b7;
     }
 
-    /* Clean Framed Dark-Mode Ad Dabba */
+    /* Clean Framed Dark-Mode Ad Dabba (Container) */
     .ad-dabba {
       margin-top: 14px;
       width: 100%;
@@ -572,13 +566,13 @@
     }
 
     /* ==========================================================
-       FULL PROFESSIONAL UPI APP CHECKOUT MODAL (LOCKED UNTIL BACK)
+       FULL PROFESSIONAL UPI APP CHECKOUT MODAL
        ========================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(4, 7, 13, 0.97);
+      background: rgba(4, 7, 13, 0.96);
       backdrop-filter: blur(12px);
       overflow-y: auto;
       padding: 12px 14px 28px;
@@ -617,18 +611,15 @@
       letter-spacing: 0.5px;
     }
 
-    .back-lock-btn {
-      background: #172033;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #ffffff;
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #f8fafc;
       font-size: 12px;
       font-weight: 800;
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
 
     /* Fintech Checkout Card */
@@ -667,72 +658,6 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--muted);
-    }
-
-    /* Active Payment Session Banner (Stays visible until user presses Back) */
-    .payment-session-banner {
-      display: none;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(14, 165, 233, 0.14));
-      border: 1.5px solid rgba(16, 185, 129, 0.5);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 13px;
-    }
-
-    .payment-session-banner.show {
-      display: block;
-    }
-
-    .session-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .session-title {
-      font-size: 13px;
-      font-weight: 900;
-      color: #6ee7b7;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .session-sub {
-      font-size: 11px;
-      color: #cbd5e1;
-      line-height: 1.4;
-      margin-bottom: 9px;
-    }
-
-    .session-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .session-btn-reopen {
-      background: #10b981;
-      color: #03150e;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .session-btn-done {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
     }
 
     /* Payee Profile Box */
@@ -933,15 +858,12 @@
       letter-spacing: 0.6px;
       text-transform: uppercase;
       margin-bottom: 7px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     .upi-apps-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
       margin-bottom: 12px;
     }
 
@@ -949,7 +871,7 @@
       background: #0e1626;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 13px;
-      padding: 8px 3px;
+      padding: 9px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -960,24 +882,19 @@
       font-weight: 800;
     }
 
-    .upi-app-btn.primary-navi {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: rgba(16, 185, 129, 0.12);
-    }
-
     .upi-app-btn:active {
       transform: scale(0.96);
       border-color: #10b981;
     }
 
     .app-icon-circle {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
     }
 
@@ -1209,13 +1126,13 @@
     <div class="upi-trust-bar">
       <div class="upi-trust-left">
         <span>🛡️</span>
-        <span>Navi UPI First</span>
+        <span>Scan Any UPI QR</span>
       </div>
       <div class="upi-logos-pill">
-        <span class="navi-priority">Navi</span>
         <span>GPay</span>
         <span>PhonePe</span>
         <span>Paytm</span>
+        <span>BHIM</span>
       </div>
     </div>
 
@@ -1230,7 +1147,7 @@
           <span class="corner c-br"></span>
           <div class="laser-line"></div>
         </div>
-        <div class="scan-hint-pill">Point at Navi, BharatQR, PhonePe, GPay or Paytm QR</div>
+        <div class="scan-hint-pill">Point at BharatQR, PhonePe, GPay or Paytm QR</div>
       </div>
 
       <div id="camFallback" class="cam-fallback hidden">
@@ -1272,12 +1189,12 @@
         <span class="info-pill">100% On-Device</span>
       </div>
       <p class="info-desc">
-        Instant UPI payment checkout with direct Android Navi UPI launch (`com.naviapp`) and automatic fallback to other UPI apps.
+        Instant UPI payment checkout and QR decoder. Camera frames and gallery images stay 100% private on your phone with zero server uploads.
       </p>
       <div class="feature-grid">
-        <div class="feat-item"><span class="dot" style="background:#10b981;"></span>Navi Direct Launch</div>
-        <div class="feat-item"><span class="dot" style="background:#38bdf8;"></span>Auto UPI Fallback</div>
-        <div class="feat-item"><span class="dot" style="background:#f59e0b;"></span>Locked Until Back</div>
+        <div class="feat-item"><span class="dot" style="background:#10b981;"></span>All UPI Apps Ready</div>
+        <div class="feat-item"><span class="dot" style="background:#38bdf8;"></span>0.5s Fast Launch</div>
+        <div class="feat-item"><span class="dot" style="background:#f59e0b;"></span>Bank Handle Verify</div>
         <div class="feat-item"><span class="dot" style="background:#a78bfa;"></span>5-Pass Gallery Scan</div>
       </div>
     </section>
@@ -1295,12 +1212,12 @@
     </footer>
   </main>
 
-  <!-- Full Professional UPI Checkout / Result Modal (Stays Open Until User Presses Back) -->
+  <!-- Full Professional UPI Checkout / Result Modal -->
   <div id="resultModal" class="modal-backdrop">
     <div class="result-shell">
       <div class="result-topbar">
         <div class="status-pill">● MS PAY • SECURE CHECKOUT</div>
-        <button type="button" id="closeResultBtn" class="back-lock-btn">← Back</button>
+        <button type="button" id="closeResultBtn" class="close-btn">✕ Close</button>
       </div>
 
       <!-- MS Pay Brand Checkout Card -->
@@ -1310,24 +1227,10 @@
           <span class="scan-time" id="resultTimeText">Just now</span>
         </div>
 
-        <!-- Active Payment Session Banner (Remains open after returning from UPI app until user taps Back) -->
-        <div id="paymentSessionBanner" class="payment-session-banner">
-          <div class="session-top">
-            <div class="session-title" id="sessionTitle">🔒 Payment Session Open</div>
-          </div>
-          <div class="session-sub" id="sessionSub">
-            This screen stays open until you press <strong>Back</strong>. Choose another UPI app below or tap Done when finished:
-          </div>
-          <div class="session-actions">
-            <button type="button" id="reopenOtherUpiBtn" class="session-btn-reopen">🔄 Open Other UPI App</button>
-            <button type="button" id="finishBackBtn" class="session-btn-done">✓ Done & Back</button>
-          </div>
-        </div>
-
         <!-- Auto Launch Countdown Bar -->
         <div id="autoBarWrap" class="auto-bar-wrap">
           <div class="auto-bar-top">
-            <span id="autoBarText">Launching Navi UPI in 0.5s...</span>
+            <span id="autoBarText">Launching UPI App in 0.5s...</span>
             <button type="button" id="cancelAutoBtn" style="background:none;border:none;color:#fca5a5;font-weight:900;font-size:11px;cursor:pointer;">Cancel</button>
           </div>
           <div class="auto-bar-track"><div id="autoBarFill" class="auto-bar-fill"></div></div>
@@ -1370,16 +1273,9 @@
             </div>
           </div>
 
-          <!-- Direct App Picker (Navi First via Android Package Intent, then GPay, PhonePe, Paytm, All Apps) -->
-          <div class="app-picker-label">
-            <span>Choose UPI App</span>
-            <span style="color:#34d399;font-size:9px;">Navi Priority</span>
-          </div>
+          <!-- Direct App Picker (GPay, PhonePe, Paytm, Any UPI) -->
+          <div class="app-picker-label">Choose UPI App to Pay</div>
           <div class="upi-apps-grid">
-            <button type="button" class="upi-app-btn primary-navi" data-app="navi">
-              <span class="app-icon-circle" style="background:linear-gradient(135deg,#10b981,#059669);color:#03150e;">N</span>
-              <span>Navi</span>
-            </button>
             <button type="button" class="upi-app-btn" data-app="gpay">
               <span class="app-icon-circle" style="background:linear-gradient(135deg,#4285F4,#34A853);color:#fff;">G</span>
               <span>GPay</span>
@@ -1393,8 +1289,8 @@
               <span>Paytm</span>
             </button>
             <button type="button" class="upi-app-btn" data-app="any">
-              <span class="app-icon-circle" style="background:linear-gradient(135deg,#0284c7,#6366f1);color:#fff;">UPI</span>
-              <span>Others</span>
+              <span class="app-icon-circle" style="background:linear-gradient(135deg,#10b981,#0284c7);color:#03150e;">UPI</span>
+              <span>All Apps</span>
             </button>
           </div>
 
@@ -1403,7 +1299,7 @@
             <img id="dynamicBrandQr" class="brand-qr-img" alt="MS Pay Dynamic QR" src="" />
             <div class="brand-qr-text">
               <strong>MS Pay Instant QR Ready</strong>
-              Launches Navi (`com.naviapp`) first; auto-switches to other UPI apps if Navi is not installed.
+              Tap any UPI app above to pay, or scan this QR directly inside GPay / PhonePe if your bank restricts browser links.
             </div>
           </div>
         </div>
@@ -1414,13 +1310,13 @@
         </div>
 
         <!-- Primary Action CTA -->
-        <button type="button" id="primaryActionBtn" class="btn-primary pay-cta">Pay via Navi UPI</button>
+        <button type="button" id="primaryActionBtn" class="btn-primary pay-cta">Proceed to Pay</button>
 
         <!-- Secondary Actions -->
         <div class="secondary-actions">
           <button type="button" id="copyBtn" class="sec-btn">📋 Copy UPI ID</button>
           <button type="button" id="shareBtn" class="sec-btn">🔗 Share</button>
-          <button type="button" id="scanAgainBtn" class="sec-btn">← Back to Scan</button>
+          <button type="button" id="scanAgainBtn" class="sec-btn">🔄 Scan Again</button>
         </div>
       </div>
 
@@ -1445,8 +1341,8 @@
   <!-- 0.5s UPI Launch Animation Overlay -->
   <div id="upiLaunchOverlay" class="upi-launch-overlay">
     <div class="pulse-ring">MS</div>
-    <div style="font-size:18px;font-weight:900;color:#ffffff;margin-bottom:4px;" id="launchTitle">Opening Navi UPI...</div>
-    <div style="font-size:13px;color:#34d399;font-weight:700;" id="launchSub">Auto-fallback to Other UPI if not installed</div>
+    <div style="font-size:18px;font-weight:900;color:#ffffff;margin-bottom:4px;" id="launchTitle">Opening UPI App...</div>
+    <div style="font-size:13px;color:#34d399;font-weight:700;" id="launchSub">MS Pay Secure NPCI Intent</div>
   </div>
 
   <!-- History Modal -->
@@ -1455,8 +1351,8 @@
       <div class="result-topbar">
         <div class="status-pill">🕒 RECENT SCANS</div>
         <div style="display:flex;gap:8px;">
-          <button type="button" id="clearHistoryBtn" class="back-lock-btn" style="color:#fca5a5;">Clear</button>
-          <button type="button" id="closeHistoryBtn" class="back-lock-btn">✕ Close</button>
+          <button type="button" id="clearHistoryBtn" class="close-btn" style="color:#fca5a5;">Clear</button>
+          <button type="button" id="closeHistoryBtn" class="close-btn">✕ Close</button>
         </div>
       </div>
       <div id="historyList"></div>
@@ -1468,7 +1364,7 @@
     <div class="sheet-box">
       <div class="result-topbar">
         <div class="status-pill" id="policyTitle">PRIVACY POLICY</div>
-        <button type="button" onclick="document.getElementById('policyModal').classList.remove('open')" class="back-lock-btn">✕ Close</button>
+        <button type="button" onclick="document.getElementById('policyModal').classList.remove('open')" class="close-btn">✕ Close</button>
       </div>
       <p id="policyBody" style="font-size:13px;color:#cbd5e1;line-height:1.6;"></p>
     </div>
@@ -1502,7 +1398,6 @@
       let torchOn = false;
       let scanTimer = null;
       let autoLaunchTimer = null;
-      let fallbackTimer = null;
       let isModalOpen = false;
       let currentScan = null;
 
@@ -1535,7 +1430,6 @@
       const autoBarWrap = document.getElementById('autoBarWrap');
       const autoBarFill = document.getElementById('autoBarFill');
       const autoBarText = document.getElementById('autoBarText');
-      const paymentSessionBanner = document.getElementById('paymentSessionBanner');
 
       function showToast(msg) {
         const t = document.getElementById('toast');
@@ -1592,7 +1486,6 @@
       function getBankHandleLabel(vpa) {
         const handle = (vpa.split('@')[1] || '').toLowerCase();
         const map = {
-          naviaxis: 'Axis Bank • Navi UPI',
           ybl: 'Yes Bank • PhonePe UPI',
           ibl: 'ICICI Bank • PhonePe UPI',
           axl: 'Axis Bank • PhonePe UPI',
@@ -1610,16 +1503,20 @@
           hdfcbank: 'HDFC Bank UPI',
           axisbank: 'Axis Bank UPI',
           kotak: 'Kotak Mahindra Bank UPI',
+          naviaxis: 'Axis Bank • Navi UPI',
           superyes: 'Yes Bank • Super.money'
         };
         return map[handle] || (handle ? `${handle.toUpperCase()} • NPCI UPI` : 'NPCI Verified UPI');
       }
 
-      // Build Android Package-Targeted Intent URI so Navi (`com.naviapp`) opens reliably on Android Chrome & WebView
-      function buildUpiLaunchUri(scanObj, amount, targetApp) {
+      // Build 100% Bank-Safe UPI URI:
+      // 1) Preserves original merchant parameters (mc, orgid, sign, mode) if scanned from a real merchant QR!
+      // 2) Never injects fake mc=5817 or fake tr= on personal UPI IDs (prevents "declined for security reasons" & "couldn't verify account details").
+      function buildCleanUpiUri(scanObj, amount, targetApp) {
         const params = new URLSearchParams();
 
         if (scanObj.origParams) {
+          // Copy genuine parameters from scanned QR except amount/note which we update cleanly
           scanObj.origParams.forEach((val, key) => {
             const k = key.toLowerCase();
             if (k !== 'am' && k !== 'tn' && val) {
@@ -1633,7 +1530,9 @@
         if (!params.has('cu')) params.set('cu', 'INR');
 
         if (amount && Number(amount) > 0) {
-          params.set('am', String(Number(amount)));
+          // Format cleanly (e.g., 10 or 10.50 without trailing garbage)
+          const cleanAmt = String(Number(amount));
+          params.set('am', cleanAmt);
         }
 
         const noteVal = (upiNoteInput.value || '').trim();
@@ -1642,23 +1541,6 @@
         }
 
         const query = params.toString();
-        const isAndroid = /Android/i.test(navigator.userAgent);
-
-        if (isAndroid) {
-          const packageMap = {
-            navi: 'com.naviapp',
-            gpay: 'com.google.android.apps.nbu.paisa.user',
-            phonepe: 'com.phonepe.app',
-            paytm: 'net.one97.paytm'
-          };
-          const pkg = packageMap[targetApp];
-          if (pkg) {
-            // Android Chrome/WebView intent:// syntax with automatic fallback to standard upi://pay chooser
-            const fallbackUrl = encodeURIComponent(`upi://pay?${query}`);
-            return `intent://pay?${query}#Intent;scheme=upi;package=${pkg};S.browser_fallback_url=${fallbackUrl};end`;
-          }
-        }
-
         if (targetApp === 'gpay') return `tez://upi/pay?${query}`;
         if (targetApp === 'phonepe') return `phonepe://pay?${query}`;
         if (targetApp === 'paytm') return `paytmmp://pay?${query}`;
@@ -1698,9 +1580,9 @@
         if (!currentScan || currentScan.kind !== 'upi') return;
         const amtVal = upiAmountInput.value.trim();
         const hasAmt = amtVal !== '' && Number(amtVal) > 0;
-        primaryActionBtn.textContent = hasAmt ? `Pay ₹${amtVal} via Navi UPI` : 'Pay via Navi UPI';
+        primaryActionBtn.textContent = hasAmt ? `Pay ₹${amtVal} Securely` : 'Proceed to Pay via UPI';
 
-        const cleanQrUri = buildUpiLaunchUri(currentScan, amtVal, 'any');
+        const cleanQrUri = buildCleanUpiUri(currentScan, amtVal, 'any');
         dynamicBrandQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(cleanQrUri)}`;
       }
 
@@ -1719,53 +1601,6 @@
         upiAmountInput.focus();
       });
 
-      // Launch Navi UPI (`com.naviapp`) first; if Navi is not installed, auto-fallback to standard UPI chooser
-      function launchUpiWithNaviPriority(scanObj, amount, preferredApp) {
-        clearTimeout(fallbackTimer);
-        const overlay = document.getElementById('upiLaunchOverlay');
-        const launchTitle = document.getElementById('launchTitle');
-        const launchSub = document.getElementById('launchSub');
-
-        const target = preferredApp || 'navi';
-        const labels = {
-          navi: 'Opening Navi UPI...',
-          gpay: 'Opening Google Pay...',
-          phonepe: 'Opening PhonePe...',
-          paytm: 'Opening Paytm...',
-          any: 'Opening UPI Apps...'
-        };
-
-        launchTitle.textContent = labels[target] || 'Opening Navi UPI...';
-        launchSub.textContent = target === 'navi'
-          ? 'Launching com.naviapp (auto-fallback if not installed)'
-          : 'MS Pay Secure NPCI Intent';
-        overlay.classList.add('show');
-
-        // Lock checkout screen open until user presses Back
-        paymentSessionBanner.classList.add('show');
-        const amtLabel = amount && Number(amount) > 0 ? `₹${amount}` : 'UPI Payment';
-        document.getElementById('sessionTitle').textContent = `🔒 ${amtLabel} • Payment Session Open`;
-        document.getElementById('sessionSub').innerHTML =
-          `Screen stays open until you press <strong>Back</strong>. If payment succeeded or you want another UPI app, use the buttons below:`;
-
-        setTimeout(() => {
-          overlay.classList.remove('show');
-          const primaryUri = buildUpiLaunchUri(scanObj, amount, target);
-          window.location.href = primaryUri;
-
-          // Extra fallback timer in case WebView ignores S.browser_fallback_url when Navi is not installed
-          if (target === 'navi') {
-            fallbackTimer = setTimeout(() => {
-              if (!document.hidden && isModalOpen) {
-                showToast('Opening other UPI apps...');
-                const universalUri = buildUpiLaunchUri(scanObj, amount, 'any');
-                window.location.href = universalUri;
-              }
-            }, 900);
-          }
-        }, 500);
-      }
-
       // Specific UPI App Picker buttons
       document.querySelectorAll('.upi-app-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1774,15 +1609,16 @@
           autoBarWrap.classList.remove('active');
           const appKey = btn.getAttribute('data-app');
           const amt = upiAmountInput.value.trim();
-          launchUpiWithNaviPriority(currentScan, amt, appKey);
+          const uri = buildCleanUpiUri(currentScan, amt, appKey);
+          const labels = { gpay: 'Google Pay', phonepe: 'PhonePe', paytm: 'Paytm', any: 'UPI App' };
+          launchDestination(uri, `Opening ${labels[appKey] || 'UPI App'}...`);
         });
       });
 
-      // Launch non-UPI link with 0.5s animation
-      function launchLinkDestination(uri, label) {
+      // Launch with 0.5s animation
+      function launchDestination(uri, label) {
         const overlay = document.getElementById('upiLaunchOverlay');
-        document.getElementById('launchTitle').textContent = label || 'Opening Link...';
-        document.getElementById('launchSub').textContent = 'MS Pay Fast Redirect';
+        document.getElementById('launchTitle').textContent = label || 'Opening App...';
         overlay.classList.add('show');
 
         setTimeout(() => {
@@ -1795,18 +1631,12 @@
       function onScanSuccess(rawText, skipHistory) {
         if (!rawText) return;
         clearTimeout(autoLaunchTimer);
-        clearTimeout(fallbackTimer);
         autoBarWrap.classList.remove('active');
-        paymentSessionBanner.classList.remove('show');
 
         const parsed = parseQrPayload(rawText);
         currentScan = parsed;
         isModalOpen = true;
         stopScanLoop();
-
-        try {
-          history.pushState({ mspayCheckout: true }, '', '#checkout');
-        } catch (e) {}
 
         if (!skipHistory) {
           feedback();
@@ -1845,12 +1675,13 @@
 
           if (autoOpen && parsed.am && Number(parsed.am) > 0) {
             autoBarWrap.classList.add('active');
-            autoBarText.textContent = `Auto-paying ₹${parsed.am} via Navi in 0.5s...`;
+            autoBarText.textContent = `Auto-paying ₹${parsed.am} in 0.5s...`;
             autoBarFill.style.width = '0%';
             requestAnimationFrame(() => { autoBarFill.style.width = '100%'; });
             autoLaunchTimer = setTimeout(() => {
               autoBarWrap.classList.remove('active');
-              launchUpiWithNaviPriority(parsed, parsed.am, 'navi');
+              const cleanUri = buildCleanUpiUri(parsed, parsed.am, 'any');
+              launchDestination(cleanUri, `Paying ₹${parsed.am} to ${displayName}`);
             }, 500);
           } else {
             setTimeout(() => upiAmountInput.focus(), 160);
@@ -1882,7 +1713,7 @@
             requestAnimationFrame(() => { autoBarFill.style.width = '100%'; });
             autoLaunchTimer = setTimeout(() => {
               autoBarWrap.classList.remove('active');
-              launchLinkDestination(parsed.url, 'Opening Link...');
+              launchDestination(parsed.url, 'Opening Link...');
             }, 500);
           }
         }
@@ -1890,7 +1721,7 @@
         resultModal.classList.add('open');
       }
 
-      // Primary CTA Click -> Launches Navi UPI (`com.naviapp`) first with auto-fallback
+      // Primary CTA Click
       primaryActionBtn.addEventListener('click', () => {
         if (!currentScan) return;
         clearTimeout(autoLaunchTimer);
@@ -1898,24 +1729,14 @@
 
         if (currentScan.kind === 'upi') {
           const amt = upiAmountInput.value.trim();
-          launchUpiWithNaviPriority(currentScan, amt, 'navi');
+          const cleanUri = buildCleanUpiUri(currentScan, amt, 'any');
+          launchDestination(cleanUri, amt ? `Paying ₹${amt}...` : 'Opening UPI App...');
         } else if (currentScan.url) {
-          launchLinkDestination(currentScan.url, 'Opening Link...');
+          launchDestination(currentScan.url, 'Opening Link...');
         } else {
           navigator.clipboard?.writeText(currentScan.raw);
           showToast('Copied to clipboard!');
         }
-      });
-
-      // Session banner buttons
-      document.getElementById('reopenOtherUpiBtn').addEventListener('click', () => {
-        if (!currentScan || currentScan.kind !== 'upi') return;
-        const amt = upiAmountInput.value.trim();
-        launchUpiWithNaviPriority(currentScan, amt, 'any');
-      });
-
-      document.getElementById('finishBackBtn').addEventListener('click', () => {
-        closeResultModal(true);
       });
 
       document.getElementById('cancelAutoBtn').addEventListener('click', () => {
@@ -1942,28 +1763,16 @@
         }
       });
 
-      // Close checkout ONLY when user explicitly presses Back
-      function closeResultModal(fromButton) {
+      function closeResultModal() {
         clearTimeout(autoLaunchTimer);
-        clearTimeout(fallbackTimer);
         autoBarWrap.classList.remove('active');
-        paymentSessionBanner.classList.remove('show');
         resultModal.classList.remove('open');
         isModalOpen = false;
-        if (fromButton && window.location.hash === '#checkout') {
-          try { history.back(); } catch (e) {}
-        }
         startScanLoop();
       }
 
-      document.getElementById('closeResultBtn').addEventListener('click', () => closeResultModal(true));
-      document.getElementById('scanAgainBtn').addEventListener('click', () => closeResultModal(true));
-
-      window.addEventListener('popstate', () => {
-        if (isModalOpen) {
-          closeResultModal(false);
-        }
-      });
+      document.getElementById('closeResultBtn').addEventListener('click', closeResultModal);
+      document.getElementById('scanAgainBtn').addEventListener('click', closeResultModal);
 
       // Camera Engine
       async function startCamera() {
@@ -2224,7 +2033,7 @@
           body.textContent = 'MS Pay processes all camera frames and gallery images 100% locally on your device. No camera feed, QR content, or UPI IDs are ever transmitted to external servers. Scan history is saved solely in your browser localStorage.';
         } else if (type === 'terms') {
           title.textContent = 'TERMS OF USE';
-          body.textContent = 'MS Pay is a fast QR decoder and UPI intent launcher utility. Always verify the payee name and amount inside your official UPI application (Navi, GPay, PhonePe, Paytm, BHIM) before entering your UPI PIN.';
+          body.textContent = 'MS Pay is a fast QR decoder and UPI intent launcher utility. Always verify the payee name and amount inside your official UPI application (GPay, PhonePe, Paytm, BHIM) before entering your UPI PIN.';
         } else {
           title.textContent = 'ABOUT MS PAY';
           body.textContent = 'MS Pay is a lightweight, high-speed QR and UPI scanner web utility designed by Mustaqeem HYD for instant payments, gallery QR decoding, and link redirection.';
