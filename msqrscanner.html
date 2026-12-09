@@ -1,0 +1,1348 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MS QR Scanner Pro</title>
+
+    <!-- Google AdSense Script -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1874063367142441" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#07080c',
+                            900: '#0f1118',
+                            850: '#151822',
+                            800: '#1c202e',
+                            700: '#272c3f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Dual QR Engine: html5-qrcode + jsQR for 100% Camera & Gallery Reliability -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #07080c;
+            color: #f4f4f6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Force html5-qrcode video element to fill container cleanly */
+        #reader {
+            width: 100% !important;
+            height: 100% !important;
+            border: none !important;
+        }
+        #reader video {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            border-radius: 1.5rem;
+        }
+        #reader__dashboard,
+        #reader__scan_region img {
+            display: none !important;
+        }
+
+        /* Cyberpunk / Emerald Laser Scanline Animation */
+        @keyframes laserSweep {
+            0% {
+                top: 8%;
+                opacity: 0.45;
+            }
+            50% {
+                top: 90%;
+                opacity: 1;
+            }
+            100% {
+                top: 8%;
+                opacity: 0.45;
+            }
+        }
+
+        .scan-laser {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #10b981, #6ee7b7, #3b82f6, transparent);
+            box-shadow: 0 0 18px 3px rgba(16, 185, 129, 0.85), 0 -14px 26px rgba(16, 185, 129, 0.35);
+            border-radius: 999px;
+            animation: laserSweep 2.1s ease-in-out infinite;
+            z-index: 20;
+        }
+
+        /* Pulsing 4-Corner Brackets */
+        @keyframes bracketPulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.5));
+            }
+            50% {
+                transform: scale(1.045);
+                filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.95));
+            }
+        }
+        .bracket-corner {
+            animation: bracketPulse 2s ease-in-out infinite;
+        }
+
+        /* Subtle Radar Pulse inside Viewfinder */
+        @keyframes radarPing {
+            0% {
+                transform: scale(0.65);
+                opacity: 0.45;
+            }
+            100% {
+                transform: scale(1.35);
+                opacity: 0;
+            }
+        }
+        .radar-ring {
+            animation: radarPing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        /* Viewfinder Flash Green on Detection */
+        @keyframes successFlash {
+            0% { box-shadow: inset 0 0 0 4px rgba(16, 185, 129, 0.95), 0 0 35px rgba(16, 185, 129, 0.65); }
+            100% { box-shadow: inset 0 0 0 0px rgba(16, 185, 129, 0), 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .flash-detected {
+            animation: successFlash 0.65s ease-out forwards;
+        }
+
+        /* Spring Bottom Sheet Transitions */
+        .bottom-sheet {
+            transition: transform 0.42s cubic-bezier(0.22, 1.12, 0.36, 1), opacity 0.25s ease;
+        }
+        .bottom-sheet.sheet-closed {
+            transform: translateY(108%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .bottom-sheet.sheet-open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Staggered Entrance inside Result Sheet */
+        @keyframes slideFadeUp {
+            0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .sheet-open .stagger-1 { animation: slideFadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+        .sheet-open .stagger-2 { animation: slideFadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+        .sheet-open .stagger-3 { animation: slideFadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.19s both; }
+
+        /* UPI Full-Screen Launch Animations */
+        @keyframes orbitSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes orbitSpinReverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+        @keyframes progressFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .ring-cw { animation: orbitSpin 1.35s linear infinite; }
+        .ring-ccw { animation: orbitSpinReverse 1.9s linear infinite; }
+        .upi-bar-fill { animation: progressFill 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+        /* Metallic Shimmer Signature Footer */
+        @keyframes metallicShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .signature-shimmer {
+            background: linear-gradient(90deg, #60a5fa, #e0f2fe, #34d399, #818cf8, #60a5fa);
+            background-size: 240% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: metallicShimmer 3.8s linear infinite;
+            text-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0f1118; }
+        ::-webkit-scrollbar-thumb { background: #272c3f; border-radius: 99px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-dark-950 text-zinc-100 select-none overflow-x-hidden">
+
+    <!-- 1. COMPACT HEADER (Zero Ads Above or Inside Header) -->
+    <header class="w-full max-w-md mx-auto px-4 pt-3.5 pb-2 flex items-center justify-between z-30">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-blue-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-500/10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">MS QR Scanner</h1>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                    <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="statusPillText" class="text-[11px] font-medium text-zinc-400">Initializing...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Drawer Toggle Button -->
+        <button id="openHistoryBtn" class="relative p-2.5 rounded-xl bg-dark-850 hover:bg-dark-800 active:scale-95 transition border border-zinc-800/90 text-zinc-300" aria-label="Scan History">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+            </svg>
+            <span id="historyBadge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-emerald-500 text-[10px] font-bold text-dark-950 flex items-center justify-center shadow">0</span>
+        </button>
+    </header>
+
+    <!-- MAIN CONTENT STACK -->
+    <main class="flex-1 w-full max-w-md mx-auto px-4 flex flex-col items-center justify-center gap-2.5 my-1">
+
+        <!-- 2. TOP BANNER AD SLOT (Directly ABOVE the QR Scanner Box) -->
+        <section aria-label="Top Advertisement" class="w-full">
+            <div class="w-full max-h-[96px] rounded-2xl bg-dark-900/80 backdrop-blur-md border border-zinc-800/80 px-2 py-1.5 shadow-lg overflow-hidden flex flex-col items-center justify-center">
+                <div class="w-full flex items-center justify-between px-1 mb-0.5">
+                    <span class="text-[8px] font-semibold uppercase tracking-widest text-zinc-500">Sponsored</span>
+                    <span class="w-1 h-1 rounded-full bg-zinc-700"></span>
+                </div>
+                <!-- Auto-Scaling Container so 728x90 fits cleanly on any mobile screen without horizontal scroll -->
+                <div class="ad-scale-container w-full flex items-center justify-center overflow-hidden" style="height: 54px;">
+                    <div class="ad-scale-inner origin-center flex items-center justify-center" style="width: 728px; height: 90px;">
+                        <ins class="adsbygoogle"
+                             style="display:inline-block;width:728px;height:90px"
+                             data-ad-client="ca-pub-1874063367142441"
+                             data-ad-slot="9832164119"></ins>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. QR SCANNER BOX (CENTERPIECE) -->
+        <section id="scannerCard" class="relative w-full aspect-square max-h-[340px] rounded-3xl bg-dark-900 border border-zinc-800/90 shadow-2xl overflow-hidden flex items-center justify-center">
+            
+            <!-- Live Camera Feed Container -->
+            <div id="reader" class="w-full h-full"></div>
+
+            <!-- Fallback / Permission / Tap-to-Start State -->
+            <div id="cameraFallbackOverlay" class="hidden absolute inset-0 bg-dark-900/95 backdrop-blur-sm p-5 flex flex-col items-center justify-center text-center z-20">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 flex items-center justify-center mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>
+                    </svg>
+                </div>
+                <h2 id="cameraFallbackTitle" class="text-sm font-bold text-white mb-1">Tap to Start Camera</h2>
+                <p id="cameraFallbackDesc" class="text-xs text-zinc-400 mb-4 max-w-[250px] leading-relaxed">
+                    Allow camera access to scan live QR codes, or use "Scan Gallery" below anytime.
+                </p>
+                <button id="startCameraBtn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-dark-950 font-bold text-xs shadow-lg shadow-emerald-500/25 transition">
+                    Start Camera
+                </button>
+            </div>
+
+            <!-- Cyberpunk / Emerald Viewfinder Overlay -->
+            <div id="viewfinderOverlay" class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+                <div class="w-56 h-56 sm:w-60 sm:h-60 relative rounded-2xl shadow-[0_0_0_9999px_rgba(7,8,12,0.52)] flex items-center justify-center">
+                    <!-- Subtle Center Radar Pulse -->
+                    <div class="radar-ring w-28 h-28 rounded-full border border-emerald-400/30"></div>
+
+                    <!-- Animated Laser Scanline -->
+                    <div id="laserLine" class="scan-laser"></div>
+
+                    <!-- 4 Pulsing Corner Brackets -->
+                    <div class="bracket-corner absolute -top-0.5 -left-0.5 w-8 h-8 border-t-[3.5px] border-l-[3.5px] border-emerald-400 rounded-tl-2xl"></div>
+                    <div class="bracket-corner absolute -top-0.5 -right-0.5 w-8 h-8 border-t-[3.5px] border-r-[3.5px] border-emerald-400 rounded-tr-2xl"></div>
+                    <div class="bracket-corner absolute -bottom-0.5 -left-0.5 w-8 h-8 border-b-[3.5px] border-l-[3.5px] border-emerald-400 rounded-bl-2xl"></div>
+                    <div class="bracket-corner absolute -bottom-0.5 -right-0.5 w-8 h-8 border-b-[3.5px] border-r-[3.5px] border-emerald-400 rounded-br-2xl"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK ACTION BAR: Flashlight, Switch Camera, Scan from Gallery -->
+        <div class="w-full grid grid-cols-3 gap-2">
+            <!-- Flashlight Toggle -->
+            <button id="torchBtn" disabled class="flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl bg-dark-850 border border-zinc-800/90 text-zinc-400 font-semibold text-xs transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"/><line x1="6" x2="18" y1="6" y2="6"/><line x1="12" x2="12" y1="12" y2="12"/>
+                </svg>
+                <span id="torchLabel">Flash</span>
+            </button>
+
+            <!-- Switch Camera (Front / Back) -->
+            <button id="switchCamBtn" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl bg-dark-850 hover:bg-dark-800 border border-zinc-800/90 text-zinc-200 font-semibold text-xs transition active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/><path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/><circle cx="12" cy="12" r="3"/><path d="m18 22-3-3 3-3"/><path d="m6 2 3 3-3 3"/>
+                </svg>
+                <span>Flip Cam</span>
+            </button>
+
+            <!-- Scan from Gallery (100% Independent Canvas + jsQR + BarcodeDetector) -->
+            <label for="galleryFileInput" class="cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl bg-gradient-to-r from-emerald-600/20 to-blue-600/20 hover:from-emerald-600/30 hover:to-blue-600/30 border border-emerald-500/35 text-emerald-300 font-semibold text-xs transition active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                </svg>
+                <span>Gallery QR</span>
+            </label>
+            <input type="file" id="galleryFileInput" accept="image/*" class="hidden">
+        </div>
+
+        <!-- 4. BOTTOM BANNER AD SLOT (Directly BELOW the QR Scanner Box) -->
+        <section aria-label="Bottom Advertisement" class="w-full">
+            <div class="w-full max-h-[96px] rounded-2xl bg-dark-900/80 backdrop-blur-md border border-zinc-800/80 px-2 py-1.5 shadow-lg overflow-hidden flex flex-col items-center justify-center">
+                <div class="w-full flex items-center justify-between px-1 mb-0.5">
+                    <span class="text-[8px] font-semibold uppercase tracking-widest text-zinc-500">Sponsored</span>
+                    <span class="w-1 h-1 rounded-full bg-zinc-700"></span>
+                </div>
+                <div class="ad-scale-container w-full flex items-center justify-center overflow-hidden" style="height: 54px;">
+                    <div class="ad-scale-inner origin-center flex items-center justify-center" style="width: 728px; height: 90px;">
+                        <ins class="adsbygoogle"
+                             style="display:inline-block;width:728px;height:90px"
+                             data-ad-client="ca-pub-1874063367142441"
+                             data-ad-slot="9832164119"></ins>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 5. FOOTER WITH METALLIC SHIMMER SIGNATURE -->
+    <footer class="w-full max-w-md mx-auto px-4 pb-3.5 pt-1.5 text-center">
+        <p class="text-xs font-semibold tracking-wider text-zinc-400">
+            Design by <span class="signature-shimmer font-extrabold tracking-widest text-sm">ᗰᑌᔕTᗩᑫEEᗰ</span>
+        </p>
+    </footer>
+
+    <!-- BACKDROP OVERLAY -->
+    <div id="backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-200"></div>
+
+    <!-- INSTANT SCAN RESULT BOTTOM SHEET -->
+    <section id="resultSheet" class="bottom-sheet sheet-closed fixed inset-x-0 bottom-0 z-50 w-full max-w-md mx-auto bg-dark-900 border-t border-x border-zinc-800 rounded-t-3xl p-5 shadow-2xl">
+        <!-- Drag Handle -->
+        <div class="w-10 h-1.5 bg-zinc-700 rounded-full mx-auto mb-3.5"></div>
+
+        <!-- Header Row: Animated Checkmark + Type Badge -->
+        <div class="stagger-1 flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span id="resultTypeBadge" class="px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-400 text-[11px] font-bold uppercase tracking-wider">
+                    WEBSITE URL
+                </span>
+                <span id="resultTimestamp" class="text-[11px] text-zinc-400">Just now</span>
+            </div>
+            <button id="closeResultBtn" class="p-1.5 rounded-lg bg-dark-800 text-zinc-400 hover:text-white transition" aria-label="Close Result">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Structured UPI Payment Card (Shown when UPI QR is scanned) -->
+        <div id="upiCard" class="stagger-2 hidden p-4 rounded-2xl bg-gradient-to-br from-emerald-950/60 via-dark-950 to-dark-950 border border-emerald-500/35 mb-3.5">
+            <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Verified UPI Payment
+                </span>
+                <span id="upiAmountPill" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-extrabold text-xs"></span>
+            </div>
+            <p id="upiPayeeName" class="text-base font-extrabold text-white truncate">Payee Name</p>
+            <p id="upiPayeeVpa" class="text-xs text-zinc-400 font-mono mt-0.5 break-all">merchant@upi</p>
+            <p id="upiNoteText" class="hidden text-xs text-zinc-300 mt-1.5 pt-1.5 border-t border-zinc-800/80"></p>
+        </div>
+
+        <!-- Standard Decoded Text Box -->
+        <div id="standardResultBox" class="stagger-2 p-3.5 rounded-2xl bg-dark-950 border border-zinc-800 mb-4 max-h-36 overflow-y-auto break-all">
+            <p id="scannedContentText" class="text-sm font-medium text-white leading-relaxed select-all"></p>
+            <p id="scannedSubText" class="hidden text-xs text-emerald-400 mt-1.5 font-medium"></p>
+        </div>
+
+        <!-- Direct Action Buttons -->
+        <div class="stagger-3 flex flex-col gap-2.5">
+            <!-- Primary Action Button: Open Link / Pay via UPI App / Call Now / Send Email -->
+            <button id="primaryOpenBtn" class="w-full py-3.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
+                </svg>
+                <span id="primaryOpenLabel">Open Link</span>
+            </button>
+
+            <!-- Secondary Actions: Copy & Scan Again -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button id="copyBtn" class="py-3 px-4 rounded-2xl bg-dark-850 hover:bg-dark-800 active:scale-[0.98] border border-zinc-700/80 text-zinc-200 font-semibold text-sm flex items-center justify-center gap-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                    </svg>
+                    <span id="copyBtnLabel">Copy Link</span>
+                </button>
+
+                <button id="scanAgainBtn" class="py-3 px-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] border border-emerald-500/35 text-emerald-400 font-semibold text-sm flex items-center justify-center gap-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+                    </svg>
+                    <span>Scan Again</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL-SCREEN ANIMATED UPI APP LAUNCH OVERLAY -->
+    <div id="upiLaunchOverlay" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-dark-950/95 backdrop-blur-md transition-opacity duration-300 opacity-0">
+        <div class="w-full max-w-sm rounded-3xl bg-dark-900 border border-emerald-500/35 p-6 shadow-2xl text-center relative overflow-hidden">
+            <!-- Ambient Neon Glow -->
+            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Rotating Concentric Neon Rings + Animated UPI Shield -->
+            <div class="relative w-28 h-28 mx-auto mb-5 flex items-center justify-center">
+                <div class="ring-cw absolute inset-0 rounded-full border-[3px] border-transparent border-t-emerald-400 border-r-cyan-400"></div>
+                <div class="ring-ccw absolute inset-2.5 rounded-full border-[2.5px] border-transparent border-b-blue-500 border-l-emerald-300"></div>
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-blue-600/25 border border-emerald-400/45 flex items-center justify-center text-emerald-300 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h3 id="upiOverlayTitle" class="text-lg font-extrabold text-white tracking-tight">Launching UPI App...</h3>
+            <p id="upiOverlaySub" class="text-xs text-emerald-400 font-medium mt-1">Connecting securely to GPay / PhonePe / Paytm</p>
+
+            <!-- Payee Summary Card -->
+            <div class="mt-4 p-3.5 rounded-2xl bg-dark-950 border border-zinc-800 text-left">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] text-zinc-400 font-medium">Paying To</span>
+                    <span id="upiOverlayAmount" class="text-xs font-extrabold text-emerald-400"></span>
+                </div>
+                <p id="upiOverlayPayee" class="text-sm font-bold text-white truncate mt-0.5">Merchant</p>
+                <p id="upiOverlayVpa" class="text-[11px] text-zinc-400 font-mono truncate">merchant@upi</p>
+            </div>
+
+            <!-- Animated Progress Bar -->
+            <div class="w-full h-1.5 bg-dark-950 rounded-full overflow-hidden mt-5 border border-zinc-800">
+                <div id="upiProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-blue-500 rounded-full"></div>
+            </div>
+
+            <!-- Desktop / Fallback Copy & Retry Card (Shown after 1.4s launch trigger) -->
+            <div id="upiFallbackControls" class="hidden mt-5 pt-4 border-t border-zinc-800/80 flex flex-col gap-2">
+                <p class="text-[11px] text-zinc-400 leading-relaxed">
+                    On desktop or if no UPI app opened automatically, copy the UPI ID or tap retry:
+                </p>
+                <div class="grid grid-cols-2 gap-2 mt-1">
+                    <button id="upiCopyVpaBtn" class="py-2.5 px-3 rounded-xl bg-dark-850 hover:bg-dark-800 border border-zinc-700 text-zinc-200 text-xs font-semibold transition">
+                        Copy UPI ID
+                    </button>
+                    <button id="upiRetryBtn" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+                        Open App Again
+                    </button>
+                </div>
+                <button id="upiDismissBtn" class="mt-1 py-1.5 text-xs font-medium text-zinc-400 hover:text-white transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCAN HISTORY BOTTOM SHEET -->
+    <section id="historySheet" class="bottom-sheet sheet-closed fixed inset-x-0 bottom-0 z-50 w-full max-w-md mx-auto bg-dark-900 border-t border-x border-zinc-800 rounded-t-3xl p-5 shadow-2xl max-h-[82vh] flex flex-col">
+        <div class="w-10 h-1.5 bg-zinc-700 rounded-full mx-auto mb-3.5 shrink-0"></div>
+
+        <div class="flex items-center justify-between mb-4 shrink-0">
+            <div>
+                <h2 class="text-base font-bold text-white">Scan History</h2>
+                <p class="text-xs text-zinc-400">Saved locally in your browser</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="clearHistoryBtn" class="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold transition">
+                    Clear All
+                </button>
+                <button id="closeHistoryBtn" class="p-1.5 rounded-xl bg-dark-850 text-zinc-400 hover:text-white transition" aria-label="Close History">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="historyList" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+    </section>
+
+    <!-- NON-INTRUSIVE TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-zinc-800/95 border border-zinc-700 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toastText">Copied!</span>
+    </div>
+
+    <script>
+        /**
+         * MS QR Scanner Pro
+         * - Exact Top & Bottom 728x90 Responsive Auto-Scaling AdSense Units
+         * - Dual QR Engine: Live Camera (html5-qrcode) + 100% Independent Canvas/jsQR/BarcodeDetector Gallery Scanner
+         * - Instant Sound + Vibration + Green Flash + Spring Bottom Sheet
+         * - Full-Screen Animated UPI App Launch Overlay
+         */
+
+        const HISTORY_KEY = "ms_qr_history";
+        let html5QrCode = null;
+        let isScanning = false;
+        let isTorchOn = false;
+        let currentFacingMode = "environment";
+        let currentDecodedText = "";
+        let currentParsedAction = null;
+
+        // DOM References
+        const statusDot = document.getElementById("statusDot");
+        const statusPillText = document.getElementById("statusPillText");
+        const scannerCard = document.getElementById("scannerCard");
+        const cameraFallbackOverlay = document.getElementById("cameraFallbackOverlay");
+        const cameraFallbackTitle = document.getElementById("cameraFallbackTitle");
+        const cameraFallbackDesc = document.getElementById("cameraFallbackDesc");
+        const startCameraBtn = document.getElementById("startCameraBtn");
+        const laserLine = document.getElementById("laserLine");
+        const torchBtn = document.getElementById("torchBtn");
+        const torchLabel = document.getElementById("torchLabel");
+        const switchCamBtn = document.getElementById("switchCamBtn");
+        const galleryFileInput = document.getElementById("galleryFileInput");
+
+        // Result Sheet Elements
+        const backdrop = document.getElementById("backdrop");
+        const resultSheet = document.getElementById("resultSheet");
+        const resultTypeBadge = document.getElementById("resultTypeBadge");
+        const resultTimestamp = document.getElementById("resultTimestamp");
+        const upiCard = document.getElementById("upiCard");
+        const upiPayeeName = document.getElementById("upiPayeeName");
+        const upiPayeeVpa = document.getElementById("upiPayeeVpa");
+        const upiAmountPill = document.getElementById("upiAmountPill");
+        const upiNoteText = document.getElementById("upiNoteText");
+        const standardResultBox = document.getElementById("standardResultBox");
+        const scannedContentText = document.getElementById("scannedContentText");
+        const scannedSubText = document.getElementById("scannedSubText");
+        const primaryOpenBtn = document.getElementById("primaryOpenBtn");
+        const primaryOpenLabel = document.getElementById("primaryOpenLabel");
+        const copyBtn = document.getElementById("copyBtn");
+        const copyBtnLabel = document.getElementById("copyBtnLabel");
+        const scanAgainBtn = document.getElementById("scanAgainBtn");
+        const closeResultBtn = document.getElementById("closeResultBtn");
+
+        // UPI Launch Overlay Elements
+        const upiLaunchOverlay = document.getElementById("upiLaunchOverlay");
+        const upiOverlayTitle = document.getElementById("upiOverlayTitle");
+        const upiOverlaySub = document.getElementById("upiOverlaySub");
+        const upiOverlayPayee = document.getElementById("upiOverlayPayee");
+        const upiOverlayVpa = document.getElementById("upiOverlayVpa");
+        const upiOverlayAmount = document.getElementById("upiOverlayAmount");
+        const upiProgressBar = document.getElementById("upiProgressBar");
+        const upiFallbackControls = document.getElementById("upiFallbackControls");
+        const upiCopyVpaBtn = document.getElementById("upiCopyVpaBtn");
+        const upiRetryBtn = document.getElementById("upiRetryBtn");
+        const upiDismissBtn = document.getElementById("upiDismissBtn");
+
+        // History Elements
+        const openHistoryBtn = document.getElementById("openHistoryBtn");
+        const closeHistoryBtn = document.getElementById("closeHistoryBtn");
+        const historySheet = document.getElementById("historySheet");
+        const historyList = document.getElementById("historyList");
+        const historyBadge = document.getElementById("historyBadge");
+        const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+        // Toast Elements
+        const toast = document.getElementById("toast");
+        const toastText = document.getElementById("toastText");
+
+        /**
+         * 1. Responsive Auto-Scaling for 728x90 AdSense Banners (Top & Bottom)
+         * Ensures the exact 728x90 ins unit fits inside mobile screens cleanly without clipping or horizontal overflow.
+         */
+        function initResponsiveAdScaling() {
+            const containers = document.querySelectorAll(".ad-scale-container");
+            const updateScale = () => {
+                containers.forEach(container => {
+                    const inner = container.querySelector(".ad-scale-inner");
+                    if (!inner) return;
+                    const availableWidth = container.clientWidth;
+                    const scale = Math.min(1, availableWidth / 728);
+                    inner.style.transform = `scale(${scale})`;
+                    container.style.height = `${Math.max(46, Math.round(90 * scale))}px`;
+                });
+            };
+
+            updateScale();
+            if ("ResizeObserver" in window) {
+                const ro = new ResizeObserver(updateScale);
+                containers.forEach(c => ro.observe(c));
+            } else {
+                window.addEventListener("resize", updateScale);
+            }
+
+            // Safely push both AdSense slots
+            document.querySelectorAll("ins.adsbygoogle").forEach(() => {
+                try {
+                    (window.adsbygoogle = window.adsbygoogle || []).push({});
+                } catch (e) {
+                    console.warn("AdSense push skipped:", e);
+                }
+            });
+        }
+
+        /**
+         * 2. Status Pill Helper
+         */
+        function setStatus(text, state = "ready") {
+            statusPillText.textContent = text;
+            statusDot.className = "w-1.5 h-1.5 rounded-full";
+            if (state === "live") {
+                statusDot.classList.add("bg-emerald-400", "animate-pulse");
+            } else if (state === "warn") {
+                statusDot.classList.add("bg-amber-400");
+            } else {
+                statusDot.classList.add("bg-blue-400");
+            }
+        }
+
+        /**
+         * 3. Pleasant Web Audio API Chime + Haptic Vibration
+         */
+        function playSuccessChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(987.77, ctx.currentTime); // B5
+                osc.frequency.exponentialRampToValueAtTime(1318.51, ctx.currentTime + 0.09); // E6
+
+                gain.gain.setValueAtTime(0.22, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.19);
+            } catch (_) {}
+        }
+
+        function triggerHaptic() {
+            if ("vibrate" in navigator) {
+                navigator.vibrate(80);
+            }
+        }
+
+        /**
+         * 4. Non-Intrusive Toast Notification
+         */
+        let toastTimer;
+        function showToast(msg) {
+            toastText.textContent = msg;
+            toast.classList.remove("opacity-0", "-translate-y-2");
+            toast.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "-translate-y-2");
+            }, 2200);
+        }
+
+        /**
+         * 5. Smart QR Payload Classifier (UPI, Website URL, Phone, Email, Wi-Fi, Plain Text)
+         */
+        function classifyPayload(raw) {
+            const text = raw.trim();
+            const lower = text.toLowerCase();
+
+            // UPI Payment QR
+            if (lower.startsWith("upi://")) {
+                let pa = "";
+                let pn = "UPI Payee";
+                let am = "";
+                let tn = "";
+
+                try {
+                    const urlObj = new URL(text);
+                    pa = decodeURIComponent(urlObj.searchParams.get("pa") || "");
+                    const rawPn = urlObj.searchParams.get("pn");
+                    if (rawPn) pn = decodeURIComponent(rawPn.replace(/\+/g, " "));
+                    const rawAm = urlObj.searchParams.get("am");
+                    if (rawAm && !isNaN(parseFloat(rawAm))) am = parseFloat(rawAm).toFixed(2);
+                    const rawTn = urlObj.searchParams.get("tn");
+                    if (rawTn) tn = decodeURIComponent(rawTn.replace(/\+/g, " "));
+                } catch (_) {}
+
+                return {
+                    category: "UPI PAYMENT",
+                    badgeClass: "bg-emerald-500/15 border-emerald-500/35 text-emerald-400",
+                    hasOpenBtn: true,
+                    openLabel: am ? `Pay ₹${am} via UPI App` : "Pay via UPI App",
+                    copyLabel: "Copy UPI ID",
+                    copyValue: pa || text,
+                    mode: "upi",
+                    targetUrl: text,
+                    upi: { pa: pa || text, pn, am, tn },
+                    subText: ""
+                };
+            }
+
+            // Standard HTTP / HTTPS URL
+            if (/^https?:\/\//i.test(text)) {
+                return {
+                    category: "WEBSITE URL",
+                    badgeClass: "bg-blue-500/15 border-blue-500/35 text-blue-400",
+                    hasOpenBtn: true,
+                    openLabel: "Open Link",
+                    copyLabel: "Copy Link",
+                    copyValue: text,
+                    mode: "web",
+                    targetUrl: text,
+                    subText: ""
+                };
+            }
+
+            // Domain without protocol (e.g., www.google.com)
+            if (/^www\.[a-zA-Z0-9-]+\.[a-zA-Z]{2,}/i.test(text)) {
+                return {
+                    category: "WEBSITE URL",
+                    badgeClass: "bg-blue-500/15 border-blue-500/35 text-blue-400",
+                    hasOpenBtn: true,
+                    openLabel: "Open Link",
+                    copyLabel: "Copy Link",
+                    copyValue: "https://" + text,
+                    mode: "web",
+                    targetUrl: "https://" + text,
+                    subText: ""
+                };
+            }
+
+            // Phone Number
+            if (lower.startsWith("tel:")) {
+                const phone = text.replace(/^tel:/i, "");
+                return {
+                    category: "PHONE NUMBER",
+                    badgeClass: "bg-amber-500/15 border-amber-500/35 text-amber-400",
+                    hasOpenBtn: true,
+                    openLabel: "Call Now",
+                    copyLabel: "Copy Number",
+                    copyValue: phone,
+                    mode: "scheme",
+                    targetUrl: text,
+                    subText: phone
+                };
+            }
+
+            // Email Address
+            if (lower.startsWith("mailto:")) {
+                const email = text.replace(/^mailto:/i, "").split("?")[0];
+                return {
+                    category: "EMAIL ADDRESS",
+                    badgeClass: "bg-purple-500/15 border-purple-500/35 text-purple-400",
+                    hasOpenBtn: true,
+                    openLabel: "Send Email",
+                    copyLabel: "Copy Email",
+                    copyValue: email,
+                    mode: "scheme",
+                    targetUrl: text,
+                    subText: email
+                };
+            }
+
+            // Wi-Fi QR
+            if (text.toUpperCase().startsWith("WIFI:")) {
+                const s = (text.match(/S:([^;]*)/i) || [])[1] || "Hidden Network";
+                const p = (text.match(/P:([^;]*)/i) || [])[1] || "No Password";
+                return {
+                    category: "WI-FI NETWORK",
+                    badgeClass: "bg-cyan-500/15 border-cyan-500/35 text-cyan-400",
+                    hasOpenBtn: false,
+                    openLabel: "",
+                    copyLabel: "Copy Password",
+                    copyValue: p,
+                    mode: "none",
+                    targetUrl: "",
+                    subText: `Network: ${s} • Password: ${p}`
+                };
+            }
+
+            // Custom App Deep Link
+            if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/.+/.test(text)) {
+                return {
+                    category: "APP DEEP LINK",
+                    badgeClass: "bg-indigo-500/15 border-indigo-500/35 text-indigo-400",
+                    hasOpenBtn: true,
+                    openLabel: "Open App Link",
+                    copyLabel: "Copy Link",
+                    copyValue: text,
+                    mode: "scheme",
+                    targetUrl: text,
+                    subText: ""
+                };
+            }
+
+            // Plain Text
+            return {
+                category: "PLAIN TEXT",
+                badgeClass: "bg-zinc-700/50 border-zinc-600 text-zinc-300",
+                hasOpenBtn: false,
+                openLabel: "",
+                copyLabel: "Copy Text",
+                copyValue: text,
+                mode: "none",
+                targetUrl: "",
+                subText: ""
+            };
+        }
+
+        /**
+         * 6. Animated Full-Screen UPI App Launch Experience
+         */
+        let upiRedirectTimer = null;
+        let upiFallbackTimer = null;
+
+        function startUpiLaunchAnimation(action) {
+            const upi = action.upi || { pa: action.targetUrl, pn: "UPI Payee", am: "", tn: "" };
+
+            upiOverlayTitle.textContent = "Launching UPI App...";
+            upiOverlaySub.textContent = "Connecting securely to GPay / PhonePe / Paytm";
+            upiOverlayPayee.textContent = upi.pn;
+            upiOverlayVpa.textContent = upi.pa;
+            upiOverlayAmount.textContent = upi.am ? `₹${upi.am}` : "Open Amount";
+
+            upiFallbackControls.classList.add("hidden");
+            upiProgressBar.classList.remove("upi-bar-fill");
+            void upiProgressBar.offsetWidth; // Reflow to restart bar animation
+            upiProgressBar.classList.add("upi-bar-fill");
+
+            upiCopyVpaBtn.onclick = () => copyText(upi.pa);
+            upiRetryBtn.onclick = () => {
+                window.location.href = action.targetUrl;
+            };
+
+            upiLaunchOverlay.classList.remove("hidden");
+            upiLaunchOverlay.classList.add("flex");
+            requestAnimationFrame(() => {
+                upiLaunchOverlay.classList.remove("opacity-0");
+                upiLaunchOverlay.classList.add("opacity-100");
+            });
+
+            triggerHaptic();
+
+            clearTimeout(upiRedirectTimer);
+            clearTimeout(upiFallbackTimer);
+
+            // Redirect after 1.4s smooth animation
+            upiRedirectTimer = setTimeout(() => {
+                upiOverlayTitle.textContent = "Opening Payment App...";
+                upiOverlaySub.textContent = "Complete your payment inside your UPI app";
+                window.location.href = action.targetUrl;
+
+                // Reveal Desktop / Fallback controls if page remains active
+                upiFallbackTimer = setTimeout(() => {
+                    upiOverlayTitle.textContent = "UPI Intent Sent";
+                    upiFallbackControls.classList.remove("hidden");
+                }, 1300);
+            }, 1400);
+        }
+
+        function closeUpiOverlay() {
+            clearTimeout(upiRedirectTimer);
+            clearTimeout(upiFallbackTimer);
+            upiLaunchOverlay.classList.remove("opacity-100");
+            upiLaunchOverlay.classList.add("opacity-0");
+            setTimeout(() => {
+                upiLaunchOverlay.classList.add("hidden");
+                upiLaunchOverlay.classList.remove("flex");
+            }, 250);
+        }
+
+        /**
+         * 7. Execute Primary Open Action
+         */
+        function handlePrimaryOpen(action) {
+            if (!action || !action.hasOpenBtn) return;
+
+            if (action.mode === "upi") {
+                startUpiLaunchAnimation(action);
+                return;
+            }
+
+            if (action.mode === "scheme") {
+                window.location.href = action.targetUrl;
+                return;
+            }
+
+            // Standard Web URL
+            const win = window.open(action.targetUrl, "_blank", "noopener,noreferrer");
+            if (!win) {
+                window.location.href = action.targetUrl;
+            }
+        }
+
+        /**
+         * 8. Clipboard Helper
+         */
+        function copyText(str) {
+            const el = document.createElement("textarea");
+            el.value = str;
+            el.style.position = "fixed";
+            el.style.left = "-9999px";
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand("copy");
+                showToast("Copied to clipboard!");
+            } catch (_) {
+                showToast("Copy failed");
+            }
+            document.body.removeChild(el);
+        }
+
+        /**
+         * 9. Handle QR Code Detection (From Camera or Gallery)
+         */
+        function onQrDetected(decodedText) {
+            if (!decodedText) return;
+
+            playSuccessChime();
+            triggerHaptic();
+
+            // Flash viewfinder green
+            scannerCard.classList.remove("flash-detected");
+            void scannerCard.offsetWidth;
+            scannerCard.classList.add("flash-detected");
+
+            pauseCamera();
+
+            currentDecodedText = decodedText;
+            currentParsedAction = classifyPayload(decodedText);
+
+            saveHistory(decodedText, currentParsedAction.category);
+
+            // Populate Bottom Sheet
+            resultTypeBadge.textContent = currentParsedAction.category;
+            resultTypeBadge.className = `px-2.5 py-1 rounded-lg border text-[11px] font-bold uppercase tracking-wider ${currentParsedAction.badgeClass}`;
+            resultTimestamp.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            if (currentParsedAction.mode === "upi" && currentParsedAction.upi) {
+                upiCard.classList.remove("hidden");
+                standardResultBox.classList.add("hidden");
+
+                upiPayeeName.textContent = currentParsedAction.upi.pn;
+                upiPayeeVpa.textContent = currentParsedAction.upi.pa;
+
+                if (currentParsedAction.upi.am) {
+                    upiAmountPill.textContent = `₹${currentParsedAction.upi.am}`;
+                    upiAmountPill.classList.remove("hidden");
+                } else {
+                    upiAmountPill.classList.add("hidden");
+                }
+
+                if (currentParsedAction.upi.tn) {
+                    upiNoteText.textContent = `Note: ${currentParsedAction.upi.tn}`;
+                    upiNoteText.classList.remove("hidden");
+                } else {
+                    upiNoteText.classList.add("hidden");
+                }
+            } else {
+                upiCard.classList.add("hidden");
+                standardResultBox.classList.remove("hidden");
+                scannedContentText.textContent = decodedText;
+
+                if (currentParsedAction.subText) {
+                    scannedSubText.textContent = currentParsedAction.subText;
+                    scannedSubText.classList.remove("hidden");
+                } else {
+                    scannedSubText.classList.add("hidden");
+                }
+            }
+
+            // Configure Primary & Secondary Buttons
+            copyBtnLabel.textContent = currentParsedAction.copyLabel;
+
+            if (currentParsedAction.hasOpenBtn) {
+                primaryOpenLabel.textContent = currentParsedAction.openLabel;
+                primaryOpenBtn.classList.remove("hidden");
+                if (currentParsedAction.mode === "upi") {
+                    primaryOpenBtn.classList.remove("bg-blue-600", "hover:bg-blue-500", "shadow-blue-600/25");
+                    primaryOpenBtn.classList.add("bg-emerald-600", "hover:bg-emerald-500", "shadow-emerald-600/25");
+                } else {
+                    primaryOpenBtn.classList.add("bg-blue-600", "hover:bg-blue-500", "shadow-blue-600/25");
+                    primaryOpenBtn.classList.remove("bg-emerald-600", "hover:bg-emerald-500", "shadow-emerald-600/25");
+                }
+            } else {
+                primaryOpenBtn.classList.add("hidden");
+            }
+
+            openSheet(resultSheet);
+        }
+
+        /**
+         * 10. Live Camera Lifecycle (html5-qrcode)
+         */
+        async function startCamera() {
+            cameraFallbackOverlay.classList.add("hidden");
+            setStatus("Starting camera...", "warn");
+
+            try {
+                if (!html5QrCode) {
+                    html5QrCode = new Html5Qrcode("reader");
+                }
+
+                if (isScanning) {
+                    await html5QrCode.stop();
+                    isScanning = false;
+                }
+
+                const config = {
+                    fps: 15,
+                    qrbox: (vw, vh) => {
+                        const size = Math.floor(Math.min(vw, vh) * 0.72);
+                        return { width: size, height: size };
+                    },
+                    aspectRatio: 1.0
+                };
+
+                await html5QrCode.start(
+                    { facingMode: currentFacingMode },
+                    config,
+                    onQrDetected,
+                    () => {}
+                );
+
+                isScanning = true;
+                laserLine.classList.remove("hidden");
+                setStatus("Live Camera Ready", "live");
+                checkTorchSupport();
+            } catch (err) {
+                isScanning = false;
+                laserLine.classList.add("hidden");
+                setStatus("Tap Start", "warn");
+                cameraFallbackOverlay.classList.remove("hidden");
+
+                const errStr = String(err || "");
+                if (errStr.includes("NotAllowedError") || errStr.includes("Permission")) {
+                    cameraFallbackTitle.textContent = "Camera Permission Needed";
+                    cameraFallbackDesc.textContent = "Please allow camera access in browser settings or tap Start Camera. Gallery QR works anytime!";
+                } else {
+                    cameraFallbackTitle.textContent = "Camera Unavailable";
+                    cameraFallbackDesc.textContent = "Live camera is blocked or unavailable on this device/frame. You can still scan any QR image via Gallery QR!";
+                }
+            }
+        }
+
+        function pauseCamera() {
+            if (html5QrCode && isScanning) {
+                try {
+                    html5QrCode.pause(true);
+                    laserLine.classList.add("hidden");
+                    setStatus("Paused • QR Found", "ready");
+                } catch (_) {}
+            }
+        }
+
+        function resumeCamera() {
+            closeSheets();
+            if (html5QrCode && isScanning) {
+                try {
+                    html5QrCode.resume();
+                    laserLine.classList.remove("hidden");
+                    setStatus("Live Camera Ready", "live");
+                    return;
+                } catch (_) {}
+            }
+            startCamera();
+        }
+
+        function checkTorchSupport() {
+            try {
+                const caps = html5QrCode.getRunningTrackCameraCapabilities();
+                torchBtn.disabled = !(caps && caps.torchFeature && caps.torchFeature().isSupported());
+            } catch (_) {
+                torchBtn.disabled = true;
+            }
+        }
+
+        async function toggleTorch() {
+            if (!isScanning) return;
+            try {
+                isTorchOn = !isTorchOn;
+                await html5QrCode.applyVideoConstraints({ advanced: [{ torch: isTorchOn }] });
+                if (isTorchOn) {
+                    torchBtn.classList.add("bg-amber-500/20", "text-amber-300", "border-amber-500/40");
+                    torchLabel.textContent = "Flash On";
+                } else {
+                    torchBtn.classList.remove("bg-amber-500/20", "text-amber-300", "border-amber-500/40");
+                    torchLabel.textContent = "Flash";
+                }
+            } catch (_) {
+                isTorchOn = false;
+                showToast("Flashlight not supported");
+            }
+        }
+
+        /**
+         * 11. 100% Independent Gallery Image QR Decoder (Canvas + jsQR + BarcodeDetector)
+         * Works even when camera permissions are denied or inside sandboxed iframes!
+         */
+        async function decodeGalleryImage(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = async (ev) => {
+                    const img = new Image();
+                    img.onload = async () => {
+                        try {
+                            // 1) Try native BarcodeDetector first if supported
+                            if ("BarcodeDetector" in window) {
+                                try {
+                                    const detector = new BarcodeDetector({ formats: ["qr_code"] });
+                                    const codes = await detector.detect(img);
+                                    if (codes && codes.length > 0 && codes[0].rawValue) {
+                                        return resolve(codes[0].rawValue);
+                                    }
+                                } catch (_) {}
+                            }
+
+                            // 2) Multi-scale Offscreen HTML5 Canvas + jsQR scan for maximum accuracy
+                            const scales = [1, 0.65, 1.4];
+                            const canvas = document.createElement("canvas");
+                            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+                            for (const scale of scales) {
+                                const w = Math.min(1800, Math.max(120, Math.round(img.width * scale)));
+                                const h = Math.min(1800, Math.max(120, Math.round(img.height * scale)));
+                                canvas.width = w;
+                                canvas.height = h;
+                                ctx.clearRect(0, 0, w, h);
+                                ctx.drawImage(img, 0, 0, w, h);
+
+                                const imageData = ctx.getImageData(0, 0, w, h);
+                                if (typeof jsQR === "function") {
+                                    const code = jsQR(imageData.data, w, h, {
+                                        inversionAttempts: "attemptBoth"
+                                    });
+                                    if (code && code.data) {
+                                        return resolve(code.data);
+                                    }
+                                }
+                            }
+
+                            reject(new Error("No QR code found"));
+                        } catch (err) {
+                            reject(err);
+                        }
+                    };
+                    img.onerror = () => reject(new Error("Invalid image"));
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => reject(new Error("File read error"));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        galleryFileInput.addEventListener("change", async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            showToast("Scanning gallery image...");
+            try {
+                const decoded = await decodeGalleryImage(file);
+                onQrDetected(decoded);
+            } catch (_) {
+                showToast("No valid QR code found in image");
+            } finally {
+                galleryFileInput.value = "";
+            }
+        });
+
+        /**
+         * 12. LocalStorage History Management (`ms_qr_history`)
+         */
+        function loadHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveHistory(text, category) {
+            let list = loadHistory();
+            if (list.length > 0 && list[0].text === text) {
+                list[0].time = new Date().toISOString();
+            } else {
+                list.unshift({
+                    id: Date.now(),
+                    text,
+                    category,
+                    time: new Date().toISOString()
+                });
+            }
+            if (list.length > 35) list = list.slice(0, 35);
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+            updateHistoryBadge();
+        }
+
+        function updateHistoryBadge() {
+            const count = loadHistory().length;
+            if (count > 0) {
+                historyBadge.textContent = count > 9 ? "9+" : count;
+                historyBadge.classList.remove("hidden");
+            } else {
+                historyBadge.classList.add("hidden");
+            }
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function renderHistory() {
+            const items = loadHistory();
+            if (items.length === 0) {
+                historyList.innerHTML = `
+                    <div class="py-12 text-center">
+                        <p class="text-sm font-semibold text-zinc-400">No scan history yet</p>
+                        <p class="text-xs text-zinc-500 mt-1">Your scanned QR codes will be saved here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            historyList.innerHTML = items.map(item => {
+                const info = classifyPayload(item.text);
+                const dt = new Date(item.time);
+                const stamp = dt.toLocaleDateString([], { month: 'short', day: 'numeric' }) + " • " + dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const encoded = encodeURIComponent(item.text);
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-dark-950 border border-zinc-800/90 flex flex-col gap-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase ${info.badgeClass}">
+                                ${info.category}
+                            </span>
+                            <span class="text-[11px] text-zinc-500">${stamp}</span>
+                        </div>
+                        <p class="text-xs text-zinc-200 font-medium break-all line-clamp-2">${escapeHtml(item.text)}</p>
+                        <div class="flex items-center gap-2 pt-1">
+                            ${info.hasOpenBtn ? `
+                                <button onclick="reopenHistoryItem('${encoded}')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition">
+                                    ${info.openLabel}
+                                </button>
+                            ` : ''}
+                            <button onclick="copyHistoryItem('${encoded}')" class="py-2 px-3 rounded-xl bg-dark-850 hover:bg-dark-800 text-zinc-300 text-xs font-semibold transition ${!info.hasOpenBtn ? 'flex-1' : ''}">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.reopenHistoryItem = function(encoded) {
+            const raw = decodeURIComponent(encoded);
+            const action = classifyPayload(raw);
+            handlePrimaryOpen(action);
+        };
+
+        window.copyHistoryItem = function(encoded) {
+            copyText(decodeURIComponent(encoded));
+        };
+
+        /**
+         * 13. Bottom Sheet & Backdrop Controls
+         */
+        function openSheet(sheet) {
+            backdrop.classList.remove("hidden");
+            requestAnimationFrame(() => {
+                backdrop.classList.remove("opacity-0");
+                backdrop.classList.add("opacity-100");
+                sheet.classList.remove("sheet-closed");
+                sheet.classList.add("sheet-open");
+            });
+        }
+
+        function closeSheets() {
+            backdrop.classList.remove("opacity-100");
+            backdrop.classList.add("opacity-0");
+            resultSheet.classList.remove("sheet-open");
+            resultSheet.classList.add("sheet-closed");
+            historySheet.classList.remove("sheet-open");
+            historySheet.classList.add("sheet-closed");
+            setTimeout(() => {
+                backdrop.classList.add("hidden");
+            }, 240);
+        }
+
+        // Wire Event Listeners
+        startCameraBtn.addEventListener("click", startCamera);
+        torchBtn.addEventListener("click", toggleTorch);
+        switchCamBtn.addEventListener("click", () => {
+            currentFacingMode = currentFacingMode === "environment" ? "user" : "environment";
+            isTorchOn = false;
+            torchLabel.textContent = "Flash";
+            startCamera();
+        });
+
+        primaryOpenBtn.addEventListener("click", () => handlePrimaryOpen(currentParsedAction));
+        copyBtn.addEventListener("click", () => {
+            if (currentParsedAction) copyText(currentParsedAction.copyValue);
+        });
+        scanAgainBtn.addEventListener("click", resumeCamera);
+        closeResultBtn.addEventListener("click", resumeCamera);
+        upiDismissBtn.addEventListener("click", closeUpiOverlay);
+
+        openHistoryBtn.addEventListener("click", () => {
+            pauseCamera();
+            renderHistory();
+            openSheet(historySheet);
+        });
+        closeHistoryBtn.addEventListener("click", resumeCamera);
+        backdrop.addEventListener("click", resumeCamera);
+
+        clearHistoryBtn.addEventListener("click", () => {
+            localStorage.removeItem(HISTORY_KEY);
+            updateHistoryBadge();
+            renderHistory();
+            showToast("History cleared");
+        });
+
+        // Boot App
+        window.addEventListener("load", () => {
+            initResponsiveAdScaling();
+            updateHistoryBadge();
+            startCamera();
+        });
+    </script>
+</body>
+</html>
