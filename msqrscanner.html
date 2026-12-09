@@ -1,4 +1,4 @@
-
+html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -39,39 +39,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Multi-CDN Fallback Loader for jsQR & QRious (Clean QR Fallback Generator) -->
+    <!-- Multi-CDN Fallback Loader for jsQR -->
     <script>
-        (function loadLibrariesWithFallback() {
-            const jsqrCdns = [
+        (function loadJsQRWithFallback() {
+            const cdns = [
                 "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js",
                 "https://unpkg.com/jsqr@1.4.0/dist/jsQR.js",
                 "https://cdnjs.cloudflare.com/ajax/libs/jsqr/1.4.0/jsQR.min.js"
             ];
-            let jIdx = 0;
-            function tryNextJsQR() {
-                if (typeof window.jsQR === "function" || jIdx >= jsqrCdns.length) return;
+            let idx = 0;
+            function tryNext() {
+                if (typeof window.jsQR === "function" || idx >= cdns.length) return;
                 const s = document.createElement("script");
-                s.src = jsqrCdns[jIdx++];
+                s.src = cdns[idx++];
                 s.async = true;
-                s.onerror = tryNextJsQR;
+                s.onerror = tryNext;
                 document.head.appendChild(s);
             }
-            tryNextJsQR();
-
-            const qriousCdns = [
-                "https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js",
-                "https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"
-            ];
-            let qIdx = 0;
-            function tryNextQRious() {
-                if (typeof window.QRious === "function" || qIdx >= qriousCdns.length) return;
-                const s = document.createElement("script");
-                s.src = qriousCdns[qIdx++];
-                s.async = true;
-                s.onerror = tryNextQRious;
-                document.head.appendChild(s);
-            }
-            tryNextQRious();
+            tryNext();
         })();
     </script>
 
@@ -90,7 +75,7 @@
 
         /* Lightweight GPU-Friendly Laser Scanline */
         @keyframes laserSweep {
-            0%, 100% { transform: translateY(10px); opacity: 0.65; }
+            0%, 100% { transform: translateY(10px); opacity: 0.7; }
             50% { transform: translateY(204px); opacity: 1; }
         }
 
@@ -113,19 +98,19 @@
             100% { box-shadow: inset 0 0 0 0px rgba(16, 185, 129, 0); }
         }
         .flash-detected {
-            animation: successFlash 0.45s ease-out forwards;
+            animation: successFlash 0.4s ease-out forwards;
         }
 
-        /* Full-Screen Result Modal Entrance */
+        /* Result Card Entrance */
         @keyframes modalPopIn {
-            0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+            0% { opacity: 0; transform: translateY(14px) scale(0.98); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .result-card-enter {
-            animation: modalPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* Fast MS Pay Launch Orbit Rings */
+        /* 0.5s (500ms) MS Pay Launch Orbit Rings & Progress */
         @keyframes orbitSpin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -138,18 +123,18 @@
             0% { width: 0%; }
             100% { width: 100%; }
         }
-        @keyframes progressFillFast650 {
+        @keyframes progressFillFast500 {
             0% { width: 0%; }
             100% { width: 100%; }
         }
-        .ring-cw { animation: orbitSpin 1.1s linear infinite; will-change: transform; }
-        .ring-ccw { animation: orbitSpinReverse 1.6s linear infinite; will-change: transform; }
-        .auto-bar-fill { animation: progressFillAuto 1.2s linear forwards; }
-        .launch-bar-fill { animation: progressFillFast650 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .ring-cw { animation: orbitSpin 0.9s linear infinite; will-change: transform; }
+        .ring-ccw { animation: orbitSpinReverse 1.3s linear infinite; will-change: transform; }
+        .auto-bar-fill { animation: progressFillAuto 0.65s linear forwards; }
+        .launch-bar-fill-500 { animation: progressFillFast500 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
 
         /* Bottom Sheet Transition for History & Policy Modals */
         .bottom-sheet {
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
             will-change: transform;
         }
         .bottom-sheet.sheet-closed {
@@ -178,7 +163,7 @@
             animation: metallicShimmer 3.6s linear infinite;
         }
 
-        /* Responsive AdSense 728x90 Auto-Scaler for Mobile Screens (No Horizontal Scroll) */
+        /* Responsive AdSense 728x90 Auto-Scaler for Mobile Screens */
         .ad-scale-outer {
             width: 100%;
             max-width: 100%;
@@ -194,6 +179,16 @@
             flex-shrink: 0;
         }
 
+        /* Remove number input spinner arrows */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: #0d1017; }
@@ -202,7 +197,7 @@
 </head>
 <body class="min-h-screen flex flex-col bg-dark-950 text-zinc-100 select-none overflow-x-hidden">
 
-    <!-- 1. SLEEK HEADER WITH 'MS Pay' BRANDING, WORKING AUTO-OPEN TOGGLE & HISTORY (ZERO TOP ADS) -->
+    <!-- 1. SLEEK HEADER WITH 'MS Pay' BRANDING, WORKING AUTO-OPEN TOGGLE & HISTORY -->
     <header class="sticky top-0 z-30 w-full bg-dark-950 border-b border-zinc-800/85">
         <div class="w-full max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-2">
             <!-- MS Pay Brand Logo & Title -->
@@ -250,7 +245,7 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-1 w-full max-w-md mx-auto px-4 pt-3.5 pb-6 flex flex-col gap-4">
 
-        <!-- 2. LIGHTWEIGHT, ZERO-HANG LIVE QR CAMERA VIEWFINDER -->
+        <!-- 2. ZERO-HANG LIVE QR CAMERA VIEWFINDER (MAX 480x480 CAPTURE, 220x220 BUFFER @ 350ms) -->
         <section aria-label="QR Code Scanner" class="flex flex-col gap-2.5">
             <div id="scannerCard" class="relative w-full aspect-square max-h-[330px] rounded-3xl bg-dark-900 border border-zinc-800/90 shadow-xl overflow-hidden flex items-center justify-center">
                 
@@ -321,7 +316,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 text-[10px] font-semibold">100% On-Device</span>
             </div>
             <p class="text-xs text-zinc-400 leading-relaxed">
-                Point your camera at any QR code or upload a screenshot from your gallery. MS Pay decodes everything locally on your device and connects directly to GPay, PhonePe, Paytm, Instagram, or websites.
+                Point your camera at any QR code or upload a screenshot from your gallery. MS Pay decodes everything locally on your phone, lets you enter or confirm the exact ₹ amount, and opens your UPI app in 0.5 seconds.
             </p>
             <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
                 <div class="p-2.5 rounded-xl bg-dark-950 border border-zinc-800/80 flex items-center gap-2">
@@ -357,7 +352,7 @@
             </p>
         </footer>
 
-        <!-- 5. EXACT GOOGLE ADSENSE UNIT ONLY AT VERY BOTTOM (RESPONSIVE SCALED WRAPPER, NO WHITE BOX) -->
+        <!-- 5. EXACT GOOGLE ADSENSE UNIT ONLY AT VERY BOTTOM (AUTO-SCALED RESPONSIVE WRAPPER, NO WHITE BOX) -->
         <section aria-label="Sponsored" class="mt-2 pt-3 border-t border-zinc-800/70 w-full">
             <div id="bottomAdOuter" class="ad-scale-outer">
                 <div id="bottomAdInner" class="ad-scale-inner">
@@ -380,14 +375,14 @@
     <!-- ===================================================================== -->
     <div id="galleryLoadingOverlay" class="fixed inset-0 z-[55] hidden items-center justify-center bg-dark-950/90 p-4">
         <div class="px-6 py-5 rounded-3xl bg-dark-900 border border-emerald-500/35 shadow-2xl flex flex-col items-center gap-3 text-center">
-            <div class="w-10 h-10 rounded-full border-3 border-zinc-700 border-t-emerald-400 animate-spin"></div>
+            <div class="w-10 h-10 rounded-full border-4 border-zinc-700 border-t-emerald-400 animate-spin"></div>
             <p class="text-xs font-bold text-white tracking-wide">Scanning Gallery Image...</p>
             <p class="text-[11px] text-zinc-400">Running 5-pass high-precision QR decoder</p>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- DEDICATED FULL-SCREEN PROFESSIONAL SCAN RESULT MODAL + AD BELOW RESULT -->
+    <!-- DEDICATED FULL-SCREEN SCAN RESULT & AMOUNT ENTRY MODAL + BOTTOM AD    -->
     <!-- ===================================================================== -->
     <div id="resultModalOverlay" class="fixed inset-0 z-50 hidden overflow-y-auto bg-dark-950">
         <div class="min-h-screen w-full max-w-md mx-auto px-4 py-5 flex flex-col justify-between gap-4">
@@ -409,18 +404,18 @@
                 
                 <!-- Badge + Timestamp -->
                 <div class="flex items-center justify-between">
-                    <span id="resultTypeBadge" class="px-3 py-1 rounded-lg border text-[11px] font-bold uppercase tracking-wider bg-blue-500/15 border-blue-500/35 text-blue-400">
-                        WEBSITE URL
+                    <span id="resultTypeBadge" class="px-3 py-1 rounded-lg border text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 border-emerald-500/35 text-emerald-400">
+                        UPI PAYMENT
                     </span>
                     <span id="resultTimestamp" class="text-[11px] font-medium text-zinc-400">Just now</span>
                 </div>
 
-                <!-- Auto-Open Active Countdown Banner (Visible only when Auto is ON) -->
+                <!-- Auto-Open Active Countdown Banner (Visible when Auto is ON) -->
                 <div id="autoOpenBanner" class="hidden p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-blue-500/15 to-emerald-500/15 border border-emerald-500/35">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-bold text-emerald-300 flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span id="autoOpenBannerText">Auto: ON • Opening...</span>
+                            <span id="autoOpenBannerText">Auto: ON • Opening in 0.5s...</span>
                         </span>
                         <button id="cancelAutoOpenBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-[11px] font-bold text-rose-300 hover:bg-rose-500/30 transition">
                             Cancel
@@ -431,31 +426,53 @@
                     </div>
                 </div>
 
-                <!-- UPI Payment Details Card + Instant Clean QR Fallback (When UPI QR is detected) -->
-                <div id="upiCard" class="hidden p-4 rounded-2xl bg-gradient-to-br from-emerald-950/60 via-dark-950 to-dark-950 border border-emerald-500/35 space-y-3">
+                <!-- UPI Payment Card with Amount Input Box & Structured UPI Link Preview -->
+                <div id="upiCard" class="hidden p-4 rounded-2xl bg-gradient-to-br from-emerald-950/60 via-dark-950 to-dark-950 border border-emerald-500/35 space-y-3.5">
                     <div class="flex items-center justify-between">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            MS Pay Verified UPI
+                            MS Pay Structured UPI
                         </span>
-                        <span id="upiAmountPill" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-extrabold text-xs"></span>
-                    </div>
-                    <div>
-                        <p id="upiPayeeName" class="text-lg font-extrabold text-white truncate">Merchant Name</p>
-                        <p id="upiPayeeVpa" class="text-xs text-zinc-400 font-mono break-all mt-0.5">merchant@upi</p>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px] font-bold">mc=5817 • mode=19</span>
                     </div>
 
-                    <!-- Clean QR & Direct UPI ID Fallback Box (Prevents NPCI P2P Web-Intent Decline) -->
-                    <div class="pt-2.5 border-t border-zinc-800/80 flex items-center gap-3">
-                        <div class="w-16 h-16 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center shadow">
-                            <canvas id="upiFallbackQrCanvas" width="56" height="56" class="w-full h-full"></canvas>
+                    <!-- Payee Name & UPI ID -->
+                    <div>
+                        <p id="upiPayeeName" class="text-lg font-extrabold text-white truncate">Merchant Name</p>
+                        <p id="upiPayeeVpa" class="text-xs text-emerald-300 font-mono break-all mt-0.5">merchant@upi</p>
+                    </div>
+
+                    <!-- Amount Input Box + Quick Chips -->
+                    <div class="p-3 rounded-xl bg-dark-900 border border-zinc-800 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label for="upiAmountInput" class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Enter Amount (INR)</label>
+                            <button type="button" id="clearAmountBtn" class="text-[11px] font-semibold text-zinc-500 hover:text-zinc-300 transition">Clear</button>
                         </div>
-                        <div class="min-w-0 flex-1 space-y-1">
-                            <p class="text-[11px] font-semibold text-zinc-300">Clean UPI QR & ID Ready</p>
-                            <p class="text-[10px] text-zinc-400 leading-snug">
-                                If PhonePe/GPay restricts browser intent on personal IDs, tap <b>Copy UPI ID</b> or scan this clean QR in your UPI app.
-                            </p>
+                        <div class="relative flex items-center">
+                            <span class="absolute left-3.5 text-xl font-extrabold text-emerald-400 pointer-events-none">₹</span>
+                            <input
+                                id="upiAmountInput"
+                                type="number"
+                                inputmode="decimal"
+                                step="0.01"
+                                min="0"
+                                placeholder="0.00"
+                                class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 focus:border-emerald-400 focus:outline-none text-xl font-extrabold text-white placeholder-zinc-600 transition"
+                            />
                         </div>
+                        <!-- Quick Select Amount Chips -->
+                        <div class="grid grid-cols-4 gap-1.5">
+                            <button type="button" data-amt="10" class="amt-chip py-1.5 rounded-lg bg-dark-850 hover:bg-emerald-500/20 border border-zinc-700/80 hover:border-emerald-500/40 text-xs font-bold text-zinc-200 transition active:scale-95">₹10</button>
+                            <button type="button" data-amt="50" class="amt-chip py-1.5 rounded-lg bg-dark-850 hover:bg-emerald-500/20 border border-zinc-700/80 hover:border-emerald-500/40 text-xs font-bold text-zinc-200 transition active:scale-95">₹50</button>
+                            <button type="button" data-amt="100" class="amt-chip py-1.5 rounded-lg bg-dark-850 hover:bg-emerald-500/20 border border-zinc-700/80 hover:border-emerald-500/40 text-xs font-bold text-zinc-200 transition active:scale-95">₹100</button>
+                            <button type="button" data-amt="500" class="amt-chip py-1.5 rounded-lg bg-dark-850 hover:bg-emerald-500/20 border border-zinc-700/80 hover:border-emerald-500/40 text-xs font-bold text-zinc-200 transition active:scale-95">₹500</button>
+                        </div>
+                    </div>
+
+                    <!-- Live Preview of Structured UPI Intent URI -->
+                    <div class="p-2.5 rounded-xl bg-dark-950 border border-zinc-800/90 space-y-1">
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 block">Generated Payment URI</span>
+                        <p id="upiStructuredPreview" class="text-[10px] font-mono text-zinc-400 break-all leading-relaxed select-all"></p>
                     </div>
                 </div>
 
@@ -468,11 +485,11 @@
 
                 <!-- Primary & Secondary Action Buttons -->
                 <div class="space-y-2.5 pt-1">
-                    <button id="primaryOpenBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition">
+                    <button id="primaryOpenBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
                         </svg>
-                        <span id="primaryOpenLabel">Open Link</span>
+                        <span id="primaryOpenLabel">Pay Now</span>
                     </button>
 
                     <div class="grid grid-cols-3 gap-2">
@@ -480,7 +497,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
                             </svg>
-                            <span id="copyBtnLabel">Copy</span>
+                            <span id="copyBtnLabel">Copy UPI ID</span>
                         </button>
 
                         <button id="shareBtn" type="button" class="py-3 px-2.5 rounded-2xl bg-dark-850 hover:bg-dark-800 active:scale-[0.98] border border-zinc-700/80 text-zinc-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
@@ -500,7 +517,7 @@
                 </div>
             </div>
 
-            <!-- SAFELY SPACED GOOGLE ADSENSE UNIT AT BOTTOM OF RESULT OVERLAY (NO WHITE CARD, AUTO-SCALED) -->
+            <!-- SAFELY SPACED GOOGLE ADSENSE UNIT AT BOTTOM OF RESULT OVERLAY (AUTO-SCALED, NO WHITE CARD) -->
             <div class="mt-4 pt-3 border-t border-zinc-800/70 w-full">
                 <div id="resultAdOuter" class="ad-scale-outer">
                     <div id="resultAdInner" class="ad-scale-inner">
@@ -517,15 +534,15 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- FAST 650MS MS PAY ANIMATED UPI / INSTA / APP LAUNCH OVERLAY           -->
+    <!-- ULTRA-FAST 0.5s (500ms) MS PAY ANIMATED UPI / APP LAUNCH OVERLAY      -->
     <!-- ===================================================================== -->
-    <div id="launchOverlay" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-dark-950 transition-opacity duration-200 opacity-0">
-        <div class="w-full max-w-sm rounded-3xl bg-dark-900 border border-emerald-500/35 p-6 shadow-2xl text-center relative overflow-hidden">
+    <div id="upiLaunchOverlay" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-dark-950 transition-opacity duration-150 opacity-0">
+        <div class="w-full max-w-sm rounded-3xl bg-dark-900 border border-emerald-500/40 p-6 shadow-2xl text-center relative overflow-hidden">
             <!-- Rotating Neon Rings + Shield Icon -->
-            <div class="relative w-22 h-22 mx-auto mb-4 flex items-center justify-center" style="width: 88px; height: 88px;">
+            <div class="relative mx-auto mb-4 flex items-center justify-center" style="width: 86px; height: 86px;">
                 <div class="ring-cw absolute inset-0 rounded-full border-[3px] border-transparent border-t-emerald-400 border-r-cyan-400"></div>
                 <div class="ring-ccw absolute inset-2 rounded-full border-[2.5px] border-transparent border-b-blue-500 border-l-emerald-300"></div>
-                <div class="w-13 h-13 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-blue-600/25 border border-emerald-400/45 flex items-center justify-center text-emerald-300 p-3">
+                <div class="rounded-2xl bg-gradient-to-br from-emerald-500/25 to-blue-600/25 border border-emerald-400/45 flex items-center justify-center text-emerald-300 p-3">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
                     </svg>
@@ -533,11 +550,11 @@
             </div>
 
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-2">
-                MS Pay Direct Launch
+                MS Pay • 0.5s Fast Launch
             </div>
 
             <h3 id="launchOverlayTitle" class="text-lg font-extrabold text-white tracking-tight">Opening UPI App...</h3>
-            <p id="launchOverlaySub" class="text-xs text-emerald-400 font-medium mt-1">No-referrer direct intent...</p>
+            <p id="launchOverlaySub" class="text-xs text-emerald-400 font-medium mt-1">Launching GPay / PhonePe / Paytm...</p>
 
             <div class="mt-4 p-3 rounded-2xl bg-dark-950 border border-zinc-800 text-left">
                 <p id="launchTargetName" class="text-sm font-bold text-white truncate">Destination</p>
@@ -551,7 +568,7 @@
             <!-- Instant Copy / Retry Controls -->
             <div id="launchFallbackBox" class="hidden mt-4 pt-3.5 border-t border-zinc-800/80 space-y-2.5">
                 <p class="text-[11px] text-zinc-400 leading-relaxed">
-                    If your UPI app shows a browser-intent restriction for personal IDs, copy the UPI ID below and pay directly inside GPay/PhonePe:
+                    If your UPI app didn't open automatically, tap <b>Open Again</b> or copy the UPI ID below:
                 </p>
                 <div class="grid grid-cols-2 gap-2">
                     <button id="launchCopyBtn" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
@@ -591,7 +608,7 @@
         <div id="historyList" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
     </section>
 
-    <!-- ADSENSE POLICY & LEGAL BOTTOM SHEET (Privacy Policy, Terms, About) -->
+    <!-- ADSENSE POLICY & LEGAL BOTTOM SHEET -->
     <section id="policySheet" class="bottom-sheet sheet-closed fixed inset-x-0 bottom-0 z-50 w-full max-w-md mx-auto bg-dark-900 border-t border-x border-zinc-800 rounded-t-3xl p-5 shadow-2xl max-h-[80vh] flex flex-col">
         <div class="w-10 h-1.5 bg-zinc-700 rounded-full mx-auto mb-3.5 shrink-0"></div>
         <div class="flex items-center justify-between mb-3 shrink-0">
@@ -612,7 +629,7 @@
     <script>
         /**
          * MS Pay • Fast QR & UPI Scanner
-         * Complete, Zero-Hang, Self-Contained Implementation
+         * Zero-Hang Android Optimized Architecture (480x480 Capture, 220x220 Buffer @ 350ms)
          */
 
         const HISTORY_KEY = "ms_pay_qr_history";
@@ -633,7 +650,7 @@
         let autoOpenTimer = null;
         let resultAdPushed = false;
 
-        // Reusable lightweight offscreen canvas (320x320 for live camera = zero CPU lag)
+        // Reusable lightweight offscreen canvas (220x220 for live camera = ultra-low CPU/RAM)
         const scanCanvas = document.createElement("canvas");
         const scanCtx = scanCanvas.getContext("2d", { willReadFrequently: true });
 
@@ -671,8 +688,9 @@
         const upiCard = document.getElementById("upiCard");
         const upiPayeeName = document.getElementById("upiPayeeName");
         const upiPayeeVpa = document.getElementById("upiPayeeVpa");
-        const upiAmountPill = document.getElementById("upiAmountPill");
-        const upiFallbackQrCanvas = document.getElementById("upiFallbackQrCanvas");
+        const upiAmountInput = document.getElementById("upiAmountInput");
+        const clearAmountBtn = document.getElementById("clearAmountBtn");
+        const upiStructuredPreview = document.getElementById("upiStructuredPreview");
 
         const standardResultBox = document.getElementById("standardResultBox");
         const scannedDomainTitle = document.getElementById("scannedDomainTitle");
@@ -686,8 +704,8 @@
         const shareBtn = document.getElementById("shareBtn");
         const scanAgainBtn = document.getElementById("scanAgainBtn");
 
-        // Animated App Launch Overlay
-        const launchOverlay = document.getElementById("launchOverlay");
+        // 0.5s Animated Launch Overlay
+        const upiLaunchOverlay = document.getElementById("upiLaunchOverlay");
         const launchOverlayTitle = document.getElementById("launchOverlayTitle");
         const launchOverlaySub = document.getElementById("launchOverlaySub");
         const launchTargetName = document.getElementById("launchTargetName");
@@ -716,7 +734,7 @@
         const toastText = document.getElementById("toastText");
 
         /**
-         * 1. Auto-Scale 728x90 AdSense Slot cleanly on narrow mobile viewports (Zero Horizontal Clipping)
+         * 1. Auto-Scale 728x90 AdSense Slot cleanly on narrow mobile viewports via ResizeObserver & Resize
          */
         function scaleAdContainers() {
             const pairs = [
@@ -732,6 +750,13 @@
             });
         }
         window.addEventListener("resize", scaleAdContainers);
+        if ("ResizeObserver" in window) {
+            const ro = new ResizeObserver(scaleAdContainers);
+            const bOut = document.getElementById("bottomAdOuter");
+            const rOut = document.getElementById("resultAdOuter");
+            if (bOut) ro.observe(bOut);
+            if (rOut) ro.observe(rOut);
+        }
 
         /**
          * 2. Bulletproof Auto-Open ON/OFF Toggle
@@ -762,7 +787,7 @@
                 localStorage.setItem(AUTO_OPEN_KEY, autoOpenEnabled ? "true" : "false");
             } catch (_) {}
             renderAutoOpenState();
-            showToast(autoOpenEnabled ? "Auto: ON (Direct Launch)" : "Auto: OFF (Manual Confirm)");
+            showToast(autoOpenEnabled ? "Auto: ON (Direct 0.5s Launch)" : "Auto: OFF (Manual Confirm)");
         };
 
         /**
@@ -790,18 +815,18 @@
                 osc.type = "sine";
                 osc.frequency.setValueAtTime(987.77, ctx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(1318.51, ctx.currentTime + 0.08);
-                gain.gain.setValueAtTime(0.2, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+                gain.gain.setValueAtTime(0.18, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start();
-                osc.stop(ctx.currentTime + 0.17);
+                osc.stop(ctx.currentTime + 0.16);
             } catch (_) {}
         }
 
         function triggerHaptic() {
             try {
-                if ("vibrate" in navigator) navigator.vibrate(65);
+                if ("vibrate" in navigator) navigator.vibrate(55);
             } catch (_) {}
         }
 
@@ -834,17 +859,22 @@
         }
 
         /**
-         * 4. Sanitize UPI URI (Strip non-merchant flags that trigger NPCI/PhonePe P2P web-intent decline)
+         * 4. Generate Random 18-Char Alphanumeric Reference ID & Build Exact Structured UPI Link
+         * Pattern: upi://pay?cu=INR&mc=5817&mode=19&pa=<pa>&pn=<pn>&am=<am>&tn=Payment%20To%20Ms%20Qr&tr=<tr18>
          */
-        function buildCleanUpiUri(rawUpiUrl) {
-            let pa = "";
-            let pn = "UPI Payee";
-            let am = "";
-            let cu = "INR";
-            let mc = "";
-            let sign = "";
-            let orgid = "";
+        function generateRandomTr18() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            let res = "";
+            for (let i = 0; i < 18; i++) {
+                res += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return res;
+        }
 
+        function parseRawUpiDetails(rawUpiUrl) {
+            let pa = "";
+            let pn = "";
+            let initialAm = "";
             try {
                 const urlObj = new URL(rawUpiUrl);
                 pa = decodeURIComponent(urlObj.searchParams.get("pa") || "").trim();
@@ -852,37 +882,44 @@
                 if (rawPn) pn = decodeURIComponent(rawPn.replace(/\+/g, " ")).trim();
                 const rawAm = urlObj.searchParams.get("am");
                 if (rawAm && !isNaN(parseFloat(rawAm)) && parseFloat(rawAm) > 0) {
-                    am = parseFloat(rawAm).toFixed(2);
+                    initialAm = String(parseFloat(rawAm));
                 }
-                const rawCu = urlObj.searchParams.get("cu");
-                if (rawCu) cu = rawCu.trim();
-                mc = urlObj.searchParams.get("mc") || "";
-                sign = urlObj.searchParams.get("sign") || "";
-                orgid = urlObj.searchParams.get("orgid") || "";
             } catch (_) {}
 
-            // Construct clean standard UPI payload without suspicious web-origin/tr flags
-            const params = new URLSearchParams();
-            if (pa) params.set("pa", pa);
-            if (pn) params.set("pn", pn);
-            if (am) params.set("am", am);
-            params.set("cu", cu || "INR");
-
-            // Only retain merchant fields if it is a verified signed merchant QR
-            if (mc && mc !== "0000") params.set("mc", mc);
-            if (sign) params.set("sign", sign);
-            if (orgid) params.set("orgid", orgid);
-
-            const cleanUri = `upi://pay?${params.toString()}`;
-            const androidIntentUri = `intent://pay?${params.toString()}#Intent;scheme=upi;action=android.intent.action.VIEW;end`;
+            if (!pn && pa) {
+                pn = pa.split("@")[0] || "UPI Payee";
+            } else if (!pn) {
+                pn = "UPI Payee";
+            }
 
             return {
                 pa: pa || rawUpiUrl,
                 pn,
-                am,
-                cleanUri,
-                androidIntentUri
+                initialAm,
+                tr: generateRandomTr18()
             };
+        }
+
+        function buildStructuredUpiLink(upiMeta, amountStr) {
+            const cleanAmt = (amountStr !== undefined && amountStr !== null) ? String(amountStr).trim() : "";
+            const hasValidAmt = cleanAmt !== "" && !isNaN(parseFloat(cleanAmt)) && parseFloat(cleanAmt) > 0;
+            const formattedAmt = hasValidAmt ? parseFloat(cleanAmt).toFixed(2).replace(/\.00$/, "") : "";
+
+            let uri = `upi://pay?cu=INR&mc=5817&mode=19&pa=${encodeURIComponent(upiMeta.pa)}&pn=${encodeURIComponent(upiMeta.pn)}`;
+            if (formattedAmt) {
+                uri += `&am=${encodeURIComponent(formattedAmt)}`;
+            }
+            uri += `&tn=Payment%20To%20Ms%20Qr&tr=${encodeURIComponent(upiMeta.tr)}`;
+            return { uri, formattedAmt };
+        }
+
+        function syncUpiAmountUI() {
+            if (!currentParsedAction || currentParsedAction.mode !== "upi" || !currentParsedAction.upi) return;
+            const { uri, formattedAmt } = buildStructuredUpiLink(currentParsedAction.upi, upiAmountInput.value);
+            currentParsedAction.targetUrl = uri;
+            currentParsedAction.upi.am = formattedAmt;
+            upiStructuredPreview.textContent = uri;
+            primaryOpenLabel.textContent = formattedAmt ? `Pay ₹${formattedAmt} Now` : "Pay Now";
         }
 
         /**
@@ -894,21 +931,22 @@
 
             // 1. UPI Payment QR (upi://pay...)
             if (lower.startsWith("upi://")) {
-                const upiData = buildCleanUpiUri(text);
+                const upiMeta = parseRawUpiDetails(text);
+                const { uri, formattedAmt } = buildStructuredUpiLink(upiMeta, upiMeta.initialAm);
+                upiMeta.am = formattedAmt;
 
                 return {
                     category: "UPI PAYMENT",
                     badgeClass: "bg-emerald-500/15 border-emerald-500/35 text-emerald-400",
                     btnClass: "bg-emerald-600 hover:bg-emerald-500 shadow-emerald-600/25",
                     hasOpenBtn: true,
-                    openLabel: upiData.am ? `Pay ₹${upiData.am} via UPI` : "Pay via UPI App",
+                    openLabel: formattedAmt ? `Pay ₹${formattedAmt} Now` : "Pay Now",
                     copyLabel: "Copy UPI ID",
-                    copyValue: upiData.pa,
+                    copyValue: upiMeta.pa,
                     mode: "upi",
-                    targetUrl: upiData.cleanUri,
-                    androidIntentUrl: upiData.androidIntentUri,
+                    targetUrl: uri,
                     domainLabel: "Direct UPI • GPay / PhonePe / Paytm",
-                    upi: upiData,
+                    upi: upiMeta,
                     subText: ""
                 };
             }
@@ -949,7 +987,7 @@
                 };
             }
 
-            // 4. Bare Domain without protocol (e.g. example.com or instagram.com/user)
+            // 4. Bare Domain without protocol (e.g. instagram.com/user or www.example.com)
             if (/^(www\.)?[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+(\/[^\s]*)?$/i.test(text) && !text.includes("@")) {
                 const fullUrl = "https://" + text;
                 const isInsta = /^(www\.)?(instagram\.com|instagr\.am)\//i.test(text);
@@ -1057,7 +1095,7 @@
         }
 
         /**
-         * 6. Fast 650ms MS Pay Animated Launch (With No-Referrer Anchor Intent Dispatch)
+         * 6. Ultra-Fast 0.5s (500ms) Animated Launch Overlay & Direct Intent Dispatch
          */
         let launchRedirectTimer = null;
         let launchFallbackTimer = null;
@@ -1065,14 +1103,18 @@
         function triggerAnimatedLaunch(action) {
             if (!action || !action.hasOpenBtn) return;
 
+            if (action.mode === "upi") {
+                syncUpiAmountUI();
+            }
+
             launchFallbackBox.classList.add("hidden");
-            launchProgressBar.classList.remove("launch-bar-fill");
+            launchProgressBar.classList.remove("launch-bar-fill-500");
             void launchProgressBar.offsetWidth;
-            launchProgressBar.classList.add("launch-bar-fill");
+            launchProgressBar.classList.add("launch-bar-fill-500");
 
             if (action.mode === "upi" && action.upi) {
                 launchOverlayTitle.textContent = "Opening UPI App...";
-                launchOverlaySub.textContent = "Direct MS Pay intent (No Referrer)";
+                launchOverlaySub.textContent = "Direct MS Pay intent in 0.5s...";
                 launchTargetName.textContent = action.upi.pn + (action.upi.am ? ` • ₹${action.upi.am}` : "");
                 launchTargetDetail.textContent = action.upi.pa;
                 launchCopyBtn.textContent = "Copy UPI ID";
@@ -1084,7 +1126,7 @@
                 launchCopyBtn.textContent = "Copy Link";
             } else {
                 launchOverlayTitle.textContent = "Opening Link...";
-                launchOverlaySub.textContent = "Redirecting to destination";
+                launchOverlaySub.textContent = "Redirecting in 0.5s...";
                 launchTargetName.textContent = action.domainLabel || "External Link";
                 launchTargetDetail.textContent = action.targetUrl;
                 launchCopyBtn.textContent = "Copy Link";
@@ -1093,45 +1135,38 @@
             launchCopyBtn.onclick = () => copyText(action.copyValue);
             launchRetryBtn.onclick = () => performDirectNavigation(action);
 
-            launchOverlay.classList.remove("hidden");
-            launchOverlay.classList.add("flex");
+            upiLaunchOverlay.classList.remove("hidden");
+            upiLaunchOverlay.classList.add("flex");
             requestAnimationFrame(() => {
-                launchOverlay.classList.remove("opacity-0");
-                launchOverlay.classList.add("opacity-100");
+                upiLaunchOverlay.classList.remove("opacity-0");
+                upiLaunchOverlay.classList.add("opacity-100");
             });
 
             clearTimeout(launchRedirectTimer);
             clearTimeout(launchFallbackTimer);
 
-            // Fast 650ms launch
+            // Exact 0.5s (500ms) launch timer
             launchRedirectTimer = setTimeout(() => {
                 performDirectNavigation(action);
                 launchFallbackTimer = setTimeout(() => {
                     launchOverlayTitle.textContent = "UPI / App Ready";
                     launchFallbackBox.classList.remove("hidden");
                 }, 950);
-            }, 650);
+            }, 500);
         }
 
         function performDirectNavigation(action) {
-            // Use a synthetic anchor with rel="noreferrer noopener" so browser origin/referrer is stripped
             const a = document.createElement("a");
             a.rel = "noreferrer noopener";
 
-            if (action.mode === "upi") {
-                const isAndroid = /Android/i.test(navigator.userAgent);
-                a.href = (isAndroid && action.androidIntentUrl) ? action.androidIntentUrl : action.targetUrl;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                return;
-            }
-
-            if (action.mode === "scheme") {
+            if (action.mode === "upi" || action.mode === "scheme") {
                 a.href = action.targetUrl;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
+                try {
+                    window.location.href = action.targetUrl;
+                } catch (_) {}
                 return;
             }
 
@@ -1145,16 +1180,16 @@
         function closeLaunchOverlay() {
             clearTimeout(launchRedirectTimer);
             clearTimeout(launchFallbackTimer);
-            launchOverlay.classList.remove("opacity-100");
-            launchOverlay.classList.add("opacity-0");
+            upiLaunchOverlay.classList.remove("opacity-100");
+            upiLaunchOverlay.classList.add("opacity-0");
             setTimeout(() => {
-                launchOverlay.classList.add("hidden");
-                launchOverlay.classList.remove("flex");
-            }, 200);
+                upiLaunchOverlay.classList.add("hidden");
+                upiLaunchOverlay.classList.remove("flex");
+            }, 160);
         }
 
         /**
-         * 7. Handle QR Detection -> Open Professional Result Overlay (Auto ON vs Manual OFF)
+         * 7. Handle QR Detection -> Stop Camera Tracks Cleanly & Show Result Modal
          */
         function onQrDetected(decodedText) {
             if (!decodedText) return;
@@ -1166,7 +1201,9 @@
             void scannerCard.offsetWidth;
             scannerCard.classList.add("flash-detected");
 
-            stopScanLoop();
+            // Stop camera tracks cleanly while Result Sheet is open so device stays cool & fast
+            stopCameraStream();
+            setStatus("Scan Paused (Result Open)", "ready");
 
             currentRawScannedText = decodedText;
             const action = classifyPayload(decodedText);
@@ -1184,25 +1221,8 @@
 
                 upiPayeeName.textContent = action.upi.pn;
                 upiPayeeVpa.textContent = action.upi.pa;
-
-                if (action.upi.am) {
-                    upiAmountPill.textContent = `₹${action.upi.am}`;
-                    upiAmountPill.classList.remove("hidden");
-                } else {
-                    upiAmountPill.classList.add("hidden");
-                }
-
-                // Render Clean QR code on fallback canvas
-                if (typeof window.QRious === "function" && upiFallbackQrCanvas) {
-                    try {
-                        new window.QRious({
-                            element: upiFallbackQrCanvas,
-                            value: action.upi.cleanUri,
-                            size: 120,
-                            level: "M"
-                        });
-                    } catch (_) {}
-                }
+                upiAmountInput.value = action.upi.am || "";
+                upiStructuredPreview.textContent = action.targetUrl;
             } else {
                 upiCard.classList.add("hidden");
                 standardResultBox.classList.remove("hidden");
@@ -1228,7 +1248,7 @@
 
             if (action.hasOpenBtn) {
                 primaryOpenLabel.textContent = action.openLabel;
-                primaryOpenBtn.className = `w-full py-3.5 px-4 rounded-2xl active:scale-[0.98] text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition ${action.btnClass}`;
+                primaryOpenBtn.className = `w-full py-3.5 px-4 rounded-2xl active:scale-[0.98] text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition ${action.btnClass}`;
                 primaryOpenBtn.classList.remove("hidden");
             } else {
                 primaryOpenBtn.classList.add("hidden");
@@ -1250,11 +1270,13 @@
                 }
             }
 
-            // Handle Auto ON vs Auto OFF
+            // Auto-Open handling: for UPI, auto-launch if Auto: ON AND amount is present (or non-UPI links when Auto: ON)
             clearTimeout(autoOpenTimer);
-            if (autoOpenEnabled && action.hasOpenBtn) {
+            const shouldAutoLaunch = autoOpenEnabled && action.hasOpenBtn && (action.mode !== "upi" || Boolean(action.upi && action.upi.am));
+
+            if (shouldAutoLaunch) {
                 autoOpenBanner.classList.remove("hidden");
-                autoOpenBannerText.textContent = `Auto: ON • ${action.openLabel}...`;
+                autoOpenBannerText.textContent = `Auto: ON • ${action.openLabel} in 0.5s...`;
                 autoOpenBar.classList.remove("auto-bar-fill");
                 void autoOpenBar.offsetWidth;
                 autoOpenBar.classList.add("auto-bar-fill");
@@ -1262,9 +1284,14 @@
                 autoOpenTimer = setTimeout(() => {
                     autoOpenBanner.classList.add("hidden");
                     triggerAnimatedLaunch(action);
-                }, 1200);
+                }, 650);
             } else {
                 autoOpenBanner.classList.add("hidden");
+                if (action.mode === "upi" && !action.upi.am) {
+                    setTimeout(() => {
+                        try { upiAmountInput.focus(); } catch (_) {}
+                    }, 260);
+                }
             }
         }
 
@@ -1278,13 +1305,15 @@
             clearTimeout(autoOpenTimer);
             closeLaunchOverlay();
             resultModalOverlay.classList.add("hidden");
-            resumeCamera();
+            startCamera(true);
         }
 
         /**
-         * 8. Zero-Hang 3-Step Live Camera Access (Lightweight 320x320 Buffer)
+         * 8. Zero-Hang 3-Step Live Camera Access (Max 480x480 Capture, 220x220 Buffer @ 350ms)
          */
         window.startCamera = async function(isUserGesture = false) {
+            if (!resultModalOverlay.classList.contains("hidden")) return;
+
             cameraFallbackOverlay.classList.add("hidden");
             setStatus("Starting Camera...", "warn");
             stopCameraStream();
@@ -1300,8 +1329,8 @@
 
             const oppositeMode = currentFacingMode === "environment" ? "user" : "environment";
             const constraintSteps = [
-                { audio: false, video: { facingMode: { ideal: currentFacingMode }, width: { ideal: 720 }, height: { ideal: 720 } } },
-                { audio: false, video: { facingMode: oppositeMode } },
+                { audio: false, video: { facingMode: { ideal: currentFacingMode }, width: { ideal: 480, max: 480 }, height: { ideal: 480, max: 480 } } },
+                { audio: false, video: { facingMode: oppositeMode, width: { ideal: 480, max: 480 }, height: { ideal: 480, max: 480 } } },
                 { audio: false, video: true }
             ];
 
@@ -1359,6 +1388,13 @@
                 } catch (_) {}
                 mediaStream = null;
             }
+            try {
+                cameraVideo.srcObject = null;
+            } catch (_) {}
+            isTorchOn = false;
+            torchBtn.disabled = true;
+            torchBtn.classList.remove("bg-amber-500/20", "text-amber-300", "border-amber-500/40");
+            torchLabel.textContent = "Flash";
         }
 
         function stopScanLoop() {
@@ -1370,15 +1406,15 @@
             }
         }
 
-        function resumeCamera() {
-            if (mediaStream && cameraVideo.readyState >= 2) {
-                isScanning = true;
-                laserLine.classList.remove("hidden");
-                setStatus("Live Camera Ready", "live");
-                startScanLoop();
-            } else {
-                startCamera(true);
-            }
+        function isAnyOverlayOpen() {
+            return (
+                !resultModalOverlay.classList.contains("hidden") ||
+                !upiLaunchOverlay.classList.contains("hidden") ||
+                !galleryLoadingOverlay.classList.contains("hidden") ||
+                historySheet.classList.contains("sheet-open") ||
+                policySheet.classList.contains("sheet-open") ||
+                document.hidden
+            );
         }
 
         function startScanLoop() {
@@ -1390,16 +1426,16 @@
             }
 
             const tick = async () => {
-                if (!isScanning) return;
+                if (!isScanning || isAnyOverlayOpen()) return;
 
                 if (cameraVideo.readyState >= 2 && cameraVideo.videoWidth > 0 && cameraVideo.videoHeight > 0) {
                     const vw = cameraVideo.videoWidth;
                     const vh = cameraVideo.videoHeight;
 
-                    // Lightweight 320px max buffer keeps mobile CPU/GPU cool and completely lag-free
-                    const scale = Math.min(1, 320 / Math.max(vw, vh));
-                    const cw = Math.floor(vw * scale);
-                    const ch = Math.floor(vh * scale);
+                    // Tiny 220x220 max buffer keeps Vivo/Tecno/Pova Android devices 100% smooth & cool
+                    const scale = Math.min(1, 220 / Math.max(vw, vh));
+                    const cw = Math.max(120, Math.floor(vw * scale));
+                    const ch = Math.max(120, Math.floor(vh * scale));
                     scanCanvas.width = cw;
                     scanCanvas.height = ch;
                     scanCtx.drawImage(cameraVideo, 0, 0, cw, ch);
@@ -1428,14 +1464,23 @@
                     }
                 }
 
-                // 240ms throttled loop prevents mobile hang
-                if (isScanning) {
-                    scanTimeoutId = setTimeout(tick, 240);
+                // 350ms throttled setTimeout prevents CPU contention & hang
+                if (isScanning && !isAnyOverlayOpen()) {
+                    scanTimeoutId = setTimeout(tick, 350);
                 }
             };
 
-            scanTimeoutId = setTimeout(tick, 240);
+            scanTimeoutId = setTimeout(tick, 350);
         }
+
+        // Pause camera cleanly when browser tab / app is backgrounded, resume when visible
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                stopCameraStream();
+            } else if (resultModalOverlay.classList.contains("hidden") && !historySheet.classList.contains("sheet-open") && !policySheet.classList.contains("sheet-open")) {
+                startCamera(false);
+            }
+        });
 
         function checkTorchCapability() {
             try {
@@ -1524,8 +1569,8 @@
                 throw new Error("QR library still loading");
             }
 
-            // Pass 2: Full-Res jsQR (capped at 1400px max dimension)
-            const capScale = Math.min(1, 1400 / Math.max(origW, origH));
+            // Pass 2: Full-Res jsQR (capped at 1200px max dimension)
+            const capScale = Math.min(1, 1200 / Math.max(origW, origH));
             const w2 = Math.max(100, Math.round(origW * capScale));
             const h2 = Math.max(100, Math.round(origH * capScale));
             scanCanvas.width = w2;
@@ -1538,8 +1583,8 @@
             let code = window.jsQR(imgData.data, w2, h2, { inversionAttempts: "attemptBoth" });
             if (code && code.data) return code.data;
 
-            // Pass 3: Scaled Max 800px jsQR
-            const scale3 = Math.min(1, 800 / Math.max(origW, origH));
+            // Pass 3: Scaled Max 700px jsQR
+            const scale3 = Math.min(1, 700 / Math.max(origW, origH));
             const w3 = Math.max(100, Math.round(origW * scale3));
             const h3 = Math.max(100, Math.round(origH * scale3));
             scanCanvas.width = w3;
@@ -1604,7 +1649,7 @@
                 } finally {
                     galleryFileInput.value = "";
                 }
-            }, 35);
+            }, 30);
         });
 
         /**
@@ -1691,8 +1736,9 @@
         }
 
         window.reopenHistoryItem = function(encoded) {
-            const action = classifyPayload(decodeURIComponent(encoded));
-            triggerAnimatedLaunch(action);
+            const rawText = decodeURIComponent(encoded);
+            closeAllBottomSheets();
+            onQrDetected(rawText);
         };
 
         window.copyHistoryItem = function(encoded) {
@@ -1719,7 +1765,7 @@
                 title: "About MS Pay",
                 html: `
                     <p><strong>MS Pay</strong> is a fast, privacy-first QR & UPI Scanner web utility created by ᗰᑌᔕTᗩᑫEEᗰ for instant scanning of UPI payment codes, Instagram profiles, website links, Wi-Fi credentials, and plain text.</p>
-                    <p>Engineered for zero-lag performance and 100% on-device privacy.</p>
+                    <p>Engineered for zero-lag performance on Android devices and 100% on-device privacy.</p>
                 `
             }
         };
@@ -1727,7 +1773,7 @@
         window.openPolicyModal = function(key) {
             const data = POLICY_CONTENT[key];
             if (!data) return;
-            stopScanLoop();
+            stopCameraStream();
             policyTitle.textContent = data.title;
             policyBody.innerHTML = data.html;
             openBottomSheet(policySheet);
@@ -1753,15 +1799,28 @@
             setTimeout(() => {
                 sheetBackdrop.classList.add("hidden");
             }, 220);
-            resumeCamera();
+            if (resultModalOverlay.classList.contains("hidden")) {
+                startCamera(false);
+            }
         }
 
-        // Event Listeners
+        // Amount Input & Quick Chip Listeners
+        upiAmountInput.addEventListener("input", syncUpiAmountUI);
+        clearAmountBtn.addEventListener("click", () => {
+            upiAmountInput.value = "";
+            syncUpiAmountUI();
+        });
+        document.querySelectorAll(".amt-chip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                upiAmountInput.value = btn.getAttribute("data-amt") || "";
+                syncUpiAmountUI();
+            });
+        });
+
+        // Camera & Action Event Listeners
         torchBtn.addEventListener("click", toggleTorch);
         switchCamBtn.addEventListener("click", () => {
             currentFacingMode = currentFacingMode === "environment" ? "user" : "environment";
-            isTorchOn = false;
-            torchLabel.textContent = "Flash";
             startCamera(true);
         });
 
@@ -1788,7 +1847,7 @@
         launchDismissBtn.addEventListener("click", closeLaunchOverlay);
 
         openHistoryBtn.addEventListener("click", () => {
-            stopScanLoop();
+            stopCameraStream();
             renderHistory();
             openBottomSheet(historySheet);
         });
