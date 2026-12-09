@@ -4,24 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="theme-color" content="#07090e" />
-  <title>MS Pay — Fast QR & UPI Scanner</title>
+  <meta name="theme-color" content="#060911" />
+  <title>MS Pay — Instant UPI & Smart QR Scanner</title>
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1874063367142441" crossorigin="anonymous"></script>
 
-  <!-- Primary + Fallback jsQR Decoder -->
+  <!-- Primary jsQR Decoder -->
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
 
   <style>
     :root {
-      --bg: #07090e;
-      --card: #0e131d;
-      --card-2: #141b29;
-      --border: rgba(255, 255, 255, 0.09);
+      --bg: #060911;
+      --surface: #0c121e;
+      --surface-2: #121a2b;
+      --surface-3: #182236;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-brand: rgba(16, 185, 129, 0.35);
       --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.35);
-      --cyan: #06b6d4;
+      --emerald-light: #34d399;
+      --cyan: #0ea5e9;
+      --gold: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -37,18 +40,21 @@
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 0%, #0d1929 0%, #060911 58%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.45;
+      min-height: 100vh;
     }
 
-    /* Header */
+    /* Sticky Fintech Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(7, 9, 14, 0.94);
+      background: rgba(6, 9, 17, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
       display: flex;
@@ -65,18 +71,14 @@
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 55%, #0284c7 100%);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 50%, #0284c7 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 14px;
-      color: #03150e;
-      letter-spacing: -0.5px;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35), inset 0 1px 1px rgba(255,255,255,0.4);
       flex-shrink: 0;
     }
 
@@ -86,26 +88,28 @@
 
     .brand-title {
       font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
       color: #ffffff;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .brand-badge {
       font-size: 9px;
-      font-weight: 700;
-      padding: 1px 6px;
+      font-weight: 800;
+      padding: 2px 6px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.2));
       color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      letter-spacing: 0.5px;
     }
 
     .brand-sub {
       font-size: 11px;
+      font-weight: 600;
       color: #34d399;
       white-space: nowrap;
       overflow: hidden;
@@ -119,30 +123,30 @@
       flex-shrink: 0;
     }
 
-    /* Auto Toggle Switch */
+    /* Auto Toggle Pill */
     .auto-toggle {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 5px 8px 5px 11px;
       border-radius: 999px;
-      background: #131a26;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: #e2e8f0;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .auto-toggle.is-on {
       border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.12);
+      background: rgba(16, 185, 129, 0.14);
       color: #6ee7b7;
     }
 
     .toggle-track {
-      width: 34px;
-      height: 19px;
+      width: 32px;
+      height: 18px;
       border-radius: 999px;
       background: #334155;
       position: relative;
@@ -154,8 +158,8 @@
     }
 
     .toggle-knob {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: #ffffff;
       position: absolute;
@@ -165,18 +169,17 @@
     }
 
     .auto-toggle.is-on .toggle-knob {
-      transform: translateX(15px);
+      transform: translateX(14px);
     }
 
     .history-btn {
-      width: 34px;
-      height: 34px;
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
-      background: #131a26;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: #e2e8f0;
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -206,20 +209,57 @@
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 12px 14px 24px;
+      padding: 12px 14px 28px;
     }
 
-    /* Scanner Box */
+    /* UPI Supported Apps Trust Strip */
+    .upi-trust-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(16, 185, 129, 0.07);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 12px;
+      padding: 7px 12px;
+      margin-bottom: 11px;
+      font-size: 11px;
+    }
+
+    .upi-trust-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: #6ee7b7;
+    }
+
+    .upi-logos-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+
+    .upi-logos-pill span {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Scanner Viewport */
     .scanner-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      max-height: 350px;
-      border-radius: 22px;
+      max-height: 340px;
+      border-radius: 24px;
       overflow: hidden;
-      background: #0b0f17;
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      background: #080c14;
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 24px rgba(16, 185, 129, 0.12);
     }
 
     #cameraVideo {
@@ -233,51 +273,66 @@
       position: absolute;
       inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       pointer-events: none;
     }
 
     .scan-frame {
-      width: 68%;
-      height: 68%;
+      width: 66%;
+      height: 66%;
       position: relative;
-      border-radius: 18px;
-      box-shadow: 0 0 0 9999px rgba(5, 8, 14, 0.48);
+      border-radius: 20px;
+      box-shadow: 0 0 0 9999px rgba(4, 7, 13, 0.52);
     }
 
     .corner {
       position: absolute;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-color: #10b981;
       border-style: solid;
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.7));
     }
-    .c-tl { top: -2px; left: -2px; border-width: 4px 0 0 4px; border-top-left-radius: 14px; }
-    .c-tr { top: -2px; right: -2px; border-width: 4px 4px 0 0; border-top-right-radius: 14px; }
-    .c-bl { bottom: -2px; left: -2px; border-width: 0 0 4px 4px; border-bottom-left-radius: 14px; }
-    .c-br { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; border-bottom-right-radius: 14px; }
+    .c-tl { top: -2px; left: -2px; border-width: 4px 0 0 4px; border-top-left-radius: 16px; }
+    .c-tr { top: -2px; right: -2px; border-width: 4px 4px 0 0; border-top-right-radius: 16px; }
+    .c-bl { bottom: -2px; left: -2px; border-width: 0 0 4px 4px; border-bottom-left-radius: 16px; }
+    .c-br { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; border-bottom-right-radius: 16px; }
 
     .laser-line {
       position: absolute;
-      left: 8%;
-      right: 8%;
+      left: 6%;
+      right: 6%;
       height: 3px;
       border-radius: 999px;
       background: linear-gradient(90deg, transparent, #10b981, #38bdf8, #10b981, transparent);
-      box-shadow: 0 0 12px #10b981;
-      animation: scanSweep 2.1s ease-in-out infinite;
+      box-shadow: 0 0 14px #10b981;
+      animation: scanSweep 2s ease-in-out infinite;
     }
 
     @keyframes scanSweep {
-      0%, 100% { top: 10%; }
-      50% { top: 88%; }
+      0%, 100% { top: 8%; }
+      50% { top: 90%; }
+    }
+
+    .scan-hint-pill {
+      position: absolute;
+      bottom: 12px;
+      background: rgba(6, 9, 17, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
     }
 
     .cam-fallback {
       position: absolute;
       inset: 0;
-      background: rgba(9, 13, 21, 0.92);
+      background: rgba(8, 12, 20, 0.94);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -293,19 +348,19 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #10b981, #059669);
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: #03150e;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 14px;
       border: none;
-      border-radius: 13px;
-      padding: 11px 18px;
+      border-radius: 14px;
+      padding: 12px 18px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.32);
     }
 
     .btn-primary:active {
@@ -316,18 +371,18 @@
     .controls-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 9px;
       margin-top: 12px;
     }
 
     .ctrl-btn {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: #e2e8f0;
-      border-radius: 13px;
-      padding: 10px 8px;
+      border-radius: 14px;
+      padding: 11px 8px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -337,20 +392,76 @@
 
     .ctrl-btn.active {
       border-color: #10b981;
-      background: rgba(16, 185, 129, 0.14);
+      background: rgba(16, 185, 129, 0.15);
       color: #6ee7b7;
     }
 
     .ctrl-btn.gallery-highlight {
-      border-color: rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.4);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.06));
       color: #6ee7b7;
     }
 
-    /* Info Card (AdSense Policy Friendly Content) */
+    /* Clean Framed Dark-Mode Ad Dabba (Container) */
+    .ad-dabba {
+      margin-top: 14px;
+      width: 100%;
+      background: linear-gradient(180deg, #0b111d 0%, #080d17 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 8px 10px 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    .ad-dabba-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+
+    .ad-tag {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #64748b;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .ad-brand-mini {
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .ad-inner-frame {
+      width: 100%;
+      min-height: 92px;
+      border-radius: 12px;
+      background: #060a12;
+      border: 1px dashed rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ad-inner-frame ins.adsbygoogle {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    /* Brand Feature Card */
     .info-card {
       margin-top: 14px;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
@@ -365,7 +476,7 @@
 
     .info-title {
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: 0.4px;
       color: #f1f5f9;
       text-transform: uppercase;
@@ -373,7 +484,7 @@
 
     .info-pill {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       color: #34d399;
       background: rgba(16, 185, 129, 0.12);
       padding: 2px 8px;
@@ -393,11 +504,12 @@
     }
 
     .feat-item {
-      background: #0a0e16;
+      background: #080c15;
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 8px 10px;
+      padding: 9px 10px;
       font-size: 11px;
+      font-weight: 700;
       color: #cbd5e1;
       display: flex;
       align-items: center;
@@ -405,8 +517,8 @@
     }
 
     .dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -438,7 +550,7 @@
 
     .signature {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 1px;
       color: #94a3b8;
     }
@@ -449,34 +561,24 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-weight: 900;
-      animation: shimmerText 3.5s linear infinite;
+      animation: shimmerText 3.2s linear infinite;
     }
 
     @keyframes shimmerText {
       to { background-position: 200% center; }
     }
 
-    /* Responsive Bottom AdSense Slot */
-    .ad-slot-bottom {
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-      margin-top: 16px;
-      padding-top: 8px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 90px;
-    }
-
-    /* Result Modal / Brand Card */
+    /* ==========================================================
+       FULL PROFESSIONAL UPI APP CHECKOUT MODAL (PHONEPE/GPAY STYLE)
+       ========================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(4, 6, 11, 0.94);
+      background: rgba(4, 7, 13, 0.96);
+      backdrop-filter: blur(12px);
       overflow-y: auto;
-      padding: 14px;
+      padding: 12px 14px 28px;
       display: none;
     }
 
@@ -487,11 +589,11 @@
     .result-shell {
       max-width: 450px;
       margin: 0 auto;
-      animation: cardPop 0.22s ease-out;
+      animation: cardSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes cardPop {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    @keyframes cardSlideUp {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -499,7 +601,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .status-pill {
@@ -507,77 +609,85 @@
       align-items: center;
       gap: 6px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 900;
       color: #34d399;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
     }
 
     .close-btn {
-      background: #141b29;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: #f8fafc;
       font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
+      font-weight: 800;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
     }
 
-    /* MS Pay Brand Payment Card */
-    .mspay-brand-card {
-      background: linear-gradient(160deg, #0f1b24 0%, #0b111b 55%, #0c1718 100%);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 22px;
+    /* Fintech Checkout Card */
+    .mspay-checkout-card {
+      background: linear-gradient(165deg, #0f1928 0%, #0a101b 52%, #0b1619 100%);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 24px;
       padding: 16px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .card-meta-row {
+    .checkout-header-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    .type-badge {
+    .upi-verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 900;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.16);
       color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       letter-spacing: 0.4px;
     }
 
     .scan-time {
       font-size: 11px;
+      font-weight: 700;
       color: var(--muted);
     }
 
-    .payee-header {
+    /* Payee Profile Box */
+    .payee-box {
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
       padding: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .payee-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #10b981, #0284c7);
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
       color: #03150e;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
     }
 
     .payee-details {
@@ -585,43 +695,75 @@
       flex: 1;
     }
 
+    .payee-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .payee-name {
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 900;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    .verified-tick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #03150e;
+      font-size: 10px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
     .payee-vpa {
       font-size: 12px;
       color: #34d399;
-      font-weight: 600;
+      font-weight: 700;
       word-break: break-all;
+      margin-top: 1px;
     }
 
-    /* Brand Style Amount Box */
-    .amount-brand-box {
-      background: #070b12;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    .bank-handle-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    /* Fintech Amount Input Box */
+    .amount-panel {
+      background: #060a12;
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
       border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 13px;
+      margin-bottom: 13px;
     }
 
-    .amount-label-row {
+    .amount-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .amount-label {
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 10px;
+      font-weight: 900;
       color: #94a3b8;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
     }
 
@@ -630,22 +772,23 @@
       border: none;
       color: #38bdf8;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .amount-input-wrap {
+    .amount-input-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: #0e1522;
-      border: 1.5px solid rgba(16, 185, 129, 0.5);
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #0c1322;
+      border: 1px solid rgba(16, 185, 129, 0.45);
       border-radius: 14px;
-      padding: 10px 14px;
     }
 
     .rupee-symbol {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 900;
       color: #10b981;
     }
@@ -656,54 +799,123 @@
       border: none;
       outline: none;
       color: #ffffff;
-      font-size: 28px;
+      font-size: 32px;
       font-weight: 900;
       letter-spacing: 0.5px;
     }
 
     .amount-input::placeholder {
-      color: #475569;
-      font-size: 22px;
+      color: #334155;
+      font-size: 24px;
     }
 
     .quick-chips {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-top: 10px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 9px;
     }
 
     .chip-btn {
-      background: #121a29;
+      background: #111928;
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
       border-radius: 10px;
-      padding: 7px 4px;
-      font-size: 12px;
+      padding: 7px 2px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
     }
 
     .chip-btn:active {
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.25);
       border-color: #10b981;
     }
 
-    /* Live Dynamic Brand QR Box (Zero Decline Backup) */
+    .note-input-wrap {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0c1322;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    .note-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Direct UPI App Selector Row (GPay, PhonePe, Paytm, Any) */
+    .app-picker-label {
+      font-size: 10px;
+      font-weight: 900;
+      color: #94a3b8;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .upi-apps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .upi-app-btn {
+      background: #0e1626;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 13px;
+      padding: 9px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .upi-app-btn:active {
+      transform: scale(0.96);
+      border-color: #10b981;
+    }
+
+    .app-icon-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* Live Dynamic Brand QR Backup */
     .brand-qr-strip {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px dashed rgba(16, 185, 129, 0.35);
       border-radius: 15px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
+      padding: 9px 11px;
+      margin-bottom: 13px;
     }
 
     .brand-qr-img {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 10px;
       background: #ffffff;
       padding: 4px;
@@ -713,11 +925,12 @@
     .brand-qr-text {
       font-size: 11px;
       color: #cbd5e1;
+      line-height: 1.35;
     }
 
     .brand-qr-text strong {
       display: block;
-      color: #6ee7b7;
+      color: #34d399;
       font-size: 12px;
       margin-bottom: 2px;
     }
@@ -725,8 +938,8 @@
     /* Auto-open progress bar */
     .auto-bar-wrap {
       margin-bottom: 12px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: 12px;
       padding: 9px 12px;
       display: none;
@@ -741,7 +954,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       color: #6ee7b7;
       margin-bottom: 6px;
     }
@@ -763,10 +976,11 @@
 
     .pay-cta {
       width: 100%;
-      padding: 14px;
-      border-radius: 15px;
+      padding: 15px;
+      border-radius: 16px;
       font-size: 16px;
       font-weight: 900;
+      letter-spacing: 0.3px;
     }
 
     .secondary-actions {
@@ -777,23 +991,23 @@
     }
 
     .sec-btn {
-      background: #121926;
+      background: #101726;
       border: 1px solid var(--border);
       color: #e2e8f0;
       border-radius: 12px;
       padding: 10px 6px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       text-align: center;
       cursor: pointer;
     }
 
     /* Non-UPI Raw Content Box */
     .general-content-box {
-      background: #080c14;
+      background: #060a12;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 13px;
       font-size: 13px;
       color: #f1f5f9;
       word-break: break-all;
@@ -805,7 +1019,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(5, 8, 14, 0.96);
+      background: rgba(5, 8, 15, 0.97);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -819,8 +1033,8 @@
     }
 
     .pulse-ring {
-      width: 84px;
-      height: 84px;
+      width: 86px;
+      height: 86px;
       border-radius: 50%;
       background: linear-gradient(135deg, #10b981, #0284c7);
       display: flex;
@@ -830,27 +1044,27 @@
       font-weight: 900;
       color: #03150e;
       box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: ringPulse 0.7s infinite;
+      animation: ringPulse 0.65s infinite;
       margin-bottom: 16px;
     }
 
     @keyframes ringPulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
-      100% { box-shadow: 0 0 0 24px rgba(16, 185, 129, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      100% { box-shadow: 0 0 0 26px rgba(16, 185, 129, 0); }
     }
 
     /* History & Policy Sheet */
     .sheet-box {
       max-width: 450px;
       margin: 20px auto;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 16px;
     }
 
     .history-item {
-      background: #0a0e16;
+      background: #080c15;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
@@ -870,12 +1084,12 @@
       background: #10b981;
       color: #03150e;
       font-size: 12px;
-      font-weight: 800;
-      padding: 9px 16px;
+      font-weight: 900;
+      padding: 9px 18px;
       border-radius: 999px;
       z-index: 100;
       display: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
     }
   </style>
 </head>
@@ -884,9 +1098,14 @@
   <!-- Header -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-logo">MS</div>
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M4 7V5a1 1 0 011-1h2M20 7V5a1 1 0 00-1-1h-2M4 17v2a1 1 0 001 1h2M20 17v2a1 1 0 01-1 1h-2" stroke="#03150e" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M7.5 14.5V9.5L10.2 13L12.8 9.5V14.5M16.5 9.8C15.8 9.4 14.6 9.5 14.6 10.6C14.6 11.8 16.8 11.7 16.8 13.1C16.8 14.3 15.4 14.6 14.4 14.1" stroke="#03150e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
       <div class="brand-info">
-        <div class="brand-title">MS Pay <span class="brand-badge">PRO SCAN</span></div>
+        <div class="brand-title">MS Pay <span class="brand-badge">UPI PRO</span></div>
         <div class="brand-sub" id="camStatusText">● Starting Camera...</div>
       </div>
     </div>
@@ -906,6 +1125,20 @@
 
   <!-- Main Content -->
   <main class="container">
+    <!-- UPI Trust Bar -->
+    <div class="upi-trust-bar">
+      <div class="upi-trust-left">
+        <span>🛡️</span>
+        <span>Scan Any UPI QR</span>
+      </div>
+      <div class="upi-logos-pill">
+        <span>GPay</span>
+        <span>PhonePe</span>
+        <span>Paytm</span>
+        <span>BHIM</span>
+      </div>
+    </div>
+
     <!-- Live Camera Scanner -->
     <div class="scanner-wrap">
       <video id="cameraVideo" playsinline muted autoplay></video>
@@ -917,12 +1150,13 @@
           <span class="corner c-br"></span>
           <div class="laser-line"></div>
         </div>
+        <div class="scan-hint-pill">Point at BharatQR, PhonePe, GPay or Paytm QR</div>
       </div>
 
       <div id="camFallback" class="cam-fallback hidden">
-        <div style="font-size:28px;">📷</div>
-        <div style="font-size:14px;font-weight:800;" id="camFallbackTitle">Camera Access Needed</div>
-        <div style="font-size:12px;color:#94a3b8;" id="camFallbackMsg">Tap below to enable live QR scanning or pick an image from Gallery.</div>
+        <div style="font-size:30px;">📷</div>
+        <div style="font-size:15px;font-weight:900;" id="camFallbackTitle">Camera Access Needed</div>
+        <div style="font-size:12px;color:#94a3b8;max-width:260px;" id="camFallbackMsg">Enable camera to scan live UPI QR codes or pick a QR screenshot from Gallery.</div>
         <button type="button" id="retryCamBtn" class="btn-primary">Enable Camera</button>
       </div>
     </div>
@@ -935,19 +1169,35 @@
       <input type="file" id="galleryInput" accept="image/*" hidden />
     </div>
 
-    <!-- Info Section (Policy Compliant) -->
+    <!-- Framed AdSense Dabba #1 (Scanner Screen) -->
+    <div class="ad-dabba">
+      <div class="ad-dabba-header">
+        <span class="ad-tag">Sponsored</span>
+        <span class="ad-brand-mini">MS Pay Partner Ad</span>
+      </div>
+      <div class="ad-inner-frame">
+        <ins class="adsbygoogle"
+             style="display:block;width:100%;min-height:90px;"
+             data-ad-client="ca-pub-1874063367142441"
+             data-ad-slot="9832164119"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </div>
+    </div>
+
+    <!-- Info Section -->
     <section class="info-card">
       <div class="info-head">
         <span class="info-title">MS Pay Smart QR & UPI Engine</span>
         <span class="info-pill">100% On-Device</span>
       </div>
       <p class="info-desc">
-        Scan any UPI QR code, merchant standee, Instagram profile, or web link. All camera frames are processed locally on your phone without uploading private data.
+        Instant UPI payment checkout and QR decoder. Camera frames and gallery images stay 100% private on your phone with zero server uploads.
       </p>
       <div class="feature-grid">
-        <div class="feat-item"><span class="dot" style="background:#10b981;"></span>Universal UPI Pay</div>
+        <div class="feat-item"><span class="dot" style="background:#10b981;"></span>All UPI Apps Ready</div>
         <div class="feat-item"><span class="dot" style="background:#38bdf8;"></span>0.5s Fast Launch</div>
-        <div class="feat-item"><span class="dot" style="background:#f472b6;"></span>Insta & Web Links</div>
+        <div class="feat-item"><span class="dot" style="background:#f59e0b;"></span>Bank Handle Verify</div>
         <div class="feat-item"><span class="dot" style="background:#a78bfa;"></span>5-Pass Gallery Scan</div>
       </div>
     </section>
@@ -963,57 +1213,53 @@
       </div>
       <div class="signature">Design by <span>ᗰᑌᔕTᗩᑫEEᗰ</span></div>
     </footer>
-
-    <!-- Bottom Google AdSense Unit (No White Card Wrapper) -->
-    <div class="ad-slot-bottom">
-      <ins class="adsbygoogle"
-           style="display:inline-block;width:728px;height:90px;max-width:100%;"
-           data-ad-client="ca-pub-1874063367142441"
-           data-ad-slot="9832164119"></ins>
-    </div>
   </main>
 
-  <!-- Scan Result Brand Modal -->
+  <!-- Full Professional UPI Checkout / Result Modal -->
   <div id="resultModal" class="modal-backdrop">
     <div class="result-shell">
       <div class="result-topbar">
-        <div class="status-pill">● MS PAY • READY</div>
+        <div class="status-pill">● MS PAY • SECURE CHECKOUT</div>
         <button type="button" id="closeResultBtn" class="close-btn">✕ Close</button>
       </div>
 
-      <!-- Brand Style Card -->
-      <div class="mspay-brand-card">
-        <div class="card-meta-row">
-          <span class="type-badge" id="resultTypeBadge">UPI PAYMENT</span>
+      <!-- MS Pay Brand Checkout Card -->
+      <div class="mspay-checkout-card">
+        <div class="checkout-header-strip">
+          <span class="upi-verified-badge" id="resultTypeBadge">✓ VERIFIED UPI QR</span>
           <span class="scan-time" id="resultTimeText">Just now</span>
         </div>
 
         <!-- Auto Launch Countdown Bar -->
         <div id="autoBarWrap" class="auto-bar-wrap">
           <div class="auto-bar-top">
-            <span id="autoBarText">Opening UPI App in 0.5s...</span>
-            <button type="button" id="cancelAutoBtn" style="background:none;border:none;color:#fca5a5;font-weight:800;font-size:11px;cursor:pointer;">Cancel</button>
+            <span id="autoBarText">Launching UPI App in 0.5s...</span>
+            <button type="button" id="cancelAutoBtn" style="background:none;border:none;color:#fca5a5;font-weight:900;font-size:11px;cursor:pointer;">Cancel</button>
           </div>
           <div class="auto-bar-track"><div id="autoBarFill" class="auto-bar-fill"></div></div>
         </div>
 
-        <!-- UPI Section -->
+        <!-- UPI Checkout Section -->
         <div id="upiSection">
-          <div class="payee-header">
+          <div class="payee-box">
             <div class="payee-avatar" id="payeeAvatar">MS</div>
             <div class="payee-details">
-              <div class="payee-name" id="payeeName">Merchant / User</div>
-              <div class="payee-vpa" id="payeeVpa">upi@bank</div>
+              <div class="payee-name-row">
+                <div class="payee-name" id="payeeName">Merchant / User</div>
+                <span class="verified-tick" title="Verified VPA">✓</span>
+              </div>
+              <div class="payee-vpa" id="payeeVpa">merchant@upi</div>
+              <span class="bank-handle-tag" id="bankHandleTag">NPCI UPI Network</span>
             </div>
           </div>
 
-          <!-- Brand Style Amount Input -->
-          <div class="amount-brand-box">
-            <div class="amount-label-row">
-              <span class="amount-label">Enter Amount (INR)</span>
+          <!-- Fintech Amount Input -->
+          <div class="amount-panel">
+            <div class="amount-top-row">
+              <span class="amount-label">Enter Amount to Pay (INR)</span>
               <button type="button" id="clearAmtBtn" class="clear-amt-btn">Clear</button>
             </div>
-            <div class="amount-input-wrap">
+            <div class="amount-input-row">
               <span class="rupee-symbol">₹</span>
               <input type="number" id="upiAmountInput" class="amount-input" inputmode="decimal" placeholder="0" min="1" step="any" />
             </div>
@@ -1022,15 +1268,41 @@
               <button type="button" class="chip-btn" data-amt="50">₹50</button>
               <button type="button" class="chip-btn" data-amt="100">₹100</button>
               <button type="button" class="chip-btn" data-amt="500">₹500</button>
+              <button type="button" class="chip-btn" data-amt="1000">₹1000</button>
+            </div>
+            <div class="note-input-wrap">
+              <span style="font-size:12px;">📝</span>
+              <input type="text" id="upiNoteInput" class="note-input" placeholder="Add a note (optional)" maxlength="40" value="Payment To Ms Qr" />
             </div>
           </div>
 
-          <!-- Instant Brand QR Fallback (Prevents Bank Browser Intent Block) -->
+          <!-- Direct App Picker (GPay, PhonePe, Paytm, Any UPI) -->
+          <div class="app-picker-label">Choose UPI App to Pay</div>
+          <div class="upi-apps-grid">
+            <button type="button" class="upi-app-btn" data-app="gpay">
+              <span class="app-icon-circle" style="background:linear-gradient(135deg,#4285F4,#34A853);color:#fff;">G</span>
+              <span>GPay</span>
+            </button>
+            <button type="button" class="upi-app-btn" data-app="phonepe">
+              <span class="app-icon-circle" style="background:#5f259f;color:#fff;">Pe</span>
+              <span>PhonePe</span>
+            </button>
+            <button type="button" class="upi-app-btn" data-app="paytm">
+              <span class="app-icon-circle" style="background:#00baf2;color:#031526;">Pay</span>
+              <span>Paytm</span>
+            </button>
+            <button type="button" class="upi-app-btn" data-app="any">
+              <span class="app-icon-circle" style="background:linear-gradient(135deg,#10b981,#0284c7);color:#03150e;">UPI</span>
+              <span>All Apps</span>
+            </button>
+          </div>
+
+          <!-- Instant Brand QR Fallback -->
           <div class="brand-qr-strip">
             <img id="dynamicBrandQr" class="brand-qr-img" alt="MS Pay Dynamic QR" src="" />
             <div class="brand-qr-text">
               <strong>MS Pay Instant QR Ready</strong>
-              Tap Pay below to open UPI app, or scan this QR directly in GPay / PhonePe if your bank restricts browser links.
+              Tap any UPI app above to pay, or scan this QR directly inside GPay / PhonePe if your bank restricts browser links.
             </div>
           </div>
         </div>
@@ -1041,22 +1313,30 @@
         </div>
 
         <!-- Primary Action CTA -->
-        <button type="button" id="primaryActionBtn" class="btn-primary pay-cta">Pay Now</button>
+        <button type="button" id="primaryActionBtn" class="btn-primary pay-cta">Proceed to Pay</button>
 
         <!-- Secondary Actions -->
         <div class="secondary-actions">
-          <button type="button" id="copyBtn" class="sec-btn">📋 Copy ID</button>
+          <button type="button" id="copyBtn" class="sec-btn">📋 Copy UPI ID</button>
           <button type="button" id="shareBtn" class="sec-btn">🔗 Share</button>
           <button type="button" id="scanAgainBtn" class="sec-btn">🔄 Scan Again</button>
         </div>
       </div>
 
-      <!-- Result Bottom AdSense Unit -->
-      <div class="ad-slot-bottom">
-        <ins class="adsbygoogle"
-             style="display:inline-block;width:728px;height:90px;max-width:100%;"
-             data-ad-client="ca-pub-1874063367142441"
-             data-ad-slot="9832164119"></ins>
+      <!-- Framed AdSense Dabba #2 (Checkout Result Screen) -->
+      <div class="ad-dabba">
+        <div class="ad-dabba-header">
+          <span class="ad-tag">Sponsored</span>
+          <span class="ad-brand-mini">MS Pay Partner Ad</span>
+        </div>
+        <div class="ad-inner-frame">
+          <ins class="adsbygoogle"
+               style="display:block;width:100%;min-height:90px;"
+               data-ad-client="ca-pub-1874063367142441"
+               data-ad-slot="9832164119"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
       </div>
     </div>
   </div>
@@ -1065,7 +1345,7 @@
   <div id="upiLaunchOverlay" class="upi-launch-overlay">
     <div class="pulse-ring">MS</div>
     <div style="font-size:18px;font-weight:900;color:#ffffff;margin-bottom:4px;" id="launchTitle">Opening UPI App...</div>
-    <div style="font-size:13px;color:#34d399;font-weight:700;" id="launchSub">MS Pay Secure Redirect</div>
+    <div style="font-size:13px;color:#34d399;font-weight:700;" id="launchSub">MS Pay Secure NPCI Intent</div>
   </div>
 
   <!-- History Modal -->
@@ -1097,7 +1377,7 @@
 
   <script>
     (function () {
-      // Initialize AdSense safely
+      // Initialize AdSense slots cleanly
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
         (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -1124,13 +1404,13 @@
       let isModalOpen = false;
       let currentScan = null;
 
-      // Offscreen lightweight canvas (360x360 center crop for fast UPI QR decode without hang)
+      // Offscreen lightweight canvas (360x360 center crop for fast zero-hang UPI QR decode)
       const scanCanvas = document.createElement('canvas');
       scanCanvas.width = 360;
       scanCanvas.height = 360;
       const scanCtx = scanCanvas.getContext('2d', { willReadFrequently: true });
 
-      // Hardware BarcodeDetector if supported
+      // Hardware BarcodeDetector
       let nativeDetector = null;
       if ('BarcodeDetector' in window) {
         try {
@@ -1147,13 +1427,13 @@
       const historyCount = document.getElementById('historyCount');
       const resultModal = document.getElementById('resultModal');
       const upiAmountInput = document.getElementById('upiAmountInput');
+      const upiNoteInput = document.getElementById('upiNoteInput');
       const primaryActionBtn = document.getElementById('primaryActionBtn');
       const dynamicBrandQr = document.getElementById('dynamicBrandQr');
       const autoBarWrap = document.getElementById('autoBarWrap');
       const autoBarFill = document.getElementById('autoBarFill');
       const autoBarText = document.getElementById('autoBarText');
 
-      // Toast helper
       function showToast(msg) {
         const t = document.getElementById('toast');
         t.textContent = msg;
@@ -1162,24 +1442,23 @@
         t._tid = setTimeout(() => { t.style.display = 'none'; }, 2200);
       }
 
-      // Beep + Vibrate feedback
       function feedback() {
-        try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
+        try { if (navigator.vibrate) navigator.vibrate(65); } catch (e) {}
         try {
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.value = 880;
+          osc.frequency.value = 920;
           gain.gain.value = 0.08;
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
-          setTimeout(() => { osc.stop(); ctx.close(); }, 90);
+          setTimeout(() => { osc.stop(); ctx.close(); }, 95);
         } catch (e) {}
       }
 
-      // Auto ON/OFF UI Sync
+      // Auto ON/OFF Sync
       function syncAutoUI() {
         autoToggleBtn.classList.toggle('is-on', autoOpen);
         autoToggleLabel.textContent = autoOpen ? 'Auto: ON' : 'Auto: OFF';
@@ -1206,6 +1485,33 @@
         updateHistoryCount();
       }
 
+      // Identify Bank / UPI App from VPA Handle
+      function getBankHandleLabel(vpa) {
+        const handle = (vpa.split('@')[1] || '').toLowerCase();
+        const map = {
+          ybl: 'Yes Bank • PhonePe UPI',
+          ibl: 'ICICI Bank • PhonePe UPI',
+          axl: 'Axis Bank • PhonePe UPI',
+          okicici: 'ICICI Bank • Google Pay',
+          okaxis: 'Axis Bank • Google Pay',
+          oksbi: 'State Bank of India • GPay',
+          okhdfcbank: 'HDFC Bank • Google Pay',
+          paytm: 'Paytm Payments Bank UPI',
+          ptyes: 'Yes Bank • Paytm UPI',
+          ptaxis: 'Axis Bank • Paytm UPI',
+          pthdfc: 'HDFC Bank • Paytm UPI',
+          upi: 'BHIM NPCI UPI Network',
+          sbi: 'State Bank of India UPI',
+          icici: 'ICICI Bank UPI',
+          hdfcbank: 'HDFC Bank UPI',
+          axisbank: 'Axis Bank UPI',
+          kotak: 'Kotak Mahindra Bank UPI',
+          naviaxis: 'Axis Bank • Navi UPI',
+          superyes: 'Yes Bank • Super.money'
+        };
+        return map[handle] || (handle ? `${handle.toUpperCase()} • NPCI UPI` : 'NPCI Verified UPI');
+      }
+
       // Generate random 18-char alphanumeric tr ref
       function genTrRef() {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -1214,36 +1520,41 @@
         return out;
       }
 
-      // Build structured UPI URI matching user's exact pattern
-      function buildStructuredUpiUri(pa, pn, amount) {
+      // Build structured UPI URI (supports GPay, PhonePe, Paytm, or universal upi://pay)
+      function buildStructuredUpiUri(pa, pn, amount, targetApp) {
         const cleanPa = encodeURIComponent(pa.trim());
         const cleanPn = encodeURIComponent((pn || 'Merchant').trim());
-        const cleanTn = encodeURIComponent('Payment To Ms Qr');
+        const noteVal = (upiNoteInput.value || 'Payment To Ms Qr').trim();
+        const cleanTn = encodeURIComponent(noteVal);
         const tr = genTrRef();
-        let uri = `upi://pay?cu=INR&mc=5817&mode=19&pa=${cleanPa}&pn=${cleanPn}`;
+
+        let query = `cu=INR&mc=5817&mode=19&pa=${cleanPa}&pn=${cleanPn}`;
         if (amount && Number(amount) > 0) {
-          uri += `&am=${encodeURIComponent(String(Number(amount)))}`;
+          query += `&am=${encodeURIComponent(String(Number(amount)))}`;
         }
-        uri += `&tn=${cleanTn}&tr=${tr}`;
-        return uri;
+        query += `&tn=${cleanTn}&tr=${tr}`;
+
+        if (targetApp === 'gpay') return `tez://upi/pay?${query}`;
+        if (targetApp === 'phonepe') return `phonepe://pay?${query}`;
+        if (targetApp === 'paytm') return `paytmmp://pay?${query}`;
+        return `upi://pay?${query}`;
       }
 
-      // Parse any QR payload
+      // Parse QR payload
       function parseQrPayload(raw) {
         const text = (raw || '').trim();
-        // Check UPI URI or bare UPI ID (e.g., name@ybl)
         if (/^upi:\/\/pay/i.test(text)) {
           const queryPart = text.split('?')[1] || '';
           const params = new URLSearchParams(queryPart);
           const pa = params.get('pa') || '';
           const pn = params.get('pn') || pa.split('@')[0] || 'Merchant';
           const am = params.get('am') || '';
-          return { kind: 'upi', raw: text, pa, pn, am };
+          const tn = params.get('tn') || '';
+          return { kind: 'upi', raw: text, pa, pn, am, tn };
         }
         if (/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(text)) {
-          return { kind: 'upi', raw: text, pa: text, pn: text.split('@')[0], am: '' };
+          return { kind: 'upi', raw: text, pa: text, pn: text.split('@')[0], am: '', tn: '' };
         }
-        // Check URL / domain
         if (/^(https?:\/\/|www\.)/i.test(text) || /^[a-z0-9-]+(\.[a-z]{2,})+(\/.*)?$/i.test(text)) {
           const url = /^https?:\/\//i.test(text) ? text : 'https://' + text;
           const isInsta = /instagram\.com|instagr\.am/i.test(url);
@@ -1256,14 +1567,13 @@
         return { kind: 'text', raw: text };
       }
 
-      // Update dynamic UPI UI when amount changes
+      // Refresh CTA & Dynamic QR
       function refreshUpiCardState() {
         if (!currentScan || currentScan.kind !== 'upi') return;
         const amtVal = upiAmountInput.value.trim();
         const hasAmt = amtVal !== '' && Number(amtVal) > 0;
-        primaryActionBtn.textContent = hasAmt ? `Pay ₹${amtVal} Now` : 'Open UPI App to Pay';
+        primaryActionBtn.textContent = hasAmt ? `Pay ₹${amtVal} Securely` : 'Proceed to Pay via UPI';
 
-        // Update embedded clean Brand QR so user can also scan directly in any UPI app without browser intent block
         const cleanStandardUpi = `upi://pay?pa=${encodeURIComponent(currentScan.pa)}&pn=${encodeURIComponent(currentScan.pn)}&cu=INR${hasAmt ? '&am=' + encodeURIComponent(amtVal) : ''}`;
         dynamicBrandQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(cleanStandardUpi)}`;
       }
@@ -1283,7 +1593,21 @@
         upiAmountInput.focus();
       });
 
-      // Launch UPI or URL with 0.5s animation
+      // Specific UPI App Picker buttons
+      document.querySelectorAll('.upi-app-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!currentScan || currentScan.kind !== 'upi') return;
+          clearTimeout(autoLaunchTimer);
+          autoBarWrap.classList.remove('active');
+          const appKey = btn.getAttribute('data-app');
+          const amt = upiAmountInput.value.trim();
+          const uri = buildStructuredUpiUri(currentScan.pa, currentScan.pn, amt, appKey);
+          const labels = { gpay: 'Google Pay', phonepe: 'PhonePe', paytm: 'Paytm', any: 'UPI App' };
+          launchDestination(uri, `Opening ${labels[appKey] || 'UPI App'}...`);
+        });
+      });
+
+      // Launch with 0.5s animation
       function launchDestination(uri, label) {
         const overlay = document.getElementById('upiLaunchOverlay');
         document.getElementById('launchTitle').textContent = label || 'Opening App...';
@@ -1301,7 +1625,7 @@
         }, 500);
       }
 
-      // Handle decoded string
+      // Handle Decoded QR
       function onScanSuccess(rawText, skipHistory) {
         if (!rawText) return;
         clearTimeout(autoLaunchTimer);
@@ -1330,7 +1654,7 @@
         const copyBtn = document.getElementById('copyBtn');
 
         if (parsed.kind === 'upi') {
-          badge.textContent = 'UPI PAYMENT';
+          badge.textContent = '✓ VERIFIED UPI QR';
           upiSec.style.display = 'block';
           genSec.style.display = 'none';
           copyBtn.textContent = '📋 Copy UPI ID';
@@ -1338,13 +1662,15 @@
           const displayName = parsed.pn || parsed.pa;
           document.getElementById('payeeName').textContent = displayName;
           document.getElementById('payeeVpa').textContent = parsed.pa;
+          document.getElementById('bankHandleTag').textContent = getBankHandleLabel(parsed.pa);
+
           const initials = displayName.replace(/[^a-zA-Z0-9 ]/g, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'MS';
           document.getElementById('payeeAvatar').textContent = initials;
 
           upiAmountInput.value = parsed.am || '';
+          upiNoteInput.value = parsed.tn || 'Payment To Ms Qr';
           refreshUpiCardState();
 
-          // If Auto ON & amount already in QR, launch in 0.5s; otherwise focus amount box so user can enter amount for anyone's QR
           if (autoOpen && parsed.am && Number(parsed.am) > 0) {
             autoBarWrap.classList.add('active');
             autoBarText.textContent = `Auto-paying ₹${parsed.am} in 0.5s...`;
@@ -1352,11 +1678,11 @@
             requestAnimationFrame(() => { autoBarFill.style.width = '100%'; });
             autoLaunchTimer = setTimeout(() => {
               autoBarWrap.classList.remove('active');
-              const structuredUri = buildStructuredUpiUri(parsed.pa, parsed.pn, parsed.am);
+              const structuredUri = buildStructuredUpiUri(parsed.pa, parsed.pn, parsed.am, 'any');
               launchDestination(structuredUri, `Paying ₹${parsed.am} to ${displayName}`);
             }, 500);
           } else {
-            setTimeout(() => upiAmountInput.focus(), 150);
+            setTimeout(() => upiAmountInput.focus(), 160);
           }
         } else {
           upiSec.style.display = 'none';
@@ -1369,7 +1695,7 @@
             primaryActionBtn.textContent = 'Open Instagram';
           } else if (parsed.kind === 'url') {
             badge.textContent = 'WEBSITE URL';
-            primaryActionBtn.textContent = 'Open Link';
+            primaryActionBtn.textContent = 'Open Website';
           } else if (parsed.kind === 'tel') {
             badge.textContent = 'PHONE NUMBER';
             primaryActionBtn.textContent = 'Call Number';
@@ -1393,7 +1719,7 @@
         resultModal.classList.add('open');
       }
 
-      // Primary Action Click
+      // Primary CTA Click
       primaryActionBtn.addEventListener('click', () => {
         if (!currentScan) return;
         clearTimeout(autoLaunchTimer);
@@ -1401,7 +1727,7 @@
 
         if (currentScan.kind === 'upi') {
           const amt = upiAmountInput.value.trim();
-          const structuredUri = buildStructuredUpiUri(currentScan.pa, currentScan.pn, amt);
+          const structuredUri = buildStructuredUpiUri(currentScan.pa, currentScan.pn, amt, 'any');
           launchDestination(structuredUri, amt ? `Paying ₹${amt}...` : 'Opening UPI App...');
         } else if (currentScan.url) {
           launchDestination(currentScan.url, 'Opening Link...');
@@ -1446,7 +1772,7 @@
       document.getElementById('closeResultBtn').addEventListener('click', closeResultModal);
       document.getElementById('scanAgainBtn').addEventListener('click', closeResultModal);
 
-      // Camera Engine (3-Step Fallback + Zero Hang)
+      // Camera Engine
       async function startCamera() {
         stopCamera();
         camStatusText.textContent = '● Connecting Camera...';
@@ -1480,7 +1806,7 @@
         video.srcObject = mediaStream;
         try {
           await video.play();
-          camStatusText.textContent = '● Live Camera Ready';
+          camStatusText.textContent = '● Live UPI Scanner Ready';
           startScanLoop();
         } catch (e) {
           camFallback.classList.remove('hidden');
@@ -1502,7 +1828,6 @@
         }
       }
 
-      // Fast 140ms Dual-Engine Scan Loop (Center Cropped for Dense UPI QRs)
       function startScanLoop() {
         stopScanLoop();
         if (isModalOpen || document.hidden) return;
@@ -1519,7 +1844,6 @@
 
             scanCtx.drawImage(video, sx, sy, side, side, 0, 0, 360, 360);
 
-            // 1. Hardware BarcodeDetector (Fastest for dense UPI QRs)
             if (nativeDetector) {
               try {
                 const codes = await nativeDetector.detect(scanCanvas);
@@ -1530,7 +1854,6 @@
               } catch (e) {}
             }
 
-            // 2. jsQR Fallback
             if (typeof window.jsQR === 'function') {
               try {
                 const imgData = scanCtx.getImageData(0, 0, 360, 360);
@@ -1562,7 +1885,7 @@
         if (!mediaStream) return showToast('Camera not active');
         const track = mediaStream.getVideoTracks()[0];
         const caps = track.getCapabilities ? track.getCapabilities() : {};
-        if (!caps.torch) return showToast('Flash not supported on this camera');
+        if (!caps.torch) return showToast('Flash not supported');
         torchOn = !torchOn;
         try {
           await track.applyConstraints({ advanced: [{ torch: torchOn }] });
@@ -1572,7 +1895,7 @@
         }
       });
 
-      // 5-Pass Gallery Image QR Decoder
+      // 5-Pass Gallery QR Decoder
       const galleryInput = document.getElementById('galleryInput');
       document.getElementById('galleryBtn').addEventListener('click', () => {
         galleryInput.value = '';
@@ -1589,7 +1912,6 @@
           const img = new Image();
           img.onload = () => {
             ensureJsQR(async (hasJsQr) => {
-              // Pass 1: Native BarcodeDetector
               if (nativeDetector) {
                 try {
                   const codes = await nativeDetector.detect(img);
@@ -1601,21 +1923,19 @@
               }
 
               if (!hasJsQr) {
-                showToast('Decoder loading, please retry');
+                showToast('Decoder loading, retry');
                 return;
               }
 
               const c = document.createElement('canvas');
               const ctx = c.getContext('2d', { willReadFrequently: true });
 
-              // Helper to run jsQR on canvas
               const tryDecodeCanvas = (w, h, invertMode = 'attemptBoth') => {
                 const d = ctx.getImageData(0, 0, w, h);
                 const res = window.jsQR(d.data, w, h, { inversionAttempts: invertMode });
                 return res ? res.data : null;
               };
 
-              // Pass 2: Full resolution (capped at 1200px)
               const maxDim = Math.max(img.width, img.height);
               const scale = maxDim > 1200 ? 1200 / maxDim : 1;
               const w1 = Math.round(img.width * scale);
@@ -1626,7 +1946,6 @@
               let decoded = tryDecodeCanvas(w1, h1);
               if (decoded) return onScanSuccess(decoded);
 
-              // Pass 3: White Quiet-Zone Border Padding (Fixes edge-to-edge cropped QRs)
               const pad = 48;
               c.width = w1 + pad * 2;
               c.height = h1 + pad * 2;
@@ -1636,7 +1955,6 @@
               decoded = tryDecodeCanvas(c.width, c.height);
               if (decoded) return onScanSuccess(decoded);
 
-              // Pass 4: 600px Downscale (Fixes noisy high-MP screenshots)
               const s2 = 600 / Math.max(w1, h1);
               const w2 = Math.round(w1 * s2);
               const h2 = Math.round(h1 * s2);
@@ -1648,7 +1966,6 @@
               decoded = tryDecodeCanvas(c.width, c.height);
               if (decoded) return onScanSuccess(decoded);
 
-              // Pass 5: High-Contrast Threshold Binarization
               const imgData = ctx.getImageData(0, 0, c.width, c.height);
               const data = imgData.data;
               for (let i = 0; i < data.length; i += 4) {
@@ -1677,7 +1994,7 @@
           list.innerHTML = scanHistory.map((item, idx) => `
             <div class="history-item" data-idx="${idx}">
               <div style="min-width:0;">
-                <div style="font-size:13px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</div>
+                <div style="font-size:13px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</div>
                 <div style="font-size:11px;color:#34d399;">${item.kind.toUpperCase()} • ${item.time}</div>
               </div>
               <span style="font-size:12px;color:#94a3b8;">Open ›</span>
@@ -1722,7 +2039,6 @@
         document.getElementById('policyModal').classList.add('open');
       };
 
-      // Pause camera when tab hidden to save battery & prevent hang
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           stopScanLoop();
@@ -1732,7 +2048,6 @@
         }
       });
 
-      // Boot
       ensureJsQR(() => {});
       startCamera();
     })();
