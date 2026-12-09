@@ -10,7 +10,7 @@
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1874063367142441" crossorigin="anonymous"></script>
 
-  <!-- Primary jsQR Decoder -->
+  <!-- Primary + Fallback jsQR Decoder -->
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
 
   <style>
@@ -20,6 +20,7 @@
       --card-2: #141b29;
       --border: rgba(255, 255, 255, 0.09);
       --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.35);
       --cyan: #06b6d4;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -47,7 +48,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(7, 9, 14, 0.96);
+      background: rgba(7, 9, 14, 0.94);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
       display: flex;
@@ -64,44 +65,19 @@
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 50%, #0284c7 100%);
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 55%, #0284c7 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       color: #03150e;
       letter-spacing: -0.5px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
       flex-shrink: 0;
-      animation: logoFloat 3s ease-in-out infinite;
-    }
-
-    .brand-logo::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -60%;
-      width: 45%;
-      height: 200%;
-      background: rgba(255, 255, 255, 0.45);
-      transform: rotate(25deg);
-      animation: logoShine 3.2s infinite;
-    }
-
-    @keyframes logoFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
-
-    @keyframes logoShine {
-      0% { left: -60%; }
-      45%, 100% { left: 140%; }
     }
 
     .brand-info {
@@ -110,16 +86,22 @@
 
     .brand-title {
       font-size: 16px;
-      font-weight: 900;
+      font-weight: 800;
       letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #ffffff, #6ee7b7, #38bdf8, #ffffff);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmerText 4s linear infinite;
+      color: #ffffff;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+    }
+
+    .brand-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     .brand-sub {
@@ -224,7 +206,7 @@
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 12px 14px 28px;
+      padding: 12px 14px 24px;
     }
 
     /* Scanner Box */
@@ -232,11 +214,11 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      max-height: 340px;
+      max-height: 350px;
       border-radius: 22px;
       overflow: hidden;
       background: #0b0f17;
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      border: 1px solid rgba(16, 185, 129, 0.25);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
     }
 
@@ -295,7 +277,7 @@
     .cam-fallback {
       position: absolute;
       inset: 0;
-      background: rgba(9, 13, 21, 0.94);
+      background: rgba(9, 13, 21, 0.92);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -365,7 +347,7 @@
       color: #6ee7b7;
     }
 
-    /* Info Card */
+    /* Info Card (AdSense Policy Friendly Content) */
     .info-card {
       margin-top: 14px;
       background: var(--card);
@@ -474,29 +456,17 @@
       to { background-position: 200% center; }
     }
 
-    /* Responsive Scaled AdSense Container (Fixes 728px Cut on Mobile) */
-    .ad-responsive-outer {
+    /* Responsive Bottom AdSense Slot */
+    .ad-slot-bottom {
       width: 100%;
+      max-width: 100%;
+      overflow: hidden;
       margin-top: 16px;
+      padding-top: 8px;
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .ad-scale-inner {
-      width: 728px;
-      height: 90px;
-      transform-origin: top center;
-      flex-shrink: 0;
-    }
-
-    /* Hide background page ad cleanly while Result Modal is open */
-    body.modal-active #homeAdOuter {
-      visibility: hidden;
-      height: 0;
-      margin: 0;
+      min-height: 90px;
     }
 
     /* Result Modal / Brand Card */
@@ -504,7 +474,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: #060910;
+      background: rgba(4, 6, 11, 0.94);
       overflow-y: auto;
       padding: 14px;
       display: none;
@@ -517,11 +487,11 @@
     .result-shell {
       max-width: 450px;
       margin: 0 auto;
-      animation: cardPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: cardPop 0.22s ease-out;
     }
 
     @keyframes cardPop {
-      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -556,10 +526,10 @@
     /* MS Pay Brand Payment Card */
     .mspay-brand-card {
       background: linear-gradient(160deg, #0f1b24 0%, #0b111b 55%, #0c1718 100%);
-      border: 1px solid rgba(16, 185, 129, 0.38);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: 22px;
       padding: 16px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
     }
 
     .card-meta-row {
@@ -629,17 +599,6 @@
       color: #34d399;
       font-weight: 600;
       word-break: break-all;
-    }
-
-    .qr-kind-tag {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
     }
 
     /* Brand Style Amount Box */
@@ -730,7 +689,7 @@
       border-color: #10b981;
     }
 
-    /* Live Dynamic Brand QR Box (Universal Pay for Any Personal or Business QR) */
+    /* Live Dynamic Brand QR Box (Zero Decline Backup) */
     .brand-qr-strip {
       display: flex;
       align-items: center;
@@ -743,8 +702,8 @@
     }
 
     .brand-qr-img {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 10px;
       background: #ffffff;
       padding: 4px;
@@ -829,6 +788,7 @@
       cursor: pointer;
     }
 
+    /* Non-UPI Raw Content Box */
     .general-content-box {
       background: #080c14;
       border: 1px solid var(--border);
@@ -840,12 +800,12 @@
       margin-bottom: 14px;
     }
 
-    /* Fullscreen 0.5s MS Pay Brand Launch Animation Overlay */
+    /* Fullscreen 0.5s UPI Launch Animation Overlay */
     .upi-launch-overlay {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: radial-gradient(circle at center, #0c1f1a 0%, #05080e 75%);
+      background: rgba(5, 8, 14, 0.96);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -858,33 +818,9 @@
       display: flex;
     }
 
-    .orbit-box {
-      position: relative;
-      width: 108px;
-      height: 108px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .orbit-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 3px solid transparent;
-      border-top-color: #10b981;
-      border-right-color: #38bdf8;
-      animation: spinOrbit 0.65s linear infinite;
-    }
-
-    @keyframes spinOrbit {
-      to { transform: rotate(360deg); }
-    }
-
     .pulse-ring {
-      width: 82px;
-      height: 82px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       background: linear-gradient(135deg, #10b981, #0284c7);
       display: flex;
@@ -893,7 +829,14 @@
       font-size: 24px;
       font-weight: 900;
       color: #03150e;
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: ringPulse 0.7s infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes ringPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      100% { box-shadow: 0 0 0 24px rgba(16, 185, 129, 0); }
     }
 
     /* History & Policy Sheet */
@@ -943,7 +886,7 @@
     <div class="brand">
       <div class="brand-logo">MS</div>
       <div class="brand-info">
-        <div class="brand-title">MS Pay</div>
+        <div class="brand-title">MS Pay <span class="brand-badge">PRO SCAN</span></div>
         <div class="brand-sub" id="camStatusText">● Starting Camera...</div>
       </div>
     </div>
@@ -978,8 +921,8 @@
 
       <div id="camFallback" class="cam-fallback hidden">
         <div style="font-size:28px;">📷</div>
-        <div style="font-size:14px;font-weight:800;">Camera Access Needed</div>
-        <div style="font-size:12px;color:#94a3b8;">Tap below to enable live QR scanning or pick an image from Gallery.</div>
+        <div style="font-size:14px;font-weight:800;" id="camFallbackTitle">Camera Access Needed</div>
+        <div style="font-size:12px;color:#94a3b8;" id="camFallbackMsg">Tap below to enable live QR scanning or pick an image from Gallery.</div>
         <button type="button" id="retryCamBtn" class="btn-primary">Enable Camera</button>
       </div>
     </div>
@@ -992,14 +935,14 @@
       <input type="file" id="galleryInput" accept="image/*" hidden />
     </div>
 
-    <!-- Info Section -->
+    <!-- Info Section (Policy Compliant) -->
     <section class="info-card">
       <div class="info-head">
         <span class="info-title">MS Pay Smart QR & UPI Engine</span>
         <span class="info-pill">100% On-Device</span>
       </div>
       <p class="info-desc">
-        Scan any Business or Personal UPI QR code, Instagram profile, or web link. All camera frames are processed locally on your phone without uploading private data.
+        Scan any UPI QR code, merchant standee, Instagram profile, or web link. All camera frames are processed locally on your phone without uploading private data.
       </p>
       <div class="feature-grid">
         <div class="feat-item"><span class="dot" style="background:#10b981;"></span>Universal UPI Pay</div>
@@ -1021,14 +964,12 @@
       <div class="signature">Design by <span>ᗰᑌᔕTᗩᑫEEᗰ</span></div>
     </footer>
 
-    <!-- Bottom Google AdSense Unit (Auto-Scaled to Fit Mobile Screen Without Cutting) -->
-    <div class="ad-responsive-outer" id="homeAdOuter">
-      <div class="ad-scale-inner" id="homeAdInner">
-        <ins class="adsbygoogle"
-             style="display:inline-block;width:728px;height:90px"
-             data-ad-client="ca-pub-1874063367142441"
-             data-ad-slot="9832164119"></ins>
-      </div>
+    <!-- Bottom Google AdSense Unit (No White Card Wrapper) -->
+    <div class="ad-slot-bottom">
+      <ins class="adsbygoogle"
+           style="display:inline-block;width:728px;height:90px;max-width:100%;"
+           data-ad-client="ca-pub-1874063367142441"
+           data-ad-slot="9832164119"></ins>
     </div>
   </main>
 
@@ -1036,7 +977,7 @@
   <div id="resultModal" class="modal-backdrop">
     <div class="result-shell">
       <div class="result-topbar">
-        <div class="status-pill">● MS PAY • VERIFIED SCAN</div>
+        <div class="status-pill">● MS PAY • READY</div>
         <button type="button" id="closeResultBtn" class="close-btn">✕ Close</button>
       </div>
 
@@ -1063,7 +1004,6 @@
             <div class="payee-details">
               <div class="payee-name" id="payeeName">Merchant / User</div>
               <div class="payee-vpa" id="payeeVpa">upi@bank</div>
-              <span class="qr-kind-tag" id="upiAccountTypeTag">Universal UPI QR</span>
             </div>
           </div>
 
@@ -1085,12 +1025,12 @@
             </div>
           </div>
 
-          <!-- Live Dynamic Brand QR (Works for Every Personal & Business QR) -->
+          <!-- Instant Brand QR Fallback (Prevents Bank Browser Intent Block) -->
           <div class="brand-qr-strip">
-            <img id="dynamicBrandQr" class="brand-qr-img" alt="MS Pay Instant QR" src="" />
+            <img id="dynamicBrandQr" class="brand-qr-img" alt="MS Pay Dynamic QR" src="" />
             <div class="brand-qr-text">
-              <strong>MS Pay Direct Scan-Code</strong>
-              Tap Pay below to launch UPI app, or scan this QR directly in GPay / PhonePe if your bank restricts browser intents on personal IDs.
+              <strong>MS Pay Instant QR Ready</strong>
+              Tap Pay below to open UPI app, or scan this QR directly in GPay / PhonePe if your bank restricts browser links.
             </div>
           </div>
         </div>
@@ -1111,26 +1051,21 @@
         </div>
       </div>
 
-      <!-- Result Bottom AdSense Unit (Auto-Scaled to Fit Mobile Screen Without Cutting) -->
-      <div class="ad-responsive-outer" id="resultAdOuter">
-        <div class="ad-scale-inner" id="resultAdInner">
-          <ins class="adsbygoogle"
-               style="display:inline-block;width:728px;height:90px"
-               data-ad-client="ca-pub-1874063367142441"
-               data-ad-slot="9832164119"></ins>
-        </div>
+      <!-- Result Bottom AdSense Unit -->
+      <div class="ad-slot-bottom">
+        <ins class="adsbygoogle"
+             style="display:inline-block;width:728px;height:90px;max-width:100%;"
+             data-ad-client="ca-pub-1874063367142441"
+             data-ad-slot="9832164119"></ins>
       </div>
     </div>
   </div>
 
-  <!-- 0.5s MS Pay Brand Launch Animation Overlay -->
+  <!-- 0.5s UPI Launch Animation Overlay -->
   <div id="upiLaunchOverlay" class="upi-launch-overlay">
-    <div class="orbit-box">
-      <div class="orbit-ring"></div>
-      <div class="pulse-ring">MS</div>
-    </div>
-    <div style="font-size:19px;font-weight:900;color:#ffffff;margin-bottom:4px;" id="launchTitle">MS Pay Launching...</div>
-    <div style="font-size:13px;color:#34d399;font-weight:700;" id="launchSub">Connecting Secure UPI App</div>
+    <div class="pulse-ring">MS</div>
+    <div style="font-size:18px;font-weight:900;color:#ffffff;margin-bottom:4px;" id="launchTitle">Opening UPI App...</div>
+    <div style="font-size:13px;color:#34d399;font-weight:700;" id="launchSub">MS Pay Secure Redirect</div>
   </div>
 
   <!-- History Modal -->
@@ -1152,7 +1087,7 @@
     <div class="sheet-box">
       <div class="result-topbar">
         <div class="status-pill" id="policyTitle">PRIVACY POLICY</div>
-        <button type="button" onclick="closeSubModal('policyModal')" class="close-btn">✕ Close</button>
+        <button type="button" onclick="document.getElementById('policyModal').classList.remove('open')" class="close-btn">✕ Close</button>
       </div>
       <p id="policyBody" style="font-size:13px;color:#cbd5e1;line-height:1.6;"></p>
     </div>
@@ -1162,24 +1097,6 @@
 
   <script>
     (function () {
-      // Scale 728x90 AdSense units proportionally to container width so mobile screens never clip left/right edges
-      function fitAdUnits() {
-        const pairs = [
-          { outer: document.getElementById('homeAdOuter'), inner: document.getElementById('homeAdInner') },
-          { outer: document.getElementById('resultAdOuter'), inner: document.getElementById('resultAdInner') }
-        ];
-        pairs.forEach(({ outer, inner }) => {
-          if (!outer || !inner) return;
-          const avail = outer.clientWidth || (window.innerWidth - 28);
-          const scale = avail < 728 ? Math.max(0.42, avail / 728) : 1;
-          inner.style.transform = `scale(${scale})`;
-          outer.style.height = `${Math.ceil(90 * scale)}px`;
-        });
-      }
-
-      fitAdUnits();
-      window.addEventListener('resize', fitAdUnits);
-
       // Initialize AdSense safely
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -1207,7 +1124,7 @@
       let isModalOpen = false;
       let currentScan = null;
 
-      // Offscreen lightweight canvas (360x360 center crop for fast UPI QR decode)
+      // Offscreen lightweight canvas (360x360 center crop for fast UPI QR decode without hang)
       const scanCanvas = document.createElement('canvas');
       scanCanvas.width = 360;
       scanCanvas.height = 360;
@@ -1236,14 +1153,16 @@
       const autoBarFill = document.getElementById('autoBarFill');
       const autoBarText = document.getElementById('autoBarText');
 
+      // Toast helper
       function showToast(msg) {
         const t = document.getElementById('toast');
         t.textContent = msg;
         t.style.display = 'block';
         clearTimeout(t._tid);
-        t._tid = setTimeout(() => { t.style.display = 'none'; }, 2400);
+        t._tid = setTimeout(() => { t.style.display = 'none'; }, 2200);
       }
 
+      // Beep + Vibrate feedback
       function feedback() {
         try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
         try {
@@ -1287,6 +1206,7 @@
         updateHistoryCount();
       }
 
+      // Generate random 18-char alphanumeric tr ref
       function genTrRef() {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let out = '';
@@ -1294,61 +1214,36 @@
         return out;
       }
 
-      // Build Universal UPI URI that preserves original QR params (or adds clean scan-mode params)
-      function buildUniversalUpiUri(scanObj, amount) {
-        const hasAmt = amount && Number(amount) > 0;
-        const cleanAmt = hasAmt ? String(Number(amount)) : '';
-
-        // If scanned QR already came from a genuine QR code with parameters, preserve its exact parameters and only inject/update 'am'
-        if (scanObj.origParams && scanObj.origParams.get('pa')) {
-          const params = new URLSearchParams(scanObj.origParams.toString());
-          if (!params.get('cu')) params.set('cu', 'INR');
-          if (!params.get('tn')) params.set('tn', 'Payment To Ms Qr');
-
-          // For verified merchant QRs (has mc, orgid, or sign), attach amount directly
-          if (scanObj.isMerchant) {
-            if (hasAmt) params.set('am', cleanAmt);
-            else params.delete('am');
-            return `upi://pay?${params.toString()}`;
-          }
-
-          // For personal P2P QRs, NPCI/GPay/PhonePe blocks browser intents that carry 'am' or fake 'mc'.
-          // Strip 'am' & fake 'mc' from browser URI so UPI app opens cleanly without security decline, while copying amount!
-          params.delete('am');
-          params.delete('mc');
-          params.delete('tr');
-          return `upi://pay?${params.toString()}`;
-        }
-
-        // Fallback if user scanned a bare UPI text string (e.g. name@ybl)
-        const cleanPa = encodeURIComponent(scanObj.pa.trim());
-        const cleanPn = encodeURIComponent((scanObj.pn || 'User').trim());
+      // Build structured UPI URI matching user's exact pattern
+      function buildStructuredUpiUri(pa, pn, amount) {
+        const cleanPa = encodeURIComponent(pa.trim());
+        const cleanPn = encodeURIComponent((pn || 'Merchant').trim());
         const cleanTn = encodeURIComponent('Payment To Ms Qr');
-        if (scanObj.isMerchant) {
-          const tr = genTrRef();
-          return `upi://pay?cu=INR&mc=5817&mode=19&pa=${cleanPa}&pn=${cleanPn}${hasAmt ? '&am=' + encodeURIComponent(cleanAmt) : ''}&tn=${cleanTn}&tr=${tr}`;
+        const tr = genTrRef();
+        let uri = `upi://pay?cu=INR&mc=5817&mode=19&pa=${cleanPa}&pn=${cleanPn}`;
+        if (amount && Number(amount) > 0) {
+          uri += `&am=${encodeURIComponent(String(Number(amount)))}`;
         }
-        return `upi://pay?pa=${cleanPa}&pn=${cleanPn}&cu=INR&tn=${cleanTn}`;
+        uri += `&tn=${cleanTn}&tr=${tr}`;
+        return uri;
       }
 
-      // Parse any QR payload and detect Business vs Personal QR
+      // Parse any QR payload
       function parseQrPayload(raw) {
         const text = (raw || '').trim();
+        // Check UPI URI or bare UPI ID (e.g., name@ybl)
         if (/^upi:\/\/pay/i.test(text)) {
           const queryPart = text.split('?')[1] || '';
           const params = new URLSearchParams(queryPart);
           const pa = params.get('pa') || '';
           const pn = params.get('pn') || pa.split('@')[0] || 'Merchant';
           const am = params.get('am') || '';
-          const mc = params.get('mc') || '';
-          const orgid = params.get('orgid') || '';
-          const sign = params.get('sign') || '';
-          const isMerchant = Boolean(mc || orgid || sign || /\.(payu|razorpay|cashfree|bharatpe|paytm|pinelabs|icici|hdfcbank|yesbank|axisbank)@/i.test(pa));
-          return { kind: 'upi', raw: text, pa, pn, am, isMerchant, origParams: params };
+          return { kind: 'upi', raw: text, pa, pn, am };
         }
         if (/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(text)) {
-          return { kind: 'upi', raw: text, pa: text, pn: text.split('@')[0], am: '', isMerchant: false, origParams: null };
+          return { kind: 'upi', raw: text, pa: text, pn: text.split('@')[0], am: '' };
         }
+        // Check URL / domain
         if (/^(https?:\/\/|www\.)/i.test(text) || /^[a-z0-9-]+(\.[a-z]{2,})+(\/.*)?$/i.test(text)) {
           const url = /^https?:\/\//i.test(text) ? text : 'https://' + text;
           const isInsta = /instagram\.com|instagr\.am/i.test(url);
@@ -1368,9 +1263,9 @@
         const hasAmt = amtVal !== '' && Number(amtVal) > 0;
         primaryActionBtn.textContent = hasAmt ? `Pay ₹${amtVal} Now` : 'Open UPI App to Pay';
 
-        // Update embedded clean Brand QR with entered amount so user can scan directly in any UPI app
-        const qrPayload = `upi://pay?pa=${encodeURIComponent(currentScan.pa)}&pn=${encodeURIComponent(currentScan.pn)}&cu=INR${hasAmt ? '&am=' + encodeURIComponent(amtVal) : ''}`;
-        dynamicBrandQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(qrPayload)}`;
+        // Update embedded clean Brand QR so user can also scan directly in any UPI app without browser intent block
+        const cleanStandardUpi = `upi://pay?pa=${encodeURIComponent(currentScan.pa)}&pn=${encodeURIComponent(currentScan.pn)}&cu=INR${hasAmt ? '&am=' + encodeURIComponent(amtVal) : ''}`;
+        dynamicBrandQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(cleanStandardUpi)}`;
       }
 
       upiAmountInput.addEventListener('input', refreshUpiCardState);
@@ -1388,11 +1283,10 @@
         upiAmountInput.focus();
       });
 
-      // Launch UPI or URL with 0.5s MS Pay animation
-      function launchDestination(uri, label, subLabel) {
+      // Launch UPI or URL with 0.5s animation
+      function launchDestination(uri, label) {
         const overlay = document.getElementById('upiLaunchOverlay');
-        document.getElementById('launchTitle').textContent = label || 'MS Pay Launching...';
-        document.getElementById('launchSub').textContent = subLabel || 'Connecting Secure UPI App';
+        document.getElementById('launchTitle').textContent = label || 'Opening App...';
         overlay.classList.add('show');
 
         setTimeout(() => {
@@ -1407,6 +1301,7 @@
         }, 500);
       }
 
+      // Handle decoded string
       function onScanSuccess(rawText, skipHistory) {
         if (!rawText) return;
         clearTimeout(autoLaunchTimer);
@@ -1415,7 +1310,6 @@
         const parsed = parseQrPayload(rawText);
         currentScan = parsed;
         isModalOpen = true;
-        document.body.classList.add('modal-active');
         stopScanLoop();
 
         if (!skipHistory) {
@@ -1444,16 +1338,13 @@
           const displayName = parsed.pn || parsed.pa;
           document.getElementById('payeeName').textContent = displayName;
           document.getElementById('payeeVpa').textContent = parsed.pa;
-          document.getElementById('upiAccountTypeTag').textContent = parsed.isMerchant
-            ? '✓ Verified Merchant QR (Direct Amount)'
-            : 'Personal UPI QR (Enter Amount & Pay)';
-
           const initials = displayName.replace(/[^a-zA-Z0-9 ]/g, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'MS';
           document.getElementById('payeeAvatar').textContent = initials;
 
           upiAmountInput.value = parsed.am || '';
           refreshUpiCardState();
 
+          // If Auto ON & amount already in QR, launch in 0.5s; otherwise focus amount box so user can enter amount for anyone's QR
           if (autoOpen && parsed.am && Number(parsed.am) > 0) {
             autoBarWrap.classList.add('active');
             autoBarText.textContent = `Auto-paying ₹${parsed.am} in 0.5s...`;
@@ -1461,11 +1352,11 @@
             requestAnimationFrame(() => { autoBarFill.style.width = '100%'; });
             autoLaunchTimer = setTimeout(() => {
               autoBarWrap.classList.remove('active');
-              const uri = buildUniversalUpiUri(parsed, parsed.am);
-              launchDestination(uri, `Paying ₹${parsed.am} to ${displayName}`, 'MS Pay Instant Launch');
+              const structuredUri = buildStructuredUpiUri(parsed.pa, parsed.pn, parsed.am);
+              launchDestination(structuredUri, `Paying ₹${parsed.am} to ${displayName}`);
             }, 500);
           } else {
-            setTimeout(() => upiAmountInput.focus(), 160);
+            setTimeout(() => upiAmountInput.focus(), 150);
           }
         } else {
           upiSec.style.display = 'none';
@@ -1494,15 +1385,15 @@
             requestAnimationFrame(() => { autoBarFill.style.width = '100%'; });
             autoLaunchTimer = setTimeout(() => {
               autoBarWrap.classList.remove('active');
-              launchDestination(parsed.url, 'Opening Link...', 'MS Pay Fast Redirect');
+              launchDestination(parsed.url, 'Opening Link...');
             }, 500);
           }
         }
 
         resultModal.classList.add('open');
-        setTimeout(fitAdUnits, 40);
       }
 
+      // Primary Action Click
       primaryActionBtn.addEventListener('click', () => {
         if (!currentScan) return;
         clearTimeout(autoLaunchTimer);
@@ -1510,15 +1401,10 @@
 
         if (currentScan.kind === 'upi') {
           const amt = upiAmountInput.value.trim();
-          const uri = buildUniversalUpiUri(currentScan, amt);
-          if (!currentScan.isMerchant && amt && Number(amt) > 0) {
-            navigator.clipboard?.writeText(amt);
-            launchDestination(uri, `Opening UPI App (₹${amt} Copied)`, 'Enter ₹' + amt + ' in UPI App to complete');
-          } else {
-            launchDestination(uri, amt ? `Paying ₹${amt}...` : 'Opening UPI App...', 'MS Pay Secure Redirect');
-          }
+          const structuredUri = buildStructuredUpiUri(currentScan.pa, currentScan.pn, amt);
+          launchDestination(structuredUri, amt ? `Paying ₹${amt}...` : 'Opening UPI App...');
         } else if (currentScan.url) {
-          launchDestination(currentScan.url, 'Opening Link...', 'MS Pay Fast Redirect');
+          launchDestination(currentScan.url, 'Opening Link...');
         } else {
           navigator.clipboard?.writeText(currentScan.raw);
           showToast('Copied to clipboard!');
@@ -1553,16 +1439,14 @@
         clearTimeout(autoLaunchTimer);
         autoBarWrap.classList.remove('active');
         resultModal.classList.remove('open');
-        document.body.classList.remove('modal-active');
         isModalOpen = false;
-        setTimeout(fitAdUnits, 40);
         startScanLoop();
       }
 
       document.getElementById('closeResultBtn').addEventListener('click', closeResultModal);
       document.getElementById('scanAgainBtn').addEventListener('click', closeResultModal);
 
-      // Camera Engine
+      // Camera Engine (3-Step Fallback + Zero Hang)
       async function startCamera() {
         stopCamera();
         camStatusText.textContent = '● Connecting Camera...';
@@ -1618,6 +1502,7 @@
         }
       }
 
+      // Fast 140ms Dual-Engine Scan Loop (Center Cropped for Dense UPI QRs)
       function startScanLoop() {
         stopScanLoop();
         if (isModalOpen || document.hidden) return;
@@ -1634,6 +1519,7 @@
 
             scanCtx.drawImage(video, sx, sy, side, side, 0, 0, 360, 360);
 
+            // 1. Hardware BarcodeDetector (Fastest for dense UPI QRs)
             if (nativeDetector) {
               try {
                 const codes = await nativeDetector.detect(scanCanvas);
@@ -1644,6 +1530,7 @@
               } catch (e) {}
             }
 
+            // 2. jsQR Fallback
             if (typeof window.jsQR === 'function') {
               try {
                 const imgData = scanCtx.getImageData(0, 0, 360, 360);
@@ -1702,6 +1589,7 @@
           const img = new Image();
           img.onload = () => {
             ensureJsQR(async (hasJsQr) => {
+              // Pass 1: Native BarcodeDetector
               if (nativeDetector) {
                 try {
                   const codes = await nativeDetector.detect(img);
@@ -1720,12 +1608,14 @@
               const c = document.createElement('canvas');
               const ctx = c.getContext('2d', { willReadFrequently: true });
 
+              // Helper to run jsQR on canvas
               const tryDecodeCanvas = (w, h, invertMode = 'attemptBoth') => {
                 const d = ctx.getImageData(0, 0, w, h);
                 const res = window.jsQR(d.data, w, h, { inversionAttempts: invertMode });
                 return res ? res.data : null;
               };
 
+              // Pass 2: Full resolution (capped at 1200px)
               const maxDim = Math.max(img.width, img.height);
               const scale = maxDim > 1200 ? 1200 / maxDim : 1;
               const w1 = Math.round(img.width * scale);
@@ -1736,6 +1626,7 @@
               let decoded = tryDecodeCanvas(w1, h1);
               if (decoded) return onScanSuccess(decoded);
 
+              // Pass 3: White Quiet-Zone Border Padding (Fixes edge-to-edge cropped QRs)
               const pad = 48;
               c.width = w1 + pad * 2;
               c.height = h1 + pad * 2;
@@ -1745,6 +1636,7 @@
               decoded = tryDecodeCanvas(c.width, c.height);
               if (decoded) return onScanSuccess(decoded);
 
+              // Pass 4: 600px Downscale (Fixes noisy high-MP screenshots)
               const s2 = 600 / Math.max(w1, h1);
               const w2 = Math.round(w1 * s2);
               const h2 = Math.round(h1 * s2);
@@ -1756,6 +1648,7 @@
               decoded = tryDecodeCanvas(c.width, c.height);
               if (decoded) return onScanSuccess(decoded);
 
+              // Pass 5: High-Contrast Threshold Binarization
               const imgData = ctx.getImageData(0, 0, c.width, c.height);
               const data = imgData.data;
               for (let i = 0; i < data.length; i += 4) {
@@ -1793,16 +1686,17 @@
           list.querySelectorAll('.history-item').forEach(el => {
             el.addEventListener('click', () => {
               const item = scanHistory[Number(el.getAttribute('data-idx'))];
-              closeSubModal('historyModal');
+              document.getElementById('historyModal').classList.remove('open');
               if (item) onScanSuccess(item.raw, true);
             });
           });
         }
-        document.body.classList.add('modal-active');
         document.getElementById('historyModal').classList.add('open');
       });
 
-      document.getElementById('closeHistoryBtn').addEventListener('click', () => closeSubModal('historyModal'));
+      document.getElementById('closeHistoryBtn').addEventListener('click', () => {
+        document.getElementById('historyModal').classList.remove('open');
+      });
 
       document.getElementById('clearHistoryBtn').addEventListener('click', () => {
         scanHistory = [];
@@ -1811,14 +1705,7 @@
         document.getElementById('historyList').innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:13px;padding:24px 0;">History cleared</div>';
       });
 
-      window.closeSubModal = function (id) {
-        document.getElementById(id).classList.remove('open');
-        if (!resultModal.classList.contains('open')) {
-          document.body.classList.remove('modal-active');
-          setTimeout(fitAdUnits, 40);
-        }
-      };
-
+      // Policy Modal
       window.openPolicy = function (type) {
         const title = document.getElementById('policyTitle');
         const body = document.getElementById('policyBody');
@@ -1832,10 +1719,10 @@
           title.textContent = 'ABOUT MS PAY';
           body.textContent = 'MS Pay is a lightweight, high-speed QR and UPI scanner web utility designed by Mustaqeem HYD for instant payments, gallery QR decoding, and link redirection.';
         }
-        document.body.classList.add('modal-active');
         document.getElementById('policyModal').classList.add('open');
       };
 
+      // Pause camera when tab hidden to save battery & prevent hang
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           stopScanLoop();
@@ -1845,6 +1732,7 @@
         }
       });
 
+      // Boot
       ensureJsQR(() => {});
       startCamera();
     })();
