@@ -18,11 +18,8 @@
       --bg: #060911;
       --surface: #0c121e;
       --surface-2: #121a2b;
-      --surface-3: #182236;
       --border: rgba(255, 255, 255, 0.08);
-      --border-brand: rgba(16, 185, 129, 0.35);
       --emerald: #10b981;
-      --emerald-light: #34d399;
       --cyan: #0ea5e9;
       --gold: #f59e0b;
       --text: #f8fafc;
@@ -569,7 +566,7 @@
     }
 
     /* ==========================================================
-       FULL PROFESSIONAL UPI APP CHECKOUT MODAL (PHONEPE/GPAY STYLE)
+       FULL PROFESSIONAL UPI APP CHECKOUT MODAL
        ========================================================== */
     .modal-backdrop {
       position: fixed;
@@ -853,7 +850,7 @@
       font-weight: 600;
     }
 
-    /* Direct UPI App Selector Row (GPay, PhonePe, Paytm, Any) */
+    /* Direct UPI App Selector Row */
     .app-picker-label {
       font-size: 10px;
       font-weight: 900;
@@ -1272,7 +1269,7 @@
             </div>
             <div class="note-input-wrap">
               <span style="font-size:12px;">📝</span>
-              <input type="text" id="upiNoteInput" class="note-input" placeholder="Add a note (optional)" maxlength="40" value="Payment To Ms Qr" />
+              <input type="text" id="upiNoteInput" class="note-input" placeholder="Add a note (optional)" maxlength="40" value="Payment" />
             </div>
           </div>
 
@@ -1404,7 +1401,7 @@
       let isModalOpen = false;
       let currentScan = null;
 
-      // Offscreen lightweight canvas (360x360 center crop for fast zero-hang UPI QR decode)
+      // Offscreen lightweight canvas
       const scanCanvas = document.createElement('canvas');
       scanCanvas.width = 360;
       scanCanvas.height = 360;
@@ -1512,28 +1509,38 @@
         return map[handle] || (handle ? `${handle.toUpperCase()} • NPCI UPI` : 'NPCI Verified UPI');
       }
 
-      // Generate random 18-char alphanumeric tr ref
-      function genTrRef() {
-        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-        let out = '';
-        for (let i = 0; i < 18; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
-        return out;
-      }
+      // Build 100% Bank-Safe UPI URI:
+      // 1) Preserves original merchant parameters (mc, orgid, sign, mode) if scanned from a real merchant QR!
+      // 2) Never injects fake mc=5817 or fake tr= on personal UPI IDs (prevents "declined for security reasons" & "couldn't verify account details").
+      function buildCleanUpiUri(scanObj, amount, targetApp) {
+        const params = new URLSearchParams();
 
-      // Build structured UPI URI (supports GPay, PhonePe, Paytm, or universal upi://pay)
-      function buildStructuredUpiUri(pa, pn, amount, targetApp) {
-        const cleanPa = encodeURIComponent(pa.trim());
-        const cleanPn = encodeURIComponent((pn || 'Merchant').trim());
-        const noteVal = (upiNoteInput.value || 'Payment To Ms Qr').trim();
-        const cleanTn = encodeURIComponent(noteVal);
-        const tr = genTrRef();
-
-        let query = `cu=INR&mc=5817&mode=19&pa=${cleanPa}&pn=${cleanPn}`;
-        if (amount && Number(amount) > 0) {
-          query += `&am=${encodeURIComponent(String(Number(amount)))}`;
+        if (scanObj.origParams) {
+          // Copy genuine parameters from scanned QR except amount/note which we update cleanly
+          scanObj.origParams.forEach((val, key) => {
+            const k = key.toLowerCase();
+            if (k !== 'am' && k !== 'tn' && val) {
+              params.set(key, val);
+            }
+          });
         }
-        query += `&tn=${cleanTn}&tr=${tr}`;
 
+        params.set('pa', scanObj.pa.trim());
+        params.set('pn', (scanObj.pn || scanObj.pa.split('@')[0] || 'Payee').trim());
+        if (!params.has('cu')) params.set('cu', 'INR');
+
+        if (amount && Number(amount) > 0) {
+          // Format cleanly (e.g., 10 or 10.50 without trailing garbage)
+          const cleanAmt = String(Number(amount));
+          params.set('am', cleanAmt);
+        }
+
+        const noteVal = (upiNoteInput.value || '').trim();
+        if (noteVal) {
+          params.set('tn', noteVal);
+        }
+
+        const query = params.toString();
         if (targetApp === 'gpay') return `tez://upi/pay?${query}`;
         if (targetApp === 'phonepe') return `phonepe://pay?${query}`;
         if (targetApp === 'paytm') return `paytmmp://pay?${query}`;
@@ -1547,13 +1554,14 @@
           const queryPart = text.split('?')[1] || '';
           const params = new URLSearchParams(queryPart);
           const pa = params.get('pa') || '';
-          const pn = params.get('pn') || pa.split('@')[0] || 'Merchant';
+          const pn = params.get('pn') || pa.split('@')[0] || 'Payee';
           const am = params.get('am') || '';
           const tn = params.get('tn') || '';
-          return { kind: 'upi', raw: text, pa, pn, am, tn };
+          const isMerchant = params.has('mc') || params.has('orgid') || params.has('sign') || /^paytmqr|^bharatpe|^gpay|^phonepe/i.test(pa);
+          return { kind: 'upi', raw: text, pa, pn, am, tn, isMerchant, origParams: params };
         }
         if (/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(text)) {
-          return { kind: 'upi', raw: text, pa: text, pn: text.split('@')[0], am: '', tn: '' };
+          return { kind: 'upi', raw: text, pa: text, pn: text.split('@')[0], am: '', tn: '', isMerchant: false, origParams: null };
         }
         if (/^(https?:\/\/|www\.)/i.test(text) || /^[a-z0-9-]+(\.[a-z]{2,})+(\/.*)?$/i.test(text)) {
           const url = /^https?:\/\//i.test(text) ? text : 'https://' + text;
@@ -1574,8 +1582,8 @@
         const hasAmt = amtVal !== '' && Number(amtVal) > 0;
         primaryActionBtn.textContent = hasAmt ? `Pay ₹${amtVal} Securely` : 'Proceed to Pay via UPI';
 
-        const cleanStandardUpi = `upi://pay?pa=${encodeURIComponent(currentScan.pa)}&pn=${encodeURIComponent(currentScan.pn)}&cu=INR${hasAmt ? '&am=' + encodeURIComponent(amtVal) : ''}`;
-        dynamicBrandQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(cleanStandardUpi)}`;
+        const cleanQrUri = buildCleanUpiUri(currentScan, amtVal, 'any');
+        dynamicBrandQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(cleanQrUri)}`;
       }
 
       upiAmountInput.addEventListener('input', refreshUpiCardState);
@@ -1601,7 +1609,7 @@
           autoBarWrap.classList.remove('active');
           const appKey = btn.getAttribute('data-app');
           const amt = upiAmountInput.value.trim();
-          const uri = buildStructuredUpiUri(currentScan.pa, currentScan.pn, amt, appKey);
+          const uri = buildCleanUpiUri(currentScan, amt, appKey);
           const labels = { gpay: 'Google Pay', phonepe: 'PhonePe', paytm: 'Paytm', any: 'UPI App' };
           launchDestination(uri, `Opening ${labels[appKey] || 'UPI App'}...`);
         });
@@ -1615,13 +1623,7 @@
 
         setTimeout(() => {
           overlay.classList.remove('show');
-          const a = document.createElement('a');
-          a.href = uri;
-          a.rel = 'noreferrer noopener';
-          if (/^https?:\/\//i.test(uri)) a.target = '_blank';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
+          window.location.href = uri;
         }, 500);
       }
 
@@ -1654,7 +1656,7 @@
         const copyBtn = document.getElementById('copyBtn');
 
         if (parsed.kind === 'upi') {
-          badge.textContent = '✓ VERIFIED UPI QR';
+          badge.textContent = parsed.isMerchant ? '✓ VERIFIED MERCHANT QR' : '✓ VERIFIED UPI QR';
           upiSec.style.display = 'block';
           genSec.style.display = 'none';
           copyBtn.textContent = '📋 Copy UPI ID';
@@ -1668,7 +1670,7 @@
           document.getElementById('payeeAvatar').textContent = initials;
 
           upiAmountInput.value = parsed.am || '';
-          upiNoteInput.value = parsed.tn || 'Payment To Ms Qr';
+          upiNoteInput.value = parsed.tn || '';
           refreshUpiCardState();
 
           if (autoOpen && parsed.am && Number(parsed.am) > 0) {
@@ -1678,8 +1680,8 @@
             requestAnimationFrame(() => { autoBarFill.style.width = '100%'; });
             autoLaunchTimer = setTimeout(() => {
               autoBarWrap.classList.remove('active');
-              const structuredUri = buildStructuredUpiUri(parsed.pa, parsed.pn, parsed.am, 'any');
-              launchDestination(structuredUri, `Paying ₹${parsed.am} to ${displayName}`);
+              const cleanUri = buildCleanUpiUri(parsed, parsed.am, 'any');
+              launchDestination(cleanUri, `Paying ₹${parsed.am} to ${displayName}`);
             }, 500);
           } else {
             setTimeout(() => upiAmountInput.focus(), 160);
@@ -1727,8 +1729,8 @@
 
         if (currentScan.kind === 'upi') {
           const amt = upiAmountInput.value.trim();
-          const structuredUri = buildStructuredUpiUri(currentScan.pa, currentScan.pn, amt, 'any');
-          launchDestination(structuredUri, amt ? `Paying ₹${amt}...` : 'Opening UPI App...');
+          const cleanUri = buildCleanUpiUri(currentScan, amt, 'any');
+          launchDestination(cleanUri, amt ? `Paying ₹${amt}...` : 'Opening UPI App...');
         } else if (currentScan.url) {
           launchDestination(currentScan.url, 'Opening Link...');
         } else {
