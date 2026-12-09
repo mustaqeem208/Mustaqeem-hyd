@@ -925,7 +925,7 @@
       font-weight: 600;
     }
 
-    /* Direct UPI App Selector Row (Navi First + Fallback) */
+    /* Direct UPI App Selector Row */
     .app-picker-label {
       font-size: 10px;
       font-weight: 900;
@@ -1272,11 +1272,11 @@
         <span class="info-pill">100% On-Device</span>
       </div>
       <p class="info-desc">
-        Instant UPI payment checkout with Navi UPI priority and automatic fallback to other UPI apps. Camera frames stay 100% private on your phone.
+        Instant UPI payment checkout with direct Android Navi UPI launch (`com.naviapp`) and automatic fallback to other UPI apps.
       </p>
       <div class="feature-grid">
-        <div class="feat-item"><span class="dot" style="background:#10b981;"></span>Navi First + Auto Fallback</div>
-        <div class="feat-item"><span class="dot" style="background:#38bdf8;"></span>0.5s Fast Launch</div>
+        <div class="feat-item"><span class="dot" style="background:#10b981;"></span>Navi Direct Launch</div>
+        <div class="feat-item"><span class="dot" style="background:#38bdf8;"></span>Auto UPI Fallback</div>
         <div class="feat-item"><span class="dot" style="background:#f59e0b;"></span>Locked Until Back</div>
         <div class="feat-item"><span class="dot" style="background:#a78bfa;"></span>5-Pass Gallery Scan</div>
       </div>
@@ -1313,13 +1313,13 @@
         <!-- Active Payment Session Banner (Remains open after returning from UPI app until user taps Back) -->
         <div id="paymentSessionBanner" class="payment-session-banner">
           <div class="session-top">
-            <div class="session-title" id="sessionTitle">✅ Payment App Opened</div>
+            <div class="session-title" id="sessionTitle">🔒 Payment Session Open</div>
           </div>
           <div class="session-sub" id="sessionSub">
-            This payment screen stays open until you tap <strong>Back</strong>. If payment is complete or you want to retry with another app, choose below:
+            This screen stays open until you press <strong>Back</strong>. Choose another UPI app below or tap Done when finished:
           </div>
           <div class="session-actions">
-            <button type="button" id="reopenOtherUpiBtn" class="session-btn-reopen">🔄 Try Other UPI App</button>
+            <button type="button" id="reopenOtherUpiBtn" class="session-btn-reopen">🔄 Open Other UPI App</button>
             <button type="button" id="finishBackBtn" class="session-btn-done">✓ Done & Back</button>
           </div>
         </div>
@@ -1370,7 +1370,7 @@
             </div>
           </div>
 
-          <!-- Direct App Picker (Navi First, then GPay, PhonePe, Paytm, All Apps) -->
+          <!-- Direct App Picker (Navi First via Android Package Intent, then GPay, PhonePe, Paytm, All Apps) -->
           <div class="app-picker-label">
             <span>Choose UPI App</span>
             <span style="color:#34d399;font-size:9px;">Navi Priority</span>
@@ -1403,7 +1403,7 @@
             <img id="dynamicBrandQr" class="brand-qr-img" alt="MS Pay Dynamic QR" src="" />
             <div class="brand-qr-text">
               <strong>MS Pay Instant QR Ready</strong>
-              Opens Navi UPI first (auto-switches to other UPI apps if Navi is not installed).
+              Launches Navi (`com.naviapp`) first; auto-switches to other UPI apps if Navi is not installed.
             </div>
           </div>
         </div>
@@ -1504,7 +1504,6 @@
       let autoLaunchTimer = null;
       let fallbackTimer = null;
       let isModalOpen = false;
-      let paymentSessionActive = false;
       let currentScan = null;
 
       // Offscreen lightweight canvas
@@ -1616,8 +1615,8 @@
         return map[handle] || (handle ? `${handle.toUpperCase()} • NPCI UPI` : 'NPCI Verified UPI');
       }
 
-      // Build Bank-Safe UPI URI (Supports Navi priority + standard fallback)
-      function buildCleanUpiUri(scanObj, amount, targetApp) {
+      // Build Android Package-Targeted Intent URI so Navi (`com.naviapp`) opens reliably on Android Chrome & WebView
+      function buildUpiLaunchUri(scanObj, amount, targetApp) {
         const params = new URLSearchParams();
 
         if (scanObj.origParams) {
@@ -1643,7 +1642,23 @@
         }
 
         const query = params.toString();
-        if (targetApp === 'navi') return `navi://pay?${query}`;
+        const isAndroid = /Android/i.test(navigator.userAgent);
+
+        if (isAndroid) {
+          const packageMap = {
+            navi: 'com.naviapp',
+            gpay: 'com.google.android.apps.nbu.paisa.user',
+            phonepe: 'com.phonepe.app',
+            paytm: 'net.one97.paytm'
+          };
+          const pkg = packageMap[targetApp];
+          if (pkg) {
+            // Android Chrome/WebView intent:// syntax with automatic fallback to standard upi://pay chooser
+            const fallbackUrl = encodeURIComponent(`upi://pay?${query}`);
+            return `intent://pay?${query}#Intent;scheme=upi;package=${pkg};S.browser_fallback_url=${fallbackUrl};end`;
+          }
+        }
+
         if (targetApp === 'gpay') return `tez://upi/pay?${query}`;
         if (targetApp === 'phonepe') return `phonepe://pay?${query}`;
         if (targetApp === 'paytm') return `paytmmp://pay?${query}`;
@@ -1685,7 +1700,7 @@
         const hasAmt = amtVal !== '' && Number(amtVal) > 0;
         primaryActionBtn.textContent = hasAmt ? `Pay ₹${amtVal} via Navi UPI` : 'Pay via Navi UPI';
 
-        const cleanQrUri = buildCleanUpiUri(currentScan, amtVal, 'any');
+        const cleanQrUri = buildUpiLaunchUri(currentScan, amtVal, 'any');
         dynamicBrandQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(cleanQrUri)}`;
       }
 
@@ -1704,7 +1719,7 @@
         upiAmountInput.focus();
       });
 
-      // Launch Navi UPI first; if Navi is not installed (app stays foreground), auto-fallback to standard UPI chooser
+      // Launch Navi UPI (`com.naviapp`) first; if Navi is not installed, auto-fallback to standard UPI chooser
       function launchUpiWithNaviPriority(scanObj, amount, preferredApp) {
         clearTimeout(fallbackTimer);
         const overlay = document.getElementById('upiLaunchOverlay');
@@ -1717,17 +1732,16 @@
           gpay: 'Opening Google Pay...',
           phonepe: 'Opening PhonePe...',
           paytm: 'Opening Paytm...',
-          any: 'Opening UPI App...'
+          any: 'Opening UPI Apps...'
         };
 
         launchTitle.textContent = labels[target] || 'Opening Navi UPI...';
         launchSub.textContent = target === 'navi'
-          ? 'Auto-switching to other UPI app if Navi is not installed'
+          ? 'Launching com.naviapp (auto-fallback if not installed)'
           : 'MS Pay Secure NPCI Intent';
         overlay.classList.add('show');
 
-        // Mark payment session active so checkout screen stays locked open until user presses Back
-        paymentSessionActive = true;
+        // Lock checkout screen open until user presses Back
         paymentSessionBanner.classList.add('show');
         const amtLabel = amount && Number(amount) > 0 ? `₹${amount}` : 'UPI Payment';
         document.getElementById('sessionTitle').textContent = `🔒 ${amtLabel} • Payment Session Open`;
@@ -1736,18 +1750,18 @@
 
         setTimeout(() => {
           overlay.classList.remove('show');
-          const primaryUri = buildCleanUpiUri(scanObj, amount, target);
+          const primaryUri = buildUpiLaunchUri(scanObj, amount, target);
           window.location.href = primaryUri;
 
-          // If Navi was requested, check after 1.3s if browser is still visible (meaning Navi isn't installed) -> open standard upi://pay chooser
+          // Extra fallback timer in case WebView ignores S.browser_fallback_url when Navi is not installed
           if (target === 'navi') {
             fallbackTimer = setTimeout(() => {
               if (!document.hidden && isModalOpen) {
-                showToast('Navi not found — opening UPI apps...');
-                const universalUri = buildCleanUpiUri(scanObj, amount, 'any');
+                showToast('Opening other UPI apps...');
+                const universalUri = buildUpiLaunchUri(scanObj, amount, 'any');
                 window.location.href = universalUri;
               }
-            }, 1300);
+            }, 900);
           }
         }, 500);
       }
@@ -1783,7 +1797,6 @@
         clearTimeout(autoLaunchTimer);
         clearTimeout(fallbackTimer);
         autoBarWrap.classList.remove('active');
-        paymentSessionActive = false;
         paymentSessionBanner.classList.remove('show');
 
         const parsed = parseQrPayload(rawText);
@@ -1791,7 +1804,6 @@
         isModalOpen = true;
         stopScanLoop();
 
-        // Push browser history state so hardware/gesture Back closes checkout cleanly instead of leaving app
         try {
           history.pushState({ mspayCheckout: true }, '', '#checkout');
         } catch (e) {}
@@ -1878,7 +1890,7 @@
         resultModal.classList.add('open');
       }
 
-      // Primary CTA Click -> Always tries Navi UPI first with auto-fallback
+      // Primary CTA Click -> Launches Navi UPI (`com.naviapp`) first with auto-fallback
       primaryActionBtn.addEventListener('click', () => {
         if (!currentScan) return;
         clearTimeout(autoLaunchTimer);
@@ -1935,7 +1947,6 @@
         clearTimeout(autoLaunchTimer);
         clearTimeout(fallbackTimer);
         autoBarWrap.classList.remove('active');
-        paymentSessionActive = false;
         paymentSessionBanner.classList.remove('show');
         resultModal.classList.remove('open');
         isModalOpen = false;
@@ -1948,7 +1959,6 @@
       document.getElementById('closeResultBtn').addEventListener('click', () => closeResultModal(true));
       document.getElementById('scanAgainBtn').addEventListener('click', () => closeResultModal(true));
 
-      // Hardware / Gesture Back button handler
       window.addEventListener('popstate', () => {
         if (isModalOpen) {
           closeResultModal(false);
@@ -2222,7 +2232,6 @@
         document.getElementById('policyModal').classList.add('open');
       };
 
-      // Keep checkout modal locked open when returning from Navi/UPI app; only resume camera if modal is closed
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           stopScanLoop();
