@@ -22,6 +22,7 @@
       --emerald: #10b981;
       --cyan: #0ea5e9;
       --gold: #f59e0b;
+      --danger: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -65,18 +66,29 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      cursor: pointer;
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       background: linear-gradient(135deg, #10b981 0%, #059669 50%, #0284c7 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35), inset 0 1px 1px rgba(255,255,255,0.4);
       flex-shrink: 0;
+      overflow: hidden;
+      border: 2px solid rgba(52, 211, 153, 0.65);
+      position: relative;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-info {
@@ -87,10 +99,27 @@
       font-size: 16px;
       font-weight: 900;
       letter-spacing: 0.2px;
-      color: #ffffff;
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .animated-brand-name {
+      background: linear-gradient(90deg, #ffffff 0%, #34d399 30%, #38bdf8 60%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brandGlowSlide 3s linear infinite;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 145px;
+      display: inline-block;
+    }
+
+    @keyframes brandGlowSlide {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
     }
 
     .brand-badge {
@@ -102,6 +131,7 @@
       color: #34d399;
       border: 1px solid rgba(16, 185, 129, 0.4);
       letter-spacing: 0.5px;
+      flex-shrink: 0;
     }
 
     .brand-sub {
@@ -116,7 +146,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -124,13 +154,13 @@
     .auto-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 8px 5px 11px;
+      gap: 6px;
+      padding: 5px 7px 5px 10px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: #e2e8f0;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -142,8 +172,8 @@
     }
 
     .toggle-track {
-      width: 32px;
-      height: 18px;
+      width: 30px;
+      height: 17px;
       border-radius: 999px;
       background: #334155;
       position: relative;
@@ -155,8 +185,8 @@
     }
 
     .toggle-knob {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: #ffffff;
       position: absolute;
@@ -166,12 +196,12 @@
     }
 
     .auto-toggle.is-on .toggle-knob {
-      transform: translateX(14px);
+      transform: translateX(13px);
     }
 
-    .history-btn {
-      width: 35px;
-      height: 35px;
+    .icon-pill-btn {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -188,13 +218,13 @@
       position: absolute;
       top: -4px;
       right: -4px;
-      min-width: 17px;
-      height: 17px;
+      min-width: 16px;
+      height: 16px;
       padding: 0 4px;
       border-radius: 999px;
       background: #10b981;
       color: #03150e;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -361,6 +391,26 @@
     }
 
     .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-danger:active {
       transform: scale(0.98);
     }
 
@@ -566,7 +616,7 @@
     }
 
     /* ==========================================================
-       FULL PROFESSIONAL UPI APP CHECKOUT MODAL
+       MODALS & ONBOARDING BRAND SETUP
        ========================================================== */
     .modal-backdrop {
       position: fixed;
@@ -620,6 +670,84 @@
       padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
+    }
+
+    /* Brand Setup Onboarding Card */
+    .setup-card {
+      background: linear-gradient(165deg, #0f1c2e 0%, #09101c 55%, #0a1719 100%);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      border-radius: 26px;
+      padding: 20px 18px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8), 0 0 32px rgba(16, 185, 129, 0.16);
+      margin-top: 10px;
+    }
+
+    .setup-circle-preview {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      margin: 12px auto 10px;
+      border: 3px solid #10b981;
+      background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
+      box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.12), 0 12px 26px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .setup-circle-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+      transition: transform 0.08s linear;
+    }
+
+    .setup-slider-box {
+      background: #070b14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .setup-slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .setup-range {
+      width: 100%;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+
+    .setup-input-field {
+      width: 100%;
+      background: #070b14;
+      border: 1.5px solid rgba(16, 185, 129, 0.4);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .setup-preview-banner {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px dashed rgba(16, 185, 129, 0.38);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      margin-bottom: 14px;
     }
 
     /* Fintech Checkout Card */
@@ -1011,12 +1139,12 @@
       margin-bottom: 14px;
     }
 
-    /* Fullscreen 0.5s UPI Launch Animation Overlay */
+    /* Fullscreen 0.5s UPI Launch Animation Overlay with User Logo */
     .upi-launch-overlay {
       position: fixed;
       inset: 0;
-      z-index: 90;
-      background: rgba(5, 8, 15, 0.97);
+      z-index: 95;
+      background: radial-gradient(circle at 50% 42%, #0c2220 0%, #05080f 75%);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -1029,31 +1157,111 @@
       display: flex;
     }
 
+    .launch-logo-stage {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .launch-orbit-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: #10b981;
+      border-right-color: #38bdf8;
+      animation: spinOrbit 0.7s linear infinite;
+    }
+
+    @keyframes spinOrbit {
+      to { transform: rotate(360deg); }
+    }
+
     .pulse-ring {
-      width: 86px;
-      height: 86px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       background: linear-gradient(135deg, #10b981, #0284c7);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 900;
       color: #03150e;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: ringPulse 0.65s infinite;
-      margin-bottom: 16px;
+      overflow: hidden;
+      border: 3px solid #34d399;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75);
+      animation: ringPulse 0.65s infinite, logoZoomBeat 0.5s ease-in-out infinite alternate;
+    }
+
+    .pulse-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     @keyframes ringPulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      100% { box-shadow: 0 0 0 26px rgba(16, 185, 129, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      100% { box-shadow: 0 0 0 28px rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes logoZoomBeat {
+      from { transform: scale(0.95); }
+      to { transform: scale(1.06); }
     }
 
     /* ==========================================================
-       MS PAY BRAND PAYMENT SUCCESS CARD MODAL
+       RETURN VERIFICATION PROMPT (2 BUTTONS: COMPLETE / FAILED)
        ========================================================== */
-    .success-card {
+    .verify-return-card {
+      background: linear-gradient(165deg, #101b2d 0%, #09101c 60%, #070d16 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 26px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(14, 165, 233, 0.18);
+      margin-top: 14px;
+    }
+
+    .verify-logo-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      border: 2.5px solid #34d399;
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 20px;
+      font-weight: 900;
+      color: #03150e;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.3);
+    }
+
+    .verify-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .verify-two-btns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    /* ==========================================================
+       BRAND STYLE RECEIPT MODAL (SUCCESS & FAILURE)
+       ========================================================== */
+    .receipt-card {
       background: linear-gradient(165deg, #0b241d 0%, #09151d 50%, #070d16 100%);
       border: 1.5px solid rgba(16, 185, 129, 0.55);
       border-radius: 26px;
@@ -1064,18 +1272,57 @@
       overflow: hidden;
     }
 
-    .success-glow {
+    .receipt-card.is-failed {
+      background: linear-gradient(165deg, #2a0e14 0%, #160c14 52%, #080b12 100%);
+      border: 1.5px solid rgba(239, 68, 68, 0.58);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85), 0 0 32px rgba(239, 68, 68, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .receipt-glow {
       position: absolute;
       top: -60px;
       left: 50%;
       transform: translateX(-50%);
-      width: 220px;
-      height: 140px;
+      width: 240px;
+      height: 150px;
       background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, transparent 70%);
       pointer-events: none;
     }
 
-    .success-brand-pill {
+    .receipt-card.is-failed .receipt-glow {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.36) 0%, transparent 70%);
+    }
+
+    .receipt-header-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-mini-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid #34d399;
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #03150e;
+    }
+
+    .receipt-mini-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .receipt-brand-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -1087,10 +1334,16 @@
       letter-spacing: 0.8px;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      text-transform: uppercase;
     }
 
-    .success-check-wrap {
+    .receipt-card.is-failed .receipt-brand-pill {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .receipt-icon-wrap {
       width: 78px;
       height: 78px;
       margin: 0 auto 12px;
@@ -1103,27 +1356,36 @@
       animation: popCheck 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
+    .receipt-card.is-failed .receipt-icon-wrap {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      box-shadow: 0 0 0 10px rgba(239, 68, 68, 0.16), 0 12px 26px rgba(239, 68, 68, 0.45);
+    }
+
     @keyframes popCheck {
       0% { transform: scale(0.3); opacity: 0; }
       70% { transform: scale(1.08); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .success-title {
-      font-size: 20px;
+    .receipt-title {
+      font-size: 21px;
       font-weight: 900;
       color: #ffffff;
       letter-spacing: 0.2px;
     }
 
-    .success-subtitle {
+    .receipt-subtitle {
       font-size: 12px;
       color: #6ee7b7;
       font-weight: 700;
       margin-top: 2px;
     }
 
-    .success-amount {
+    .receipt-card.is-failed .receipt-subtitle {
+      color: #fca5a5;
+    }
+
+    .receipt-amount {
       font-size: 38px;
       font-weight: 900;
       color: #ffffff;
@@ -1132,9 +1394,13 @@
       text-shadow: 0 2px 16px rgba(16, 185, 129, 0.35);
     }
 
+    .receipt-card.is-failed .receipt-amount {
+      text-shadow: 0 2px 16px rgba(239, 68, 68, 0.35);
+    }
+
     .receipt-box {
-      background: rgba(6, 10, 18, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(6, 10, 18, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 16px;
       padding: 12px 14px;
       text-align: left;
@@ -1214,7 +1480,7 @@
       font-weight: 900;
       padding: 9px 18px;
       border-radius: 999px;
-      z-index: 100;
+      z-index: 120;
       display: none;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
     }
@@ -1224,15 +1490,18 @@
 
   <!-- Header -->
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-logo" aria-hidden="true">
+    <div class="brand" id="headerBrandTrigger" title="Tap to edit Brand Name & Logo">
+      <div class="brand-logo" id="headerBrandLogo" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
           <path d="M4 7V5a1 1 0 011-1h2M20 7V5a1 1 0 00-1-1h-2M4 17v2a1 1 0 001 1h2M20 17v2a1 1 0 01-1 1h-2" stroke="#03150e" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M7.5 14.5V9.5L10.2 13L12.8 9.5V14.5M16.5 9.8C15.8 9.4 14.6 9.5 14.6 10.6C14.6 11.8 16.8 11.7 16.8 13.1C16.8 14.3 15.4 14.6 14.4 14.1" stroke="#03150e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
       <div class="brand-info">
-        <div class="brand-title">MS Pay <span class="brand-badge">UPI PRO</span></div>
+        <div class="brand-title">
+          <span class="animated-brand-name" id="headerBrandTitle">MS Pay</span>
+          <span class="brand-badge">UPI PRO</span>
+        </div>
         <div class="brand-sub" id="camStatusText">● Starting Camera...</div>
       </div>
     </div>
@@ -1243,7 +1512,11 @@
         <span class="toggle-track"><span class="toggle-knob"></span></span>
       </button>
 
-      <button type="button" id="openHistoryBtn" class="history-btn" aria-label="Scan History">
+      <button type="button" id="editBrandBtn" class="icon-pill-btn" aria-label="Brand Settings" title="Edit Name & Logo">
+        ✏️
+      </button>
+
+      <button type="button" id="openHistoryBtn" class="icon-pill-btn" aria-label="Scan History">
         🕒
         <span class="history-count" id="historyCount">0</span>
       </button>
@@ -1300,7 +1573,7 @@
     <div class="ad-dabba">
       <div class="ad-dabba-header">
         <span class="ad-tag">Sponsored</span>
-        <span class="ad-brand-mini">MS Pay Partner Ad</span>
+        <span class="ad-brand-mini" id="adBrandMini1">MS Pay Partner Ad</span>
       </div>
       <div class="ad-inner-frame">
         <ins class="adsbygoogle"
@@ -1315,7 +1588,7 @@
     <!-- Info Section -->
     <section class="info-card">
       <div class="info-head">
-        <span class="info-title">MS Pay Smart QR & UPI Engine</span>
+        <span class="info-title" id="infoCardTitle">MS Pay Smart QR & UPI Engine</span>
         <span class="info-pill">100% On-Device</span>
       </div>
       <p class="info-desc">
@@ -1336,21 +1609,76 @@
         <span>•</span>
         <button type="button" onclick="openPolicy('terms')">Terms of Use</button>
         <span>•</span>
-        <button type="button" onclick="openPolicy('about')">About MS Pay</button>
+        <button type="button" onclick="openPolicy('about')">About App</button>
       </div>
       <div class="signature">Design by <span>ᗰᑌᔕTᗩᑫEEᗰ</span></div>
     </footer>
   </main>
 
+  <!-- ==========================================================
+       FIRST-OPEN BRAND NAME & CIRCLE LOGO SETUP MODAL
+       ========================================================== -->
+  <div id="brandSetupModal" class="modal-backdrop">
+    <div class="result-shell">
+      <div class="result-topbar">
+        <div class="status-pill">✨ PERSONALIZE YOUR PAY APP</div>
+        <button type="button" id="skipSetupBtn" class="close-btn">Skip</button>
+      </div>
+
+      <div class="setup-card">
+        <div style="text-align:center;">
+          <div style="font-size:19px;font-weight:900;color:#ffffff;">Apna Naam Aur Logo Set Karein</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:3px;">Example: "Manoj" likhne par upar <strong style="color:#34d399;">Manoj Pay</strong> animation mein dikhega</div>
+        </div>
+
+        <!-- Circular Logo Preview -->
+        <div class="setup-circle-preview" id="setupCirclePreview">
+          <img id="setupPreviewImg" alt="Brand Logo Preview" style="display:none;" />
+          <div id="setupDefaultIcon" style="font-size:32px;font-weight:900;color:#03150e;">MS</div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:12px;">
+          <button type="button" id="uploadLogoBtn" class="ctrl-btn gallery-highlight" style="margin:0 auto;padding:9px 16px;">
+            📷 Upload Circle Logo
+          </button>
+          <input type="file" id="brandLogoInput" accept="image/*" hidden />
+        </div>
+
+        <!-- Circle Logo Size / Zoom Adjuster -->
+        <div class="setup-slider-box" id="logoZoomBox" style="display:none;">
+          <div class="setup-slider-top">
+            <span>🔍 Circle Logo Size / Zoom Adjust</span>
+            <span id="logoZoomVal" style="color:#34d399;">100%</span>
+          </div>
+          <input type="range" id="logoZoomRange" class="setup-range" min="100" max="220" value="100" />
+        </div>
+
+        <!-- Name Input -->
+        <label style="display:block;font-size:11px;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">
+          Apna Naam Likhein (e.g. Manoj)
+        </label>
+        <input type="text" id="brandNameInput" class="setup-input-field" placeholder="Enter your name (e.g. Manoj)" maxlength="22" />
+
+        <!-- Live Animated Preview -->
+        <div class="setup-preview-banner">
+          <div style="font-size:10px;font-weight:800;color:#94a3b8;margin-bottom:2px;">LIVE TOP HEADER PREVIEW</div>
+          <div class="animated-brand-name" id="setupLiveNamePreview" style="font-size:20px;font-weight:900;max-width:100%;">MS Pay</div>
+        </div>
+
+        <button type="button" id="saveBrandSetupBtn" class="btn-primary pay-cta">✓ Save & Continue</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Full Professional UPI Checkout / Result Modal -->
   <div id="resultModal" class="modal-backdrop">
     <div class="result-shell">
       <div class="result-topbar">
-        <div class="status-pill">● MS PAY • SECURE CHECKOUT</div>
+        <div class="status-pill" id="checkoutTopBrand">● MS PAY • SECURE CHECKOUT</div>
         <button type="button" id="closeResultBtn" class="close-btn">✕ Close</button>
       </div>
 
-      <!-- MS Pay Brand Checkout Card -->
+      <!-- Brand Checkout Card -->
       <div class="mspay-checkout-card">
         <div class="checkout-header-strip">
           <span class="upi-verified-badge" id="resultTypeBadge">✓ VERIFIED UPI QR</span>
@@ -1426,9 +1754,9 @@
 
           <!-- Instant Brand QR Fallback -->
           <div class="brand-qr-strip">
-            <img id="dynamicBrandQr" class="brand-qr-img" alt="MS Pay Dynamic QR" src="" />
+            <img id="dynamicBrandQr" class="brand-qr-img" alt="Dynamic QR" src="" />
             <div class="brand-qr-text">
-              <strong>MS Pay Instant QR Ready</strong>
+              <strong id="qrReadyBrandTitle">MS Pay Instant QR Ready</strong>
               Tap any UPI app above to pay, or scan this QR directly inside GPay / PhonePe if your bank restricts browser links.
             </div>
           </div>
@@ -1454,7 +1782,7 @@
       <div class="ad-dabba">
         <div class="ad-dabba-header">
           <span class="ad-tag">Sponsored</span>
-          <span class="ad-brand-mini">MS Pay Partner Ad</span>
+          <span class="ad-brand-mini" id="adBrandMini2">MS Pay Partner Ad</span>
         </div>
         <div class="ad-inner-frame">
           <ins class="adsbygoogle"
@@ -1469,58 +1797,98 @@
   </div>
 
   <!-- ==========================================================
-       MS PAY BRAND STYLE PAYMENT SUCCESS CARD MODAL
+       RETURN FROM UPI APP: 2 BUTTONS VERIFICATION MODAL
        ========================================================== -->
-  <div id="paymentSuccessModal" class="modal-backdrop">
+  <div id="paymentVerifyModal" class="modal-backdrop">
     <div class="result-shell">
       <div class="result-topbar">
-        <div class="status-pill">● MS PAY • RECEIPT</div>
-        <button type="button" id="closeSuccessTopBtn" class="close-btn">✕ Close</button>
+        <div class="status-pill" id="verifyTopBrand">● MS PAY • PAYMENT STATUS</div>
+        <button type="button" id="closeVerifyTopBtn" class="close-btn">✕ Cancel</button>
       </div>
 
-      <div class="success-card">
-        <div class="success-glow"></div>
+      <div class="verify-return-card">
+        <div class="verify-logo-badge" id="verifyBrandLogo">MS</div>
 
-        <div class="success-brand-pill">
-          <span>🛡️</span>
-          <span>MS PAY VERIFIED PAYMENT</span>
+        <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:0.7px;text-transform:uppercase;margin-bottom:4px;">
+          CONFIRM TRANSACTION STATUS
+        </div>
+        <div style="font-size:20px;font-weight:900;color:#ffffff;" id="verifyAmountDisplay">₹0</div>
+        <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">
+          Paying to <strong style="color:#34d399;" id="verifyPayeeDisplay">Merchant</strong>
+        </div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:6px;">
+          UPI App mein payment complete hua ya fail? Niche button select karein:
         </div>
 
-        <div class="success-check-wrap" aria-hidden="true">
+        <div class="verify-two-btns">
+          <button type="button" id="markPaymentCompleteBtn" class="btn-primary pay-cta" style="font-size:16px;">
+            ✅ Payment Complete
+          </button>
+          <button type="button" id="markPaymentFailedBtn" class="btn-danger pay-cta" style="font-size:16px;">
+            ❌ Payment Failed
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       BRAND STYLE RECEIPT MODAL (COMPLETE & FAILED)
+       ========================================================== -->
+  <div id="paymentReceiptModal" class="modal-backdrop">
+    <div class="result-shell">
+      <div class="result-topbar">
+        <div class="status-pill" id="receiptTopBrand">● MS PAY • RECEIPT</div>
+        <button type="button" id="closeReceiptTopBtn" class="close-btn">✕ Close</button>
+      </div>
+
+      <div class="receipt-card" id="receiptCardBox">
+        <div class="receipt-glow"></div>
+
+        <div class="receipt-header-brand">
+          <div class="receipt-mini-logo" id="receiptBrandLogo">MS</div>
+          <div class="receipt-brand-pill" id="receiptBrandPill">MS PAY VERIFIED PAYMENT</div>
+        </div>
+
+        <div class="receipt-icon-wrap" id="receiptStatusIcon" aria-hidden="true">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
             <path d="M5 13l4 4L19 7" stroke="#03150e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
 
-        <div class="success-title">Payment Successful!</div>
-        <div class="success-subtitle" id="successAppLabel">Completed via UPI</div>
+        <div class="receipt-title" id="receiptTitle">Payment Successful!</div>
+        <div class="receipt-subtitle" id="receiptSubtitle">Completed via UPI</div>
 
-        <div class="success-amount" id="successAmountText">₹0</div>
+        <div class="receipt-amount" id="receiptAmountText">₹0</div>
 
         <div class="receipt-box">
           <div class="receipt-row">
-            <span class="receipt-lbl">Paid To</span>
-            <span class="receipt-val" id="successPayeeName">Merchant / User</span>
+            <span class="receipt-lbl">Status</span>
+            <span class="receipt-val" id="receiptStatusBadgeText" style="color:#34d399;">SUCCESSFUL</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-lbl" id="receiptPayeeLabel">Paid To</span>
+            <span class="receipt-val" id="receiptPayeeName">Merchant / User</span>
           </div>
           <div class="receipt-row">
             <span class="receipt-lbl">UPI ID</span>
-            <span class="receipt-val" id="successPayeeVpa" style="color:#34d399;">merchant@upi</span>
+            <span class="receipt-val" id="receiptPayeeVpa" style="color:#34d399;">merchant@upi</span>
           </div>
           <div class="receipt-row">
             <span class="receipt-lbl">Bank Network</span>
-            <span class="receipt-val" id="successBankTag">NPCI UPI</span>
+            <span class="receipt-val" id="receiptBankTag">NPCI UPI</span>
           </div>
           <div class="receipt-row">
             <span class="receipt-lbl">Date & Time</span>
-            <span class="receipt-val" id="successDateTime">Just now</span>
+            <span class="receipt-val" id="receiptDateTime">Just now</span>
           </div>
           <div class="receipt-row">
-            <span class="receipt-lbl">MS Ref ID</span>
-            <span class="receipt-val" id="successRefId">MSP000000</span>
+            <span class="receipt-lbl" id="receiptRefLabel">Ref ID</span>
+            <span class="receipt-val" id="receiptRefId">MSP000000</span>
           </div>
         </div>
 
-        <button type="button" id="successDoneBtn" class="btn-primary pay-cta">✓ Done & Scan Next QR</button>
+        <button type="button" id="receiptPrimaryBtn" class="btn-primary pay-cta">✓ Done & Scan Next QR</button>
 
         <div class="success-actions">
           <button type="button" id="shareReceiptBtn" class="sec-btn">📤 Share Receipt</button>
@@ -1528,11 +1896,11 @@
         </div>
       </div>
 
-      <!-- Framed AdSense Dabba #3 (Success Card Screen) -->
+      <!-- Framed AdSense Dabba #3 (Receipt Screen) -->
       <div class="ad-dabba">
         <div class="ad-dabba-header">
           <span class="ad-tag">Sponsored</span>
-          <span class="ad-brand-mini">MS Pay Partner Ad</span>
+          <span class="ad-brand-mini" id="adBrandMini3">MS Pay Partner Ad</span>
         </div>
         <div class="ad-inner-frame">
           <ins class="adsbygoogle"
@@ -1546,10 +1914,13 @@
     </div>
   </div>
 
-  <!-- 0.5s UPI Launch Animation Overlay -->
+  <!-- 0.5s UPI Launch Animation Overlay with User Logo -->
   <div id="upiLaunchOverlay" class="upi-launch-overlay">
-    <div class="pulse-ring">MS</div>
-    <div style="font-size:18px;font-weight:900;color:#ffffff;margin-bottom:4px;" id="launchTitle">Opening UPI App...</div>
+    <div class="launch-logo-stage">
+      <div class="launch-orbit-ring"></div>
+      <div class="pulse-ring" id="launchPulseLogo">MS</div>
+    </div>
+    <div style="font-size:19px;font-weight:900;color:#ffffff;margin-bottom:4px;" id="launchTitle">Opening UPI App...</div>
     <div style="font-size:13px;color:#34d399;font-weight:700;" id="launchSub">MS Pay Secure NPCI Intent</div>
   </div>
 
@@ -1599,7 +1970,229 @@
         document.head.appendChild(s);
       }
 
-      // State
+      // ==========================================================
+      // CUSTOM BRAND PROFILE (NAME + CIRCLE LOGO) STATE
+      // ==========================================================
+      const DEFAULT_SVG_LOGO = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M4 7V5a1 1 0 011-1h2M20 7V5a1 1 0 00-1-1h-2M4 17v2a1 1 0 001 1h2M20 17v2a1 1 0 01-1 1h-2" stroke="#03150e" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M7.5 14.5V9.5L10.2 13L12.8 9.5V14.5M16.5 9.8C15.8 9.4 14.6 9.5 14.6 10.6C14.6 11.8 16.8 11.7 16.8 13.1C16.8 14.3 15.4 14.6 14.4 14.1" stroke="#03150e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+
+      let brandProfile = null;
+      try {
+        brandProfile = JSON.parse(localStorage.getItem('mspay_brand_profile') || 'null');
+      } catch (e) {}
+
+      function formatBrandDisplayName(rawName) {
+        const clean = (rawName || '').trim();
+        if (!clean) return 'MS Pay';
+        if (/pay$/i.test(clean)) return clean;
+        return clean + ' Pay';
+      }
+
+      function getBrandInitials(rawName) {
+        const clean = (rawName || '').trim();
+        if (!clean) return 'MS';
+        return clean.replace(/[^a-zA-Z0-9 ]/g, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'MS';
+      }
+
+      function applyBrandUI() {
+        const displayName = formatBrandDisplayName(brandProfile && brandProfile.name);
+        const initials = getBrandInitials(brandProfile && brandProfile.name);
+        const logoData = brandProfile && brandProfile.logoData;
+
+        document.title = `${displayName} — Instant UPI & Smart QR Scanner`;
+        document.getElementById('headerBrandTitle').textContent = displayName;
+        document.getElementById('infoCardTitle').textContent = `${displayName} Smart QR & UPI Engine`;
+        document.getElementById('qrReadyBrandTitle').textContent = `${displayName} Instant QR Ready`;
+        document.getElementById('checkoutTopBrand').textContent = `● ${displayName.toUpperCase()} • SECURE CHECKOUT`;
+        document.getElementById('verifyTopBrand').textContent = `● ${displayName.toUpperCase()} • PAYMENT STATUS`;
+        document.getElementById('receiptTopBrand').textContent = `● ${displayName.toUpperCase()} • RECEIPT`;
+        document.getElementById('launchSub').textContent = `${displayName} Secure NPCI Intent`;
+        document.getElementById('adBrandMini1').textContent = `${displayName} Partner Ad`;
+        document.getElementById('adBrandMini2').textContent = `${displayName} Partner Ad`;
+        document.getElementById('adBrandMini3').textContent = `${displayName} Partner Ad`;
+
+        // Update Header Logo
+        const headerLogoEl = document.getElementById('headerBrandLogo');
+        if (logoData) {
+          headerLogoEl.innerHTML = `<img src="${logoData}" alt="${displayName}" />`;
+        } else {
+          headerLogoEl.innerHTML = (brandProfile && brandProfile.name)
+            ? `<span style="font-size:15px;font-weight:900;color:#03150e;">${initials}</span>`
+            : DEFAULT_SVG_LOGO;
+        }
+
+        // Update Launch Animation Logo
+        const launchLogoEl = document.getElementById('launchPulseLogo');
+        if (logoData) {
+          launchLogoEl.innerHTML = `<img src="${logoData}" alt="${displayName}" />`;
+        } else {
+          launchLogoEl.textContent = initials;
+        }
+
+        // Update Return Verification Logo
+        const verifyLogoEl = document.getElementById('verifyBrandLogo');
+        if (logoData) {
+          verifyLogoEl.innerHTML = `<img src="${logoData}" alt="${displayName}" />`;
+        } else {
+          verifyLogoEl.textContent = initials;
+        }
+
+        // Update Receipt Mini Logo
+        const receiptLogoEl = document.getElementById('receiptBrandLogo');
+        if (logoData) {
+          receiptLogoEl.innerHTML = `<img src="${logoData}" alt="${displayName}" />`;
+        } else {
+          receiptLogoEl.textContent = initials;
+        }
+      }
+
+      // Setup Modal Interactive State
+      let tempLogoSrc = '';
+      let tempZoom = 1;
+
+      function openBrandSetupModal(isFirstRun) {
+        stopScanLoop();
+        isModalOpen = true;
+        document.getElementById('skipSetupBtn').style.display = isFirstRun ? 'inline-block' : 'inline-block';
+
+        const currentName = (brandProfile && brandProfile.name) || '';
+        document.getElementById('brandNameInput').value = currentName;
+        document.getElementById('setupLiveNamePreview').textContent = formatBrandDisplayName(currentName);
+
+        tempLogoSrc = (brandProfile && brandProfile.rawImage) || (brandProfile && brandProfile.logoData) || '';
+        tempZoom = 1;
+        document.getElementById('logoZoomRange').value = '100';
+        document.getElementById('logoZoomVal').textContent = '100%';
+
+        const prevImg = document.getElementById('setupPreviewImg');
+        const defIcon = document.getElementById('setupDefaultIcon');
+        const zoomBox = document.getElementById('logoZoomBox');
+
+        if (tempLogoSrc) {
+          prevImg.src = tempLogoSrc;
+          prevImg.style.transform = 'scale(1)';
+          prevImg.style.display = 'block';
+          defIcon.style.display = 'none';
+          zoomBox.style.display = 'block';
+        } else {
+          prevImg.style.display = 'none';
+          defIcon.style.display = 'block';
+          defIcon.textContent = getBrandInitials(currentName);
+          zoomBox.style.display = 'none';
+        }
+
+        document.getElementById('brandSetupModal').classList.add('open');
+      }
+
+      document.getElementById('brandNameInput').addEventListener('input', (e) => {
+        const val = e.target.value;
+        document.getElementById('setupLiveNamePreview').textContent = formatBrandDisplayName(val);
+        if (!tempLogoSrc) {
+          document.getElementById('setupDefaultIcon').textContent = getBrandInitials(val);
+        }
+      });
+
+      document.getElementById('uploadLogoBtn').addEventListener('click', () => {
+        const inp = document.getElementById('brandLogoInput');
+        inp.value = '';
+        inp.click();
+      });
+
+      document.getElementById('brandLogoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          tempLogoSrc = reader.result;
+          tempZoom = 1;
+          document.getElementById('logoZoomRange').value = '100';
+          document.getElementById('logoZoomVal').textContent = '100%';
+          const prevImg = document.getElementById('setupPreviewImg');
+          prevImg.src = tempLogoSrc;
+          prevImg.style.transform = 'scale(1)';
+          prevImg.style.display = 'block';
+          document.getElementById('setupDefaultIcon').style.display = 'none';
+          document.getElementById('logoZoomBox').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('logoZoomRange').addEventListener('input', (e) => {
+        const pct = Number(e.target.value) || 100;
+        tempZoom = pct / 100;
+        document.getElementById('logoZoomVal').textContent = `${pct}%`;
+        document.getElementById('setupPreviewImg').style.transform = `scale(${tempZoom})`;
+      });
+
+      function renderCroppedCircleLogo(imgSrc, zoomFactor, cb) {
+        if (!imgSrc) return cb('');
+        const img = new Image();
+        img.onload = () => {
+          const size = 240;
+          const c = document.createElement('canvas');
+          c.width = size;
+          c.height = size;
+          const ctx = c.getContext('2d');
+
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+
+          const baseScale = Math.max(size / img.width, size / img.height);
+          const finalScale = baseScale * (zoomFactor || 1);
+          const drawW = img.width * finalScale;
+          const drawH = img.height * finalScale;
+          const dx = (size - drawW) / 2;
+          const dy = (size - drawH) / 2;
+
+          ctx.drawImage(img, dx, dy, drawW, drawH);
+          cb(c.toDataURL('image/png', 0.92));
+        };
+        img.onerror = () => cb(imgSrc);
+        img.src = imgSrc;
+      }
+
+      document.getElementById('saveBrandSetupBtn').addEventListener('click', () => {
+        const enteredName = document.getElementById('brandNameInput').value.trim();
+        renderCroppedCircleLogo(tempLogoSrc, tempZoom, (croppedDataUrl) => {
+          brandProfile = {
+            name: enteredName,
+            logoData: croppedDataUrl,
+            rawImage: tempLogoSrc
+          };
+          localStorage.setItem('mspay_brand_profile', JSON.stringify(brandProfile));
+          applyBrandUI();
+          document.getElementById('brandSetupModal').classList.remove('open');
+          isModalOpen = false;
+          showToast(`${formatBrandDisplayName(enteredName)} Saved!`);
+          if (!mediaStream) startCamera();
+          else startScanLoop();
+        });
+      });
+
+      document.getElementById('skipSetupBtn').addEventListener('click', () => {
+        if (!brandProfile) {
+          brandProfile = { name: '', logoData: '', rawImage: '' };
+          localStorage.setItem('mspay_brand_profile', JSON.stringify(brandProfile));
+        }
+        applyBrandUI();
+        document.getElementById('brandSetupModal').classList.remove('open');
+        isModalOpen = false;
+        if (!mediaStream) startCamera();
+        else startScanLoop();
+      });
+
+      document.getElementById('editBrandBtn').addEventListener('click', () => openBrandSetupModal(false));
+      document.getElementById('headerBrandTrigger').addEventListener('click', () => openBrandSetupModal(false));
+
+      applyBrandUI();
+
+      // ==========================================================
+      // SCANNER & PAYMENT STATE
+      // ==========================================================
       let autoOpen = localStorage.getItem('mspay_auto_open') !== 'false';
       let scanHistory = JSON.parse(localStorage.getItem('mspay_history') || '[]');
       let mediaStream = null;
@@ -1610,6 +2203,7 @@
       let isModalOpen = false;
       let currentScan = null;
       let pendingUpiPayment = null;
+      let awaitingUserStatus = null;
 
       // Offscreen lightweight canvas
       const scanCanvas = document.createElement('canvas');
@@ -1633,7 +2227,8 @@
       const autoToggleLabel = document.getElementById('autoToggleLabel');
       const historyCount = document.getElementById('historyCount');
       const resultModal = document.getElementById('resultModal');
-      const paymentSuccessModal = document.getElementById('paymentSuccessModal');
+      const paymentVerifyModal = document.getElementById('paymentVerifyModal');
+      const paymentReceiptModal = document.getElementById('paymentReceiptModal');
       const upiAmountInput = document.getElementById('upiAmountInput');
       const upiNoteInput = document.getElementById('upiNoteInput');
       const primaryActionBtn = document.getElementById('primaryActionBtn');
@@ -1650,21 +2245,30 @@
         t._tid = setTimeout(() => { t.style.display = 'none'; }, 2200);
       }
 
-      function feedback(isSuccess = false) {
-        try { if (navigator.vibrate) navigator.vibrate(isSuccess ? [70, 50, 110] : 65); } catch (e) {}
+      function feedback(mode = 'scan') {
+        try {
+          if (navigator.vibrate) {
+            if (mode === 'success') navigator.vibrate([70, 50, 110]);
+            else if (mode === 'fail') navigator.vibrate([140, 60, 140]);
+            else navigator.vibrate(65);
+          }
+        } catch (e) {}
         try {
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
-          osc.frequency.value = isSuccess ? 1046 : 920;
+          osc.frequency.value = mode === 'success' ? 1046 : (mode === 'fail' ? 320 : 920);
           gain.gain.value = 0.08;
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
-          if (isSuccess) {
+          if (mode === 'success') {
             setTimeout(() => { osc.frequency.value = 1318; }, 90);
             setTimeout(() => { osc.stop(); ctx.close(); }, 210);
+          } else if (mode === 'fail') {
+            setTimeout(() => { osc.frequency.value = 240; }, 110);
+            setTimeout(() => { osc.stop(); ctx.close(); }, 240);
           } else {
             setTimeout(() => { osc.stop(); ctx.close(); }, 95);
           }
@@ -1813,31 +2417,109 @@
         upiAmountInput.focus();
       });
 
-      // Show MS Pay Brand Payment Success Card
-      function showPaymentSuccessCard(payData) {
+      // ==========================================================
+      // SHOW 2-BUTTON RETURN VERIFICATION SCREEN
+      // ==========================================================
+      function showPaymentVerifyPrompt(payData) {
         if (!payData) return;
+        awaitingUserStatus = payData;
         resultModal.classList.remove('open');
         isModalOpen = true;
         stopScanLoop();
 
+        const displayAmt = payData.amount && Number(payData.amount) > 0 ? `₹${Number(payData.amount)}` : 'UPI Payment';
+        document.getElementById('verifyAmountDisplay').textContent = displayAmt;
+        document.getElementById('verifyPayeeDisplay').textContent = `${payData.payeeName || 'Payee'} (${payData.payeeVpa || ''})`;
+        paymentVerifyModal.classList.add('open');
+      }
+
+      // ==========================================================
+      // SHOW BRAND STYLE RECEIPT (COMPLETE OR FAILED)
+      // ==========================================================
+      function showPaymentReceipt(payData, isSuccess) {
+        if (!payData) return;
+        paymentVerifyModal.classList.remove('open');
+        resultModal.classList.remove('open');
+        isModalOpen = true;
+        stopScanLoop();
+
+        const brandName = formatBrandDisplayName(brandProfile && brandProfile.name);
         const now = new Date();
         const dateTimeStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) +
           ' • ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        const refId = 'MSP' + String(Date.now()).slice(-8);
+        const prefix = (brandProfile && brandProfile.name)
+          ? getBrandInitials(brandProfile.name) + 'P'
+          : 'MSP';
+        const refId = prefix + String(Date.now()).slice(-8);
 
-        const displayAmt = payData.amount && Number(payData.amount) > 0 ? `₹${Number(payData.amount)}` : '₹ Paid';
+        const displayAmt = payData.amount && Number(payData.amount) > 0 ? `₹${Number(payData.amount)}` : (isSuccess ? '₹ Paid' : '₹ Failed');
 
-        document.getElementById('successAppLabel').textContent = `Completed via ${payData.appLabel || 'UPI App'}`;
-        document.getElementById('successAmountText').textContent = displayAmt;
-        document.getElementById('successPayeeName').textContent = payData.payeeName || 'Payee';
-        document.getElementById('successPayeeVpa').textContent = payData.payeeVpa || '';
-        document.getElementById('successBankTag').textContent = getBankHandleLabel(payData.payeeVpa || '');
-        document.getElementById('successDateTime').textContent = dateTimeStr;
-        document.getElementById('successRefId').textContent = refId;
+        const cardBox = document.getElementById('receiptCardBox');
+        const iconWrap = document.getElementById('receiptStatusIcon');
+        const statusBadge = document.getElementById('receiptStatusBadgeText');
+        const primaryBtn = document.getElementById('receiptPrimaryBtn');
 
-        feedback(true);
-        paymentSuccessModal.classList.add('open');
+        if (isSuccess) {
+          cardBox.classList.remove('is-failed');
+          document.getElementById('receiptBrandPill').textContent = `${brandName.toUpperCase()} • VERIFIED PAYMENT`;
+          iconWrap.innerHTML = `<svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13l4 4L19 7" stroke="#03150e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
+          document.getElementById('receiptTitle').textContent = 'Payment Successful!';
+          document.getElementById('receiptSubtitle').textContent = `Completed via ${payData.appLabel || 'UPI App'}`;
+          statusBadge.textContent = '✓ COMPLETED';
+          statusBadge.style.color = '#34d399';
+          document.getElementById('receiptPayeeLabel').textContent = 'Paid To';
+          document.getElementById('receiptRefLabel').textContent = `${brandName} Ref ID`;
+          primaryBtn.className = 'btn-primary pay-cta';
+          primaryBtn.textContent = '✓ Done & Scan Next QR';
+          feedback('success');
+        } else {
+          cardBox.classList.add('is-failed');
+          document.getElementById('receiptBrandPill').textContent = `${brandName.toUpperCase()} • PAYMENT FAILED`;
+          iconWrap.innerHTML = `<svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>`;
+          document.getElementById('receiptTitle').textContent = 'Payment Failed!';
+          document.getElementById('receiptSubtitle').textContent = `Declined / Cancelled in ${payData.appLabel || 'UPI App'}`;
+          statusBadge.textContent = '✕ FAILED';
+          statusBadge.style.color = '#f87171';
+          document.getElementById('receiptPayeeLabel').textContent = 'Attempted To';
+          document.getElementById('receiptRefLabel').textContent = 'Failure Ref ID';
+          primaryBtn.className = 'btn-danger pay-cta';
+          primaryBtn.textContent = '🔁 Retry Payment Now';
+          feedback('fail');
+        }
+
+        document.getElementById('receiptAmountText').textContent = displayAmt;
+        document.getElementById('receiptPayeeName').textContent = payData.payeeName || 'Payee';
+        document.getElementById('receiptPayeeVpa').textContent = payData.payeeVpa || '';
+        document.getElementById('receiptBankTag').textContent = getBankHandleLabel(payData.payeeVpa || '');
+        document.getElementById('receiptDateTime').textContent = dateTimeStr;
+        document.getElementById('receiptRefId').textContent = refId;
+
+        paymentReceiptModal.dataset.isSuccess = isSuccess ? '1' : '0';
+        paymentReceiptModal.classList.add('open');
       }
+
+      document.getElementById('markPaymentCompleteBtn').addEventListener('click', () => {
+        const data = awaitingUserStatus;
+        awaitingUserStatus = null;
+        showPaymentReceipt(data, true);
+      });
+
+      document.getElementById('markPaymentFailedBtn').addEventListener('click', () => {
+        const data = awaitingUserStatus;
+        awaitingUserStatus = null;
+        showPaymentReceipt(data, false);
+      });
+
+      document.getElementById('closeVerifyTopBtn').addEventListener('click', () => {
+        awaitingUserStatus = null;
+        paymentVerifyModal.classList.remove('open');
+        if (currentScan) resultModal.classList.add('open');
+        else closeAllModalsAndResume();
+      });
 
       // Specific UPI App Picker buttons
       document.querySelectorAll('.upi-app-btn').forEach(btn => {
@@ -1862,7 +2544,7 @@
         });
       });
 
-      // Launch with 0.5s animation
+      // Launch with 0.5s animation showing User Brand Logo
       function launchDestination(uri, label) {
         const overlay = document.getElementById('upiLaunchOverlay');
         document.getElementById('launchTitle').textContent = label || 'Opening App...';
@@ -1880,6 +2562,7 @@
         clearTimeout(autoLaunchTimer);
         autoBarWrap.classList.remove('active');
         pendingUpiPayment = null;
+        awaitingUserStatus = null;
 
         const parsed = parseQrPayload(rawText);
         currentScan = parsed;
@@ -1887,7 +2570,7 @@
         stopScanLoop();
 
         if (!skipHistory) {
-          feedback(false);
+          feedback('scan');
           saveToHistory({
             raw: rawText,
             kind: parsed.kind,
@@ -2016,9 +2699,10 @@
 
       document.getElementById('shareBtn').addEventListener('click', () => {
         if (!currentScan) return;
+        const brandName = formatBrandDisplayName(brandProfile && brandProfile.name);
         const text = currentScan.kind === 'upi' ? `Pay ${currentScan.pn} (${currentScan.pa})` : currentScan.raw;
         if (navigator.share) {
-          navigator.share({ title: 'MS Pay Scan', text }).catch(() => {});
+          navigator.share({ title: `${brandName} Scan`, text }).catch(() => {});
         } else {
           navigator.clipboard?.writeText(text);
           showToast('Copied to share!');
@@ -2029,8 +2713,10 @@
         clearTimeout(autoLaunchTimer);
         autoBarWrap.classList.remove('active');
         resultModal.classList.remove('open');
-        paymentSuccessModal.classList.remove('open');
+        paymentVerifyModal.classList.remove('open');
+        paymentReceiptModal.classList.remove('open');
         pendingUpiPayment = null;
+        awaitingUserStatus = null;
         isModalOpen = false;
         if (!mediaStream) startCamera();
         else startScanLoop();
@@ -2038,12 +2724,21 @@
 
       document.getElementById('closeResultBtn').addEventListener('click', closeAllModalsAndResume);
       document.getElementById('scanAgainBtn').addEventListener('click', closeAllModalsAndResume);
-      document.getElementById('closeSuccessTopBtn').addEventListener('click', closeAllModalsAndResume);
-      document.getElementById('successDoneBtn').addEventListener('click', closeAllModalsAndResume);
+      document.getElementById('closeReceiptTopBtn').addEventListener('click', closeAllModalsAndResume);
+
+      document.getElementById('receiptPrimaryBtn').addEventListener('click', () => {
+        if (paymentReceiptModal.dataset.isSuccess === '0' && currentScan) {
+          paymentReceiptModal.classList.remove('open');
+          resultModal.classList.add('open');
+        } else {
+          closeAllModalsAndResume();
+        }
+      });
 
       document.getElementById('payAgainSameBtn').addEventListener('click', () => {
-        paymentSuccessModal.classList.remove('open');
+        paymentReceiptModal.classList.remove('open');
         pendingUpiPayment = null;
+        awaitingUserStatus = null;
         if (currentScan) {
           resultModal.classList.add('open');
         } else {
@@ -2052,26 +2747,28 @@
       });
 
       document.getElementById('shareReceiptBtn').addEventListener('click', () => {
-        const amt = document.getElementById('successAmountText').textContent;
-        const to = document.getElementById('successPayeeName').textContent;
-        const vpa = document.getElementById('successPayeeVpa').textContent;
-        const ref = document.getElementById('successRefId').textContent;
-        const dt = document.getElementById('successDateTime').textContent;
-        const receiptMsg = `✅ MS Pay Payment Receipt\nAmount: ${amt}\nPaid To: ${to} (${vpa})\nRef ID: ${ref}\nDate: ${dt}`;
+        const brandName = formatBrandDisplayName(brandProfile && brandProfile.name);
+        const isOk = paymentReceiptModal.dataset.isSuccess === '1';
+        const amt = document.getElementById('receiptAmountText').textContent;
+        const to = document.getElementById('receiptPayeeName').textContent;
+        const vpa = document.getElementById('receiptPayeeVpa').textContent;
+        const ref = document.getElementById('receiptRefId').textContent;
+        const dt = document.getElementById('receiptDateTime').textContent;
+        const receiptMsg = `${isOk ? '✅' : '❌'} ${brandName} ${isOk ? 'Payment Receipt' : 'Payment Failed Receipt'}\nAmount: ${amt}\n${isOk ? 'Paid To' : 'Attempted To'}: ${to} (${vpa})\nRef ID: ${ref}\nDate: ${dt}`;
         if (navigator.share) {
-          navigator.share({ title: 'MS Pay Receipt', text: receiptMsg }).catch(() => {});
+          navigator.share({ title: `${brandName} Receipt`, text: receiptMsg }).catch(() => {});
         } else {
           navigator.clipboard?.writeText(receiptMsg);
           showToast('Receipt copied!');
         }
       });
 
-      // Detect Return from UPI App (Visibility / Focus) -> Show MS Pay Success Card
+      // Detect Return from UPI App -> Open 2-Button Payment Verification Screen
       function handleReturnFromUpi() {
-        if (pendingUpiPayment && (Date.now() - pendingUpiPayment.launchedAt) > 1200) {
-          const completedData = pendingUpiPayment;
+        if (pendingUpiPayment && (Date.now() - pendingUpiPayment.launchedAt) > 1000) {
+          const returnedData = pendingUpiPayment;
           pendingUpiPayment = null;
-          showPaymentSuccessCard(completedData);
+          showPaymentVerifyPrompt(returnedData);
         }
       }
 
@@ -2329,17 +3026,18 @@
 
       // Policy Modal
       window.openPolicy = function (type) {
+        const brandName = formatBrandDisplayName(brandProfile && brandProfile.name);
         const title = document.getElementById('policyTitle');
         const body = document.getElementById('policyBody');
         if (type === 'privacy') {
           title.textContent = 'PRIVACY POLICY';
-          body.textContent = 'MS Pay processes all camera frames and gallery images 100% locally on your device. No camera feed, QR content, or UPI IDs are ever transmitted to external servers. Scan history is saved solely in your browser localStorage.';
+          body.textContent = `${brandName} processes all camera frames, custom brand logos, and gallery images 100% locally on your device. No camera feed, QR content, or UPI IDs are ever transmitted to external servers. Scan history and brand settings are saved solely in your browser localStorage.`;
         } else if (type === 'terms') {
           title.textContent = 'TERMS OF USE';
-          body.textContent = 'MS Pay is a fast QR decoder and UPI intent launcher utility. Always verify the payee name and amount inside your official UPI application (GPay, PhonePe, Paytm, BHIM) before entering your UPI PIN.';
+          body.textContent = `${brandName} is a fast QR decoder and UPI intent launcher utility. Always verify the payee name and amount inside your official UPI application (GPay, PhonePe, Paytm, BHIM) before entering your UPI PIN.`;
         } else {
-          title.textContent = 'ABOUT MS PAY';
-          body.textContent = 'MS Pay is a lightweight, high-speed QR and UPI scanner web utility designed by Mustaqeem HYD for instant payments, gallery QR decoding, and link redirection.';
+          title.textContent = `ABOUT ${brandName.toUpperCase()}`;
+          body.textContent = `${brandName} is a lightweight, high-speed QR and UPI scanner web utility designed by Mustaqeem HYD for instant payments, gallery QR decoding, and link redirection.`;
         }
         document.getElementById('policyModal').classList.add('open');
       };
@@ -2348,10 +3046,10 @@
         if (document.hidden) {
           stopScanLoop();
         } else {
-          if (pendingUpiPayment && (Date.now() - pendingUpiPayment.launchedAt) > 1200) {
-            const completedData = pendingUpiPayment;
+          if (pendingUpiPayment && (Date.now() - pendingUpiPayment.launchedAt) > 1000) {
+            const returnedData = pendingUpiPayment;
             pendingUpiPayment = null;
-            showPaymentSuccessCard(completedData);
+            showPaymentVerifyPrompt(returnedData);
           } else if (!isModalOpen) {
             if (!mediaStream) startCamera();
             else startScanLoop();
@@ -2360,7 +3058,13 @@
       });
 
       ensureJsQR(() => {});
-      startCamera();
+
+      // Show Name & Logo setup on first open, otherwise start camera directly
+      if (!brandProfile) {
+        openBrandSetupModal(true);
+      } else {
+        startCamera();
+      }
     })();
   </script>
 </body>
