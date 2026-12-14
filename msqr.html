@@ -504,18 +504,8 @@
         <!-- NECHE FULL-SIZE EXAMPLE IMAGE SHOWCASE (ORIGINAL ASPECT RATIO, NO CROP) -->
         <div class="bottom-showcase-wrapper">
             <div class="showcase-badge">✨ VIP QR Preview</div>
-            <div class="showcase-slider" id="showcaseSlider">
-                <div class="showcase-slide active">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEikZ3rQxkb65dK50GESm0xzLDtHic1KphHmUbwr0AuVf02JKUVrl1NX8FoeHH6M8NwfxCJx1HlNtOK_HGaJ6Ok9FNFO8OJVLGcmBNVyGB6R-ra0Howkeq-7-ZUSQQ09r8HlJqW3BytaMO2Y-oqmtOxSwHp5jGjonz9Wht4uCbMqWBaoKQvtff1kj-_vaXd1/s1600/20261112_163506.jpg" alt="QR Preview 1">
-                </div>
-                <div class="showcase-slide">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhCi9lhK74IrkOvSIs0YdyhpKyqBH913G3KcSfI9WgV3aXITy84h7BC_Tmbx8K9jFQieOzmdnYKWeeHAWiKlcrLkEe-SXSHYaFZb18xzZu95hbj4sgZOaut2NZJdQFbea24fqiH7UrMgQO3-dR1keccIncuONySKlbbGm1x29k0w0tFXAv8jGz5UsI3d_tv/s1600/Screenshot_20261119_153045.jpg" alt="QR Preview 2">
-                </div>
-            </div>
-            <div class="showcase-dots">
-                <span class="showcase-dot active" onclick="goToSlide(0)"></span>
-                <span class="showcase-dot" onclick="goToSlide(1)"></span>
-            </div>
+            <div class="showcase-slider" id="showcaseSlider"></div>
+            <div class="showcase-dots" id="showcaseDots"></div>
         </div>
 
         <!-- BOTTOM RESPONSIVE ADSENSE SLOT -->
@@ -545,12 +535,49 @@
     </div>
 
     <script>
+        // --- YAHAN APNE NAYE VIP QR IMAGE URLs ADD KAREN ---
+        const vipQrImages = [
+            "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEikZ3rQxkb65dK50GESm0xzLDtHic1KphHmUbwr0AuVf02JKUVrl1NX8FoeHH6M8NwfxCJx1HlNtOK_HGaJ6Ok9FNFO8OJVLGcmBNVyGB6R-ra0Howkeq-7-ZUSQQ09r8HlJqW3BytaMO2Y-oqmtOxSwHp5jGjonz9Wht4uCbMqWBaoKQvtff1kj-_vaXd1/s1600/20261112_163506.jpg",
+            "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhCi9lhK74IrkOvSIs0YdyhpKyqBH913G3KcSfI9WgV3aXITy84h7BC_Tmbx8K9jFQieOzmdnYKWeeHAWiKlcrLkEe-SXSHYaFZb18xzZu95hbj4sgZOaut2NZJdQFbea24fqiH7UrMgQO3-dR1keccIncuONySKlbbGm1x29k0w0tFXAv8jGz5UsI3d_tv/s1600/Screenshot_20261119_153045.jpg",
+
+"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjm_w69f6fnbNDGs2T88ZKTZoIQK0bBvYe6CpMAlGD7YCrLEPgO4Ix70ALkXz2sNtMNKBcD5l2MmDa-quOKI_-CA_uN1jyutGasFo5KotBVQha9EU7Sr1QgyDqlcRS5tWy2mhEUkVRwZFkjZyIQd5T01QXMeZ6cnMK2KMVmNlThSyDUjP9ODGqFTMq2q98U/s1600/Screenshot_20261214_120159.jpg",
+
+"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjciI5vYiuV3HLhrUoUAIavQ2woXd2W9OONBoOjdPkdU74QjoN8Q0c6-ByAZxStBS0usyg9xBD2j8wlTFD0_lRR6O2FWYdBvGCCLMTwcoakx_DUOYCXhDececiXFsqRA4GQBeGvm68P2_OyktDhk_Vqf0xP4lFt2Fu2zpU4XO2AQrOg-w1E0_tyL_WyBQFU/s1600/1000792007.jpg",
+
+
+
+            // Naya URL add karne ke liye neeche comma laga kar link paste karein:
+            // "https://example.com/naya-qr-image.jpg"
+        ];
+
+        // --- AUTO-GENERATE SLIDES & DOTS ---
+        const sliderContainer = document.getElementById("showcaseSlider");
+        const dotsContainer = document.getElementById("showcaseDots");
+
+        vipQrImages.forEach((url, index) => {
+            // Slide banayein
+            const slide = document.createElement("div");
+            slide.className = "showcase-slide" + (index === 0 ? " active" : "");
+            const img = document.createElement("img");
+            img.src = url;
+            img.alt = `QR Preview ${index + 1}`;
+            slide.appendChild(img);
+            sliderContainer.appendChild(slide);
+
+            // Dot banayein
+            const dot = document.createElement("span");
+            dot.className = "showcase-dot" + (index === 0 ? " active" : "");
+            dot.onclick = () => goToSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+
         // --- BOTTOM IMAGE SLIDER (3.5 SECONDS AUTO-CHANGE) ---
         let currentSlide = 0;
         const slides = document.querySelectorAll(".showcase-slide");
         const dots = document.querySelectorAll(".showcase-dot");
 
         function goToSlide(index) {
+            if (slides.length === 0) return;
             slides[currentSlide].classList.remove("active");
             dots[currentSlide].classList.remove("active");
             currentSlide = index;
@@ -558,10 +585,12 @@
             dots[currentSlide].classList.add("active");
         }
 
-        setInterval(() => {
-            const nextSlide = (currentSlide + 1) % slides.length;
-            goToSlide(nextSlide);
-        }, 3500);
+        if (slides.length > 1) {
+            setInterval(() => {
+                const nextSlide = (currentSlide + 1) % slides.length;
+                goToSlide(nextSlide);
+            }, 3500);
+        }
     </script>
 
 </body>
