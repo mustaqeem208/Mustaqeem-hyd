@@ -13,23 +13,23 @@
 :root{--ink:#0f1c2e;--ac:#ffa726;--cream:#eef4fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:#0a1220;overflow:hidden;font-family:'Outfit',system-ui,sans-serif;color:var(--cream);touch-action:none;-webkit-user-select:none;user-select:none}
 body{display:flex;flex-direction:column}
-#stage{position:relative;flex:1;min-height:0}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#c{pointer-events:none;z-index:1}
 #look{position:absolute;left:12px;top:56px;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(10,18,32,.78);color:#ffd54a;border:3px solid currentColor;z-index:4}#look[hidden]{display:none}#cam{position:absolute;right:12px;top:44px;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(10,18,32,.78);color:#fff;border:3px solid currentColor;z-index:4}#cam svg{width:58%;height:58%}#look svg{width:60%;height:60%}#look.pulse{animation:pl 1s infinite}
-#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:rgba(10,18,32,.6);backdrop-filter:blur(6px);z-index:5}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:rgba(10,18,32,.65);backdrop-filter:blur(6px);z-index:5;overflow-y:auto}
 #ov.hide{display:none}
-.card{width:min(360px,100%);text-align:center;padding:30px 26px 24px;border-radius:20px;background:rgba(15,28,46,.95);border:1px solid rgba(238,244,251,.16);box-shadow:0 24px 60px rgba(0,0,0,.5)}
-h1{font-size:40px;line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
-p{margin:0 0 22px;font-size:15px;line-height:1.5;opacity:.82}
-.score{font-size:56px;font-weight:800;color:var(--ac);line-height:1;margin:0 0 6px}
-button{font:600 18px 'Outfit',system-ui,sans-serif;background:var(--ac);color:var(--ink);border:0;border-radius:12px;padding:13px 28px;cursor:pointer;width:100%}
+.card{width:min(360px,100%);text-align:center;padding:24px 22px 20px;border-radius:20px;background:rgba(15,28,46,.95);border:1px solid rgba(238,244,251,.16);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+h1{font-size:38px;line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+p{margin:0 0 18px;font-size:14px;line-height:1.45;opacity:.82}
+.score{font-size:52px;font-weight:800;color:var(--ac);line-height:1;margin:0 0 6px}
+button{font:600 18px 'Outfit',system-ui,sans-serif;background:var(--ac);color:var(--ink);border:0;border-radius:12px;padding:12px 24px;cursor:pointer;width:100%}
 .card button:active{transform:scale(.97)}
 button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
-#best{margin-top:14px;font-size:14px;opacity:.7}
-#gameover-ad{width:min(744px,100%);padding:8px 10px;border-radius:14px;background:rgba(15,28,46,.92);border:1px solid rgba(238,244,251,.14);box-shadow:0 16px 40px rgba(0,0,0,.45);display:flex;justify-content:center;align-items:center;overflow:hidden}
-#gameover-ad[hidden]{display:none}
-#gameover-ad .ad-inner{width:100%;max-width:728px;height:90px;display:flex;justify-content:center;align-items:center;overflow:hidden}
-@media (max-width:760px){#gameover-ad .ad-inner .adsbygoogle{transform:scale(0.46);transform-origin:center center}}
+#best{margin-top:10px;font-size:13px;opacity:.72}
+#gameover-ad{width:min(360px,100%);height:62px;padding:4px 8px;border-radius:14px;background:rgba(15,28,46,.95);border:1px solid rgba(238,244,251,.16);box-shadow:0 14px 32px rgba(0,0,0,.45);display:flex;justify-content:center;align-items:center;overflow:hidden;flex:none}
+#gameover-ad.hide{display:none}
+#gameover-ad .ad-box{width:344px;height:54px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+#gameover-ad .adsbygoogle{width:728px!important;height:90px!important;transform:scale(.47,.6);transform-origin:center center;flex:none}
 #mute{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:38px;height:38px;padding:0;border-radius:50%;font-size:16px;background:rgba(15,28,46,.7);color:var(--cream);border:1px solid rgba(238,244,251,.3);z-index:4}
 #pads{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;z-index:3}
 #pads button{display:grid;place-items:center;padding:0;border-radius:50%;background:rgba(10,18,32,.74);backdrop-filter:blur(4px);border:3px solid currentColor;flex:none;aspect-ratio:1;box-sizing:border-box;touch-action:none;transition:transform .08s,background .08s}
@@ -64,15 +64,7 @@ button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
     <button id="go">Metro chalao</button>
     <div id="best"></div>
   </div>
-  <div id="gameover-ad" hidden>
-    <div class="ad-inner">
-      <!-- Ms -->
-      <ins class="adsbygoogle"
-           style="display:inline-block;width:728px;height:90px"
-           data-ad-client="ca-pub-1874063367142441"
-           data-ad-slot="9832164119"></ins>
-    </div>
-  </div>
+  <div id="gameover-ad" class="hide"></div>
 </div>
 </div>
 <div id="foot">
@@ -200,9 +192,14 @@ function ensure(i){while(S.length<=i)S.push(S[S.length-1]+850+Math.random()*300)
 function seg(i){if(!segs[i]){ensure(i+1);const a=S[i],b=S[i+1],la=a+170+Math.random()*120;segs[i]={lim:Math.random()<.7?{a:la,b:la+230}:null,sig:{x:b-250-Math.random()*40,st:0,tm:0,passed:false},cross:{x:a+560+Math.random()*60,g:0,on:0,vehOn:false,vehX:0,clearing:false,passed:false,honked:false,warned:false,fly:0}};const cc=segs[i].cross;cc.vehOn=i>0&&Math.random()<.55}return segs[i]}
 function reset(){S=[0];segs=[];ensure(3);pos=0;v=0;ns=1;docked=false;phase='closed';pt=0;strikes=0;score=0;toast=null;overT=0;shake=0;doorsOpen=0;boardProg=0;clackD=0;hint=''}
 const ov=document.getElementById('ov'),go=document.getElementById('go'),goAd=document.getElementById('gameover-ad');
-let goAdPushed=false;
-function showOv(over){ov.classList.remove('hide');document.getElementById('ttl').textContent=over?'Duty khatam':'Metro Driver';const s=document.getElementById('sc');s.hidden=!over;s.textContent=Math.floor(score);document.getElementById('msg').textContent=over?'3 strikes poore ho gaye. Ek aur duty?':'Driver cab se patriyon par metro chalao. Throttle se speed badhao, brake se platform ki STOP board ke paas ruko. Doors kholo, passenger chadhao, doors band karo. Signal aur speed limit ka dhyan rakho.';go.textContent=over?'Phir se chalao':'Metro chalao';document.getElementById('best').textContent=best?'Best score: '+best:'';goAd.hidden=!over;if(over&&!goAdPushed){goAdPushed=true;try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}}
-function start(){initAudio();reset();yaw=pitch=0;view360=false;state='play';goAd.hidden=true;ov.classList.add('hide')}
+function toggleGameOverAd(show){
+ if(!show){goAd.classList.add('hide');goAd.innerHTML='';return}
+ goAd.classList.remove('hide');
+ goAd.innerHTML='<div class="ad-box"><!-- Ms --><ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-1874063367142441" data-ad-slot="9832164119"></ins></div>';
+ try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
+}
+function showOv(over){ov.classList.remove('hide');document.getElementById('ttl').textContent=over?'Duty khatam':'Metro Driver';const s=document.getElementById('sc');s.hidden=!over;s.textContent=Math.floor(score);document.getElementById('msg').textContent=over?'3 strikes poore ho gaye. Ek aur duty?':'Driver cab se patriyon par metro chalao. Throttle se speed badhao, brake se platform ki STOP board ke paas ruko. Doors kholo, passenger chadhao, doors band karo. Signal aur speed limit ka dhyan rakho.';go.textContent=over?'Phir se chalao':'Metro chalao';document.getElementById('best').textContent=best?'Best score: '+best:'';toggleGameOverAd(over)}
+function start(){initAudio();reset();yaw=pitch=0;view360=false;state='play';toggleGameOverAd(false);ov.classList.add('hide')}
 go.onclick=start;
 function bindPad(id,fn){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');fn(1)});['pointerup','pointercancel'].forEach(n=>b.addEventListener(n,()=>{b.classList.remove('on');fn(0)}));b.addEventListener('contextmenu',e=>e.preventDefault())}
 bindPad('gas',x=>hold.gas=x);bindPad('brake',x=>hold.brake=x);bindPad('horn',x=>{if(x)honk()});bindPad('doors',x=>{if(x)doorBtn()});
