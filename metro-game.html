@@ -1,4 +1,4 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!doctype html>
+<!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
@@ -7,7 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1874063367142441" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1874063367142441"
+     crossorigin="anonymous"></script>
 <style>
 :root{--ink:#0f1c2e;--ac:#ffa726;--cream:#eef4fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:#0a1220;overflow:hidden;font-family:'Outfit',system-ui,sans-serif;color:var(--cream);touch-action:none;-webkit-user-select:none;user-select:none}
@@ -15,7 +16,7 @@ body{display:flex;flex-direction:column}
 #stage{position:relative;flex:1;min-height:0}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#c{pointer-events:none;z-index:1}
 #look{position:absolute;left:12px;top:56px;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(10,18,32,.78);color:#ffd54a;border:3px solid currentColor;z-index:4}#look[hidden]{display:none}#cam{position:absolute;right:12px;top:44px;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(10,18,32,.78);color:#fff;border:3px solid currentColor;z-index:4}#cam svg{width:58%;height:58%}#look svg{width:60%;height:60%}#look.pulse{animation:pl 1s infinite}
-#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,18,32,.6);backdrop-filter:blur(6px);z-index:5}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:rgba(10,18,32,.6);backdrop-filter:blur(6px);z-index:5}
 #ov.hide{display:none}
 .card{width:min(360px,100%);text-align:center;padding:30px 26px 24px;border-radius:20px;background:rgba(15,28,46,.95);border:1px solid rgba(238,244,251,.16);box-shadow:0 24px 60px rgba(0,0,0,.5)}
 h1{font-size:40px;line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
@@ -25,8 +26,10 @@ button{font:600 18px 'Outfit',system-ui,sans-serif;background:var(--ac);color:va
 .card button:active{transform:scale(.97)}
 button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 #best{margin-top:14px;font-size:14px;opacity:.7}
-#gameover-ad{margin:14px 0 18px;max-height:110px;overflow:hidden;border-radius:10px}
+#gameover-ad{width:min(744px,100%);padding:8px 10px;border-radius:14px;background:rgba(15,28,46,.92);border:1px solid rgba(238,244,251,.14);box-shadow:0 16px 40px rgba(0,0,0,.45);display:flex;justify-content:center;align-items:center;overflow:hidden}
 #gameover-ad[hidden]{display:none}
+#gameover-ad .ad-inner{width:100%;max-width:728px;height:90px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+@media (max-width:760px){#gameover-ad .ad-inner .adsbygoogle{transform:scale(0.46);transform-origin:center center}}
 #mute{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:38px;height:38px;padding:0;border-radius:50%;font-size:16px;background:rgba(15,28,46,.7);color:var(--cream);border:1px solid rgba(238,244,251,.3);z-index:4}
 #pads{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;z-index:3}
 #pads button{display:grid;place-items:center;padding:0;border-radius:50%;background:rgba(10,18,32,.74);backdrop-filter:blur(4px);border:3px solid currentColor;flex:none;aspect-ratio:1;box-sizing:border-box;touch-action:none;transition:transform .08s,background .08s}
@@ -37,7 +40,6 @@ button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 #doors.pulse{animation:pl 1s infinite}
 @keyframes pl{50%{box-shadow:0 0 0 8px rgba(76,195,255,.28);background:rgba(76,195,255,.3)}}
 #foot{flex:none;background:#0a1220;border-top:1px solid rgba(238,244,251,.12);text-align:center}
-#ad{max-height:100px;overflow:hidden}
 .adsbygoogle[data-ad-status=unfilled]{display:none!important}
 #credit{padding:7px 10px;font-size:13px;letter-spacing:.3px;opacity:.75}
 </style>
@@ -54,19 +56,26 @@ button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 <button id="doors" aria-label="Doors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M8.5 9.5l-2 2.5 2 2.5M15.5 9.5l2 2.5-2 2.5"/></svg></button>
 <button id="gas" aria-label="Throttle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="3" width="5" height="18" rx="2.5"/><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M5 7l-1.5 1.5L5 10M19 7l1.5 1.5L19 10"/></svg></button>
 </div>
-<div id="ov"><div class="card">
-  <h1 id="ttl">Metro Driver</h1>
-  <div id="sc" class="score" hidden></div>
-  <p id="msg">Driver cab se patriyon par metro chalao. Camera button se andar, upar ya peeche se dekho. Throttle se speed badhao, brake se platform ki STOP board ke paas ruko. Doors kholo, passenger chadhao, doors band karo. Signal aur speed limit ka dhyan rakho.</p>
-  <div id="gameover-ad" hidden>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1874063367142441" data-ad-slot="REPLACE_WITH_SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<div id="ov">
+  <div class="card">
+    <h1 id="ttl">Metro Driver</h1>
+    <div id="sc" class="score" hidden></div>
+    <p id="msg">Driver cab se patriyon par metro chalao. Camera button se andar, upar ya peeche se dekho. Throttle se speed badhao, brake se platform ki STOP board ke paas ruko. Doors kholo, passenger chadhao, doors band karo. Signal aur speed limit ka dhyan rakho.</p>
+    <button id="go">Metro chalao</button>
+    <div id="best"></div>
   </div>
-  <button id="go">Metro chalao</button>
-  <div id="best"></div>
-</div></div>
+  <div id="gameover-ad" hidden>
+    <div class="ad-inner">
+      <!-- Ms -->
+      <ins class="adsbygoogle"
+           style="display:inline-block;width:728px;height:90px"
+           data-ad-client="ca-pub-1874063367142441"
+           data-ad-slot="9832164119"></ins>
+    </div>
+  </div>
+</div>
 </div>
 <div id="foot">
-  <div id="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1874063367142441" data-ad-slot="REPLACE_WITH_SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
   <div id="credit">Design by ᗰᑌᔕTᗩᑫEEᗰ</div>
 </div>
 <script>
@@ -270,7 +279,6 @@ function initAudio(){if(AC){if(AC.state==='suspended')AC.resume();return}
 const mb=document.getElementById('mute');
 mb.onclick=()=>{muted=!muted;mb.textContent=muted?'🔇':'🔊';if(master)master.gain.value=muted?0:.6;else if(!muted)initAudio()};
 document.addEventListener('visibilitychange',()=>{if(!AC)return;document.hidden?AC.suspend():AC.resume()});
-try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}
 let last=performance.now();
 function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(state==='play')update(dt);
  if(eo){const pl=state==='play';eo.frequency.setTargetAtTime(55+v*12,AC.currentTime,.1);eg.gain.setTargetAtTime(pl?.012+v*.0026:0,AC.currentTime,.1);bg.gain.setTargetAtTime(pl&&(hold.brake||keys.ArrowDown||keys.s)&&v>3?Math.min(.05,v*.004):0,AC.currentTime,.05)}
@@ -279,3 +287,4 @@ reset();showOv(false);requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+
